@@ -22,7 +22,7 @@ get_header();
     </a>
 </div> -->
 
-<div class="dk-mobile-header">
+<!-- <div class="dk-mobile-header">
     <a href="<?php echo home_url(); ?>" class="dk-mobile-logo">
         <span class="dk-mobile-logo-en">Daam Koto?</span>
         <span class="dk-mobile-logo-bn">দাম কতো?</span>
@@ -32,16 +32,16 @@ get_header();
         <span></span>
         <span></span>
     </button>
-</div>
+</div> -->
 
 <!-- MOBILE NAV DRAWER -->
-<nav class="dk-mobile-nav" id="dkMobileNav">
+<!-- <nav class="dk-mobile-nav" id="dkMobileNav">
     <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">Shop</a>
     <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>?orderby=popularity">Women</a>
     <a href="#">Sale</a>
     <a href="<?php echo get_page_link(get_page_by_title('About Us')); ?>">About Us</a>
     <a href="<?php echo get_page_link(get_page_by_title('Contact Us')); ?>">Contact Us</a>
-</nav>
+</nav> -->
 
 
 <!-- ANNOUNCEMENT BAR -->
@@ -362,12 +362,43 @@ get_header();
 </section>
 
 <!-- BKASH BAR -->
-<div class="dk-bkash-bar">
-    <div>
-        <div class="dk-bkash-title">Pay with <span>bKash</span> — instantly.</div>
-        <div class="dk-bkash-sub">No card. No hassle. Checkout in seconds.</div>
+<!-- PAYMENT METHODS STRIP -->
+<div class="dk-payment-strip">
+    <div class="dk-payment-strip-inner">
+        <div class="dk-payment-label">Secure payment via</div>
+        <div class="dk-payment-icons">
+            <!-- bKash -->
+            <div class="dk-pay-icon dk-pay-bkash">
+                <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#E2136E">bKash</text>
+                </svg>
+            </div>
+            <!-- Nagad -->
+            <div class="dk-pay-icon dk-pay-nagad">
+                <svg viewBox="0 0 60 24" fill="none">
+                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#F26522">Nagad</text>
+                </svg>
+            </div>
+            <!-- COD -->
+            <div class="dk-pay-icon dk-pay-cod">
+                <svg viewBox="0 0 60 24" fill="none">
+                    <text x="0" y="18" font-family="Arial" font-size="13" font-weight="bold" fill="#888">COD</text>
+                </svg>
+            </div>
+            <!-- SSL -->
+            <div class="dk-pay-icon dk-pay-ssl">
+                <svg viewBox="0 0 80 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="80" height="24" rx="2" fill="#1A1714"/>
+                    <text x="8" y="17" font-family="Arial" font-size="11" font-weight="bold" fill="#D4891A">SSL</text>
+                    <text x="32" y="17" font-family="Arial" font-size="11" fill="#888">Secured</text>
+                </svg>
+            </div>
+        </div>
+        <div class="dk-payment-divider"></div>
+        <div class="dk-payment-checkout-note">
+            All transactions are encrypted and secure
+        </div>
     </div>
-    <a href="<?php echo get_permalink(wc_get_page_id('checkout')); ?>" class="dk-bkash-btn">Pay with bKash →</a>
 </div>
 
 <!-- FOOTER -->
