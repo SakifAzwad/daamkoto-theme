@@ -22,13 +22,13 @@ function dkSwitchTab(target, scroll) {
   }
 }
 document.addEventListener("DOMContentLoaded", function () {
-  /* HERO SLIDER (homepage): "দাম কতো?" is answered by the price of the piece
-     on screen. Each slide carries data-name / data-price / data-link; the
-     answer block fades out, takes the new values and fades back in. */
+  /* HERO SLIDER (homepage): "দাম কতো?" is answered by the paper price tag on
+     the photo. Each slide carries data-name / data-price / data-link; the tag
+     fades out, takes the new values and fades back in. */
   var hero = document.getElementById("dkHero");
-  var slides = hero ? hero.querySelectorAll(".dk-qa-slide") : [];
-  var dots = hero ? hero.querySelectorAll(".dk-qa-dot") : [];
-  var answer = document.getElementById("dkHeroAnswer");
+  var slides = hero ? hero.querySelectorAll(".dk-hh-slide") : [];
+  var dots = hero ? hero.querySelectorAll(".dk-hh-dot") : [];
+  var answer = document.getElementById("dkHeroTag");
   var nameEl = document.getElementById("dkHeroName");
   var priceEl = document.getElementById("dkHeroPrice");
   var reduceMotion =
@@ -38,17 +38,13 @@ document.addEventListener("DOMContentLoaded", function () {
     timer = null;
   if (slides.length > 1) {
     var showAnswer = function (s) {
-      if (nameEl) {
-        nameEl.textContent = s.getAttribute("data-name") || "";
-        nameEl.href = s.getAttribute("data-link") || "#";
-      }
+      if (nameEl) nameEl.textContent = s.getAttribute("data-name") || "";
+      if (answer) answer.href = s.getAttribute("data-link") || "#";
       if (priceEl) priceEl.textContent = s.getAttribute("data-price") || "";
     };
     var go = function (i) {
       if (i === current) return;
       slides[current].classList.remove("active");
-      slides[current].setAttribute("tabindex", "-1");
-      slides[current].setAttribute("aria-hidden", "true");
       if (dots[current]) {
         dots[current].classList.remove("active");
         dots[current].removeAttribute("aria-current");
@@ -56,8 +52,6 @@ document.addEventListener("DOMContentLoaded", function () {
       current = i;
       var s = slides[current];
       s.classList.add("active");
-      s.removeAttribute("tabindex");
-      s.removeAttribute("aria-hidden");
       if (dots[current]) {
         dots[current].classList.add("active");
         dots[current].setAttribute("aria-current", "true");

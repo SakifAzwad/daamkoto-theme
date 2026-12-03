@@ -1,129 +1,225 @@
 /* ============================================================
-   DAAM KOTO — HOMEPAGE (Day 3, Dec 2026)
+   DAAM KOTO — HOMEPAGE HERO (Day 3, Dec 2026, direction "A")
    Loaded on the front page only, after style.css (functions.php).
-   New classes are prefixed .dk-qa / .dk-band / .dk-quote / .dk-wrap so the
-   older homepage rules in style.css (.dk-hero, .dk-story-strip, …) can't
-   reach them. Overrides of shared classes are scoped to body.home.
+   New classes (.dk-hh-*) so the old .dk-hero rules in style.css
+   can't reach them.
+
+   Left: the brand's question in amber Bengali, what the shop is,
+   two actions, one reassurance line.
+   Right: the product photo in its own panel (any background works:
+   it is cropped to fill) with a paper price tag that answers the
+   question. The tag follows the slide.
 ============================================================ */
 
-/* ── ANNOUNCEMENT BAR: one plain sentence ── */
-body.home .dk-announcement-bar {
-  text-transform: none !important;
-  letter-spacing: 0.01em !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  padding: 10px 20px !important;
-}
-
-/* ============================================================
-   HERO — "দাম কতো?" asks, the price answers
-   Desktop: text left (question top, answer bottom), photo right at 3:4,
-   running to the top, bottom and right edges.
-============================================================ */
-.dk-qa {
+.dk-hh {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 1fr auto;
-  grid-template-areas:
-    "q m"
-    "a m";
-  height: min(86vh, 800px);
-  min-height: 560px;
+  grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+  height: clamp(560px, 80vh, 780px);
   background: var(--dk-black);
   border-bottom: 1px solid var(--dk-border);
 }
 
-.dk-qa-q {
-  grid-area: q;
-  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 80px) 0;
+/* ── LEFT ── */
+.dk-hh-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(24px, 5.5vw, 88px);
 }
 
-.dk-qa-question {
+.dk-hh-bn {
   font-family: var(--dk-bn), serif !important;
   font-weight: 400 !important;
-  font-size: clamp(64px, 8.6vw, 140px) !important;
+  font-size: clamp(64px, 7.6vw, 116px) !important;
   line-height: 1.12 !important;
-  color: var(--dk-cream) !important;
+  color: var(--dk-amber) !important;
   margin: 0 !important;
-  letter-spacing: 0;
 }
 
-.dk-qa-a {
-  grid-area: a;
-  align-self: end;
-  padding: 0 clamp(24px, 5vw, 80px) clamp(40px, 5.5vw, 80px);
-}
-
-.dk-qa-price {
+.dk-hh-head {
   font-family: 'Playfair Display', var(--dk-bn), serif;
-  font-size: clamp(56px, 7vw, 116px);
-  line-height: 1;
-  color: var(--dk-amber);
-  font-variant-numeric: lining-nums;
-  letter-spacing: -0.01em;
-  margin: 0;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(30px, 2.9vw, 42px);
+  line-height: 1.2;
+  color: var(--dk-cream);
+  margin: 22px 0 0;
 }
 
-.dk-qa-name {
-  display: inline-block;
-  margin-top: 14px;
+.dk-hh-sub {
   font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 17px;
-  color: var(--dk-cream) !important;
-  -webkit-text-fill-color: var(--dk-cream);
-  text-decoration: none !important;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
+  line-height: 1.65;
+  color: var(--dk-text-soft);
+  max-width: 44ch;
+  margin: 18px 0 0;
 }
 
-.dk-qa-name:hover,
-.dk-qa-name:focus-visible {
-  border-bottom-color: var(--dk-amber);
+.dk-hh-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  margin-top: 38px;
 }
 
-/* Price + name change together when the slide changes (slider.js). */
-.dk-qa-price,
-.dk-qa-name {
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.dk-qa-a.is-changing .dk-qa-price,
-.dk-qa-a.is-changing .dk-qa-name {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.dk-qa-actions {
-  margin-top: 36px;
-}
-
-.dk-qa-btn {
+.dk-hh-btn {
   display: inline-block;
   background: var(--dk-amber);
   color: var(--dk-black) !important;
   -webkit-text-fill-color: var(--dk-black);
-  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  padding: 16px 30px;
+  padding: 17px 32px;
   text-decoration: none !important;
   transition: background 0.2s;
 }
 
-.dk-qa-btn:hover {
+.dk-hh-btn:hover {
   background: #e6a640;
 }
 
-/* Slide indicators: short bars; the button is larger than the bar it draws. */
-.dk-qa-dots {
-  display: flex;
-  gap: 4px;
-  margin-top: 36px;
+.dk-hh-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dk-cream) !important;
+  -webkit-text-fill-color: var(--dk-cream);
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--dk-amber);
+  padding-bottom: 3px;
 }
 
-.dk-qa-dot {
-  width: 36px;
+.dk-hh-link:hover {
+  color: var(--dk-amber) !important;
+  -webkit-text-fill-color: var(--dk-amber);
+}
+
+.dk-hh-note {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--dk-text-dim);
+  margin: 34px 0 0;
+}
+
+/* ── RIGHT: photo panel ── */
+.dk-hh-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--dk-card);
+}
+
+.dk-hh-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.dk-hh-slide.active {
+  opacity: 1;
+}
+
+.dk-hh-slide img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+/* Paper price tag: notched top corners, punched hole, slight tilt. */
+.dk-hh-tag {
+  position: absolute;
+  left: clamp(20px, 3vw, 40px);
+  bottom: clamp(56px, 8vh, 84px);
+  z-index: 2;
+  width: 190px;
+  padding: 32px 22px 20px;
+  background: var(--dk-cream);
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black);
+  text-decoration: none !important;
+  transform: rotate(-5deg);
+  transform-origin: 50% 0;
+  clip-path: polygon(18% 0, 82% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.dk-hh-tag::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--dk-black);
+  box-shadow: 0 0 0 2px var(--dk-amber);
+}
+
+.dk-hh-tag:hover {
+  transform: rotate(-2deg);
+}
+
+.dk-hh-tag-label {
+  display: block;
+  font-family: var(--dk-bn), serif;
+  font-size: 15px;
+  color: #7a5a20;
+  -webkit-text-fill-color: #7a5a20;
+}
+
+.dk-hh-tag-price {
+  display: block;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+  margin: 6px 0 12px;
+}
+
+.dk-hh-tag-name {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #3b342c;
+  -webkit-text-fill-color: #3b342c;
+  border-top: 1px dashed #b9ad9c;
+  padding-top: 10px;
+}
+
+/* Tag contents change with the slide (slider.js adds .is-changing). */
+.dk-hh-tag-price,
+.dk-hh-tag-name {
+  transition: opacity 0.28s ease;
+}
+
+.dk-hh-tag.is-changing .dk-hh-tag-price,
+.dk-hh-tag.is-changing .dk-hh-tag-name {
+  opacity: 0;
+}
+
+/* Slide bars, bottom right of the photo on a dark pill for contrast. */
+.dk-hh-dots {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 2px;
+  padding: 2px 6px;
+  background: rgba(10, 10, 10, 0.55);
+  border-radius: 20px;
+}
+
+.dk-hh-dot {
+  width: 30px;
   height: 24px;
   padding: 0 !important;
   border: 0 !important;
@@ -132,312 +228,91 @@ body.home .dk-announcement-bar {
   position: relative;
 }
 
-.dk-qa-dot::after {
+.dk-hh-dot::after {
   content: "";
   position: absolute;
-  left: 4px;
-  right: 4px;
+  left: 6px;
+  right: 6px;
   top: 11px;
   height: 2px;
-  background: #3a3632;
+  background: rgba(245, 240, 232, 0.4);
   transition: background 0.3s;
 }
 
-.dk-qa-dot:hover::after {
-  background: var(--dk-text-dim);
-}
-
-.dk-qa-dot.active::after {
+.dk-hh-dot.active::after {
   background: var(--dk-amber);
 }
 
-/* Photo column: 3:4, full height of the hero. */
-.dk-qa-media {
-  grid-area: m;
-  position: relative;
-  height: 100%;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-  background: #e9e3d9;
-}
-
-.dk-qa-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s ease;
-  pointer-events: none;
-}
-
-.dk-qa-slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.dk-qa-slide img {
-  width: 100%;
-  height: 100% !important;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* Keyboard focus, everywhere in the hero */
-.dk-qa a:focus-visible,
-.dk-qa button:focus-visible {
+.dk-hh a:focus-visible,
+.dk-hh button:focus-visible {
   outline: 2px solid var(--dk-amber);
   outline-offset: 3px;
 }
 
-/* ============================================================
-   SECTION HEADS (shared classes, homepage only)
-============================================================ */
-body.home .dk-section-title {
-  margin: 0 !important;
-  font-size: clamp(26px, 2.6vw, 34px) !important;
-}
-
-body.home .dk-view-all {
-  font-size: 14px !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
-  color: var(--dk-text-soft) !important;
-  -webkit-text-fill-color: var(--dk-text-soft);
-  border-bottom: 1px solid var(--dk-border);
-  padding-bottom: 2px;
-}
-
-body.home .dk-view-all:hover {
-  color: var(--dk-amber) !important;
-  -webkit-text-fill-color: var(--dk-amber);
-  border-bottom-color: var(--dk-amber);
-}
-
-body.home .dk-product-name {
-  color: var(--dk-cream) !important;
-}
-
-/* ============================================================
-   TAGLINE BAND (replaces the story strip + invented stats)
-============================================================ */
-.dk-band {
-  background: var(--dk-amber);
-  padding: clamp(44px, 5vw, 72px) clamp(24px, 5vw, 60px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-  flex-wrap: wrap;
-}
-
-.dk-band-line {
-  font-family: 'Playfair Display', var(--dk-bn), serif;
-  font-size: clamp(30px, 3.6vw, 52px);
-  line-height: 1.12;
-  color: var(--dk-black);
-  margin: 0;
-}
-
-.dk-band-sub {
-  font-family: 'DM Sans', var(--dk-bn), sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
-  color: #2b1d08;
-  max-width: 34ch;
-  margin: 0;
-}
-
-.dk-band-sub a {
-  display: inline-block;
-  margin-top: 6px;
-  color: var(--dk-black) !important;
-  -webkit-text-fill-color: var(--dk-black);
-  font-weight: 600;
-  text-decoration: underline !important;
-  text-underline-offset: 4px;
-}
-
-/* ============================================================
-   CUSTOMER WORDS
-============================================================ */
-.dk-quotes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 56px);
-}
-
-.dk-quote {
-  margin: 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--dk-border);
-}
-
-.dk-quote blockquote {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: 'Playfair Display', var(--dk-bn), serif;
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--dk-cream);
-  quotes: "“" "”";
-}
-
-.dk-quote blockquote::before { content: open-quote; }
-.dk-quote blockquote::after  { content: close-quote; }
-
-.dk-quote figcaption {
-  margin-top: 16px;
-  font-family: 'DM Sans', var(--dk-bn), sans-serif;
-  font-size: 14px;
-  color: var(--dk-text-dim);
-}
-
-/* ============================================================
-   PACKAGING
-============================================================ */
-.dk-wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 80px);
-  padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 60px);
-  background: var(--dk-dark);
-  border-top: 1px solid var(--dk-border);
-}
-
-.dk-wrap-media {
-  aspect-ratio: 4 / 3;
-  background: #e9e3d9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.dk-wrap-media img {
-  width: 100%;
-  height: 100% !important;
-  object-fit: cover;
-}
-
-/* Stand-in until the real packaging photo arrives: the brand's seal. */
-.dk-wrap-seal {
-  width: 46%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px solid var(--dk-amber);
-  box-shadow: inset 0 0 0 6px #e9e3d9, inset 0 0 0 7px rgba(212, 137, 26, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--dk-bn), serif;
-  font-size: clamp(22px, 2.6vw, 36px);
-  color: var(--dk-amber);
-}
-
-.dk-wrap-list {
-  list-style: none;
-  margin: 28px 0 0 !important;
-  padding: 0 !important;
-}
-
-.dk-wrap-list li {
-  font-family: 'DM Sans', var(--dk-bn), sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--dk-text-soft);
-  padding: 16px 0;
-  border-top: 1px solid var(--dk-border);
-}
-
-.dk-wrap-list li:last-child {
-  border-bottom: 1px solid var(--dk-border);
-}
-
-/* ============================================================
-   TABLET
-============================================================ */
+/* ── TABLET ── */
 @media (max-width: 1024px) {
-  .dk-qa {
-    height: min(78vh, 680px);
-    min-height: 520px;
+  .dk-hh {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    height: clamp(520px, 70vh, 640px);
   }
-  .dk-quotes {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .dk-quote {
-    padding: 22px 0;
+  .dk-hh-sub {
+    font-size: 16px;
   }
 }
 
-/* ============================================================
-   PHONE: question → photo → answer
-============================================================ */
+/* ── PHONE: question and headline, then the photo with its tag (so a
+   product is on screen early), then the description and actions. ── */
 @media (max-width: 760px) {
-  .dk-qa {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    grid-template-areas:
-      "q"
-      "m"
-      "a";
+  .dk-hh {
+    display: flex;
+    flex-direction: column;
     height: auto;
-    min-height: 0;
   }
-  .dk-qa-q {
-    padding: 36px 20px 24px;
+  .dk-hh-text {
+    display: contents;
   }
-  .dk-qa-question {
-    font-size: clamp(56px, 17vw, 84px) !important;
+  .dk-hh-bn    { order: 1; padding: 36px 20px 0 !important; }
+  .dk-hh-head  { order: 2; padding: 0 20px; margin: 14px 0 28px; }
+  .dk-hh-media { order: 3; }
+  .dk-hh-sub   { order: 4; padding: 0 20px; margin-top: 28px; }
+  .dk-hh-actions { order: 5; padding: 0 20px; }
+  .dk-hh-note  { order: 6; padding: 0 20px 40px; }
+  .dk-hh-bn {
+    font-size: clamp(56px, 16vw, 80px) !important;
   }
-  .dk-qa-media {
-    height: auto;
+  .dk-hh-head {
+    font-size: 28px;
+  }
+  .dk-hh-actions {
+    margin-top: 26px;
+  }
+  .dk-hh-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .dk-hh-note {
+    margin-top: 24px;
+  }
+  .dk-hh-media {
     width: 100%;
     aspect-ratio: 4 / 5;
   }
-  .dk-qa-a {
-    padding: 28px 20px 44px;
+  .dk-hh-tag {
+    width: 164px;
+    padding: 28px 18px 16px;
+    bottom: 64px;
   }
-  .dk-qa-price {
-    font-size: clamp(52px, 15vw, 72px);
-  }
-  .dk-qa-actions {
-    margin-top: 28px;
-  }
-  .dk-qa-btn {
-    display: block;
-    text-align: center;
-  }
-  .dk-qa-dots {
-    margin-top: 24px;
-  }
-
-  body.home .dk-announcement-bar {
-    font-size: 12px !important;
-  }
-
-  .dk-band {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .dk-wrap {
-    grid-template-columns: 1fr;
+  .dk-hh-tag-price {
+    font-size: 38px;
   }
 }
 
-/* ============================================================
-   REDUCED MOTION: no fades (slider.js also stops autoplay)
-============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .dk-qa-slide,
-  .dk-qa-price,
-  .dk-qa-name,
-  .dk-qa-dot::after {
+  .dk-hh-slide,
+  .dk-hh-tag,
+  .dk-hh-tag-price,
+  .dk-hh-tag-name,
+  .dk-hh-dot::after {
     transition: none !important;
   }
 }

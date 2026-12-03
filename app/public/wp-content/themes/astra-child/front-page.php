@@ -1,18 +1,19 @@
 <?php
 /**
  * Template Name: Daam Koto Homepage
- * The front page template.
- *
- * Hero idea: the brand's name is the question ("দাম কতো?" = "what's the price?"),
- * and the hero answers it with the price of the piece on screen. The price and
- * name change with each slide (assets/slider.js, "HERO SLIDER").
- * Styles: assets/home.css (front page only).
+ * The front page template
  */
 get_header();
+?>
+<!-- ANNOUNCEMENT BAR -->
+<div class="dk-announcement-bar">
+    Handcrafted for your story &nbsp;✦&nbsp; Delivery across Bangladesh &nbsp;✦&nbsp; Pay with bKash
+</div>
 
-$dk_shop_url = get_permalink(wc_get_page_id('shop'));
-
-// Up to 5 newest products that have a price and an image.
+<?php
+// HERO — left: the brand's question and what the shop is; right: the product
+// photo with a paper price tag that answers it. Price, name and link on the tag
+// follow the slide (assets/slider.js, "HERO SLIDER"). Styles: assets/home.css.
 $dk_hero = array();
 foreach (wc_get_products(array('limit' => 8, 'orderby' => 'date', 'order' => 'DESC', 'status' => 'publish')) as $p) {
     $img = get_the_post_thumbnail_url($p->get_id(), 'large');
@@ -25,61 +26,81 @@ foreach (wc_get_products(array('limit' => 8, 'orderby' => 'date', 'order' => 'DE
     );
     if (count($dk_hero) === 5) break;
 }
-$dk_first = $dk_hero ? $dk_hero[0] : null;
+$dk_first    = $dk_hero ? $dk_hero[0] : null;
+$dk_shop_url = get_permalink(wc_get_page_id('shop'));
 ?>
-
-<!-- ANNOUNCEMENT BAR -->
-<div class="dk-announcement-bar">
-    Delivery across Bangladesh: ৳70 inside Chittagong city, ৳150 elsewhere
-</div>
-
-<!-- HERO: the question and its answer -->
-<section class="dk-qa" id="dkHero">
-    <div class="dk-qa-q">
-        <h1 class="dk-qa-question" lang="bn">দাম কতো?</h1>
+<section class="dk-hh" id="dkHero">
+    <div class="dk-hh-text">
+        <h1 class="dk-hh-bn" lang="bn">দাম কতো?</h1>
+        <p class="dk-hh-head">Handmade clothes,<br>honest prices.</p>
+        <p class="dk-hh-sub">Kurtis, three-pieces, co-ords and dupattas, cut and stitched in Chittagong and delivered anywhere in Bangladesh.</p>
+        <div class="dk-hh-actions">
+            <a class="dk-hh-btn" href="<?php echo esc_url($dk_shop_url); ?>">Shop the collection</a>
+            <a class="dk-hh-link" href="<?php echo esc_url($dk_shop_url); ?>?orderby=date">New arrivals</a>
+        </div>
+        <p class="dk-hh-note">Cash on delivery across Bangladesh. Exchange within 3 days.</p>
     </div>
 
-    <div class="dk-qa-a" id="dkHeroAnswer">
+    <div class="dk-hh-media">
+        <?php foreach ($dk_hero as $i => $item) : ?>
+        <div class="dk-hh-slide<?php echo $i === 0 ? ' active' : ''; ?>"
+             data-name="<?php echo esc_attr($item['name']); ?>"
+             data-price="<?php echo esc_attr($item['price']); ?>"
+             data-link="<?php echo esc_url($item['link']); ?>">
+            <img src="<?php echo esc_url($item['img']); ?>" alt="<?php echo esc_attr($item['name']); ?>"
+                 <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> />
+        </div>
+        <?php endforeach; ?>
+
         <?php if ($dk_first) : ?>
-        <p class="dk-qa-price" id="dkHeroPrice"><?php echo esc_html($dk_first['price']); ?></p>
-        <a class="dk-qa-name" id="dkHeroName" href="<?php echo esc_url($dk_first['link']); ?>"><?php echo esc_html($dk_first['name']); ?></a>
+        <a class="dk-hh-tag" id="dkHeroTag" href="<?php echo esc_url($dk_first['link']); ?>">
+            <span class="dk-hh-tag-label" lang="bn">দাম</span>
+            <span class="dk-hh-tag-price" id="dkHeroPrice"><?php echo esc_html($dk_first['price']); ?></span>
+            <span class="dk-hh-tag-name" id="dkHeroName"><?php echo esc_html($dk_first['name']); ?></span>
+        </a>
         <?php endif; ?>
 
-        <div class="dk-qa-actions">
-            <a class="dk-qa-btn" href="<?php echo esc_url($dk_shop_url); ?>">Shop the collection</a>
-        </div>
-
         <?php if (count($dk_hero) > 1) : ?>
-        <div class="dk-qa-dots" aria-label="Featured pieces">
+        <div class="dk-hh-dots">
             <?php foreach ($dk_hero as $i => $item) : ?>
-            <button type="button" class="dk-qa-dot<?php echo $i === 0 ? ' active' : ''; ?>" data-index="<?php echo $i; ?>"
+            <button type="button" class="dk-hh-dot<?php echo $i === 0 ? ' active' : ''; ?>" data-index="<?php echo $i; ?>"
                     aria-label="<?php echo esc_attr('Show ' . $item['name']); ?>"<?php echo $i === 0 ? ' aria-current="true"' : ''; ?>></button>
             <?php endforeach; ?>
         </div>
         <?php endif; ?>
     </div>
-
-    <div class="dk-qa-media">
-        <?php foreach ($dk_hero as $i => $item) : ?>
-        <a class="dk-qa-slide<?php echo $i === 0 ? ' active' : ''; ?>" href="<?php echo esc_url($item['link']); ?>"
-           data-name="<?php echo esc_attr($item['name']); ?>"
-           data-price="<?php echo esc_attr($item['price']); ?>"
-           data-link="<?php echo esc_url($item['link']); ?>"
-           <?php echo $i === 0 ? '' : 'tabindex="-1" aria-hidden="true"'; ?>>
-            <img src="<?php echo esc_url($item['img']); ?>" alt="<?php echo esc_attr($item['name']); ?>"
-                 <?php echo $i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'; ?> />
-        </a>
-        <?php endforeach; ?>
-    </div>
 </section>
+
+<!-- TICKER -->
+<div class="dk-ticker">
+    <span class="dk-ticker-inner">
+        New Arrivals <span class="dk-acc">✦</span>
+        Handcrafted with Love <span class="dk-acc">✦</span>
+        bKash Payment <span class="dk-acc">✦</span>
+        
+        Easy Returns <span class="dk-acc">✦</span>
+        দাম কতো? <span class="dk-acc">✦</span>
+        Made in Chittagong <span class="dk-acc">✦</span>
+        Premium Quality <span class="dk-acc">✦</span>
+        New Arrivals <span class="dk-acc">✦</span>
+        Handcrafted with Love <span class="dk-acc">✦</span>
+        bKash Payment <span class="dk-acc">✦</span>
+        
+        Easy Returns <span class="dk-acc">✦</span>
+        দাম কতো? <span class="dk-acc">✦</span>
+        Made in Chittagong <span class="dk-acc">✦</span>
+        Premium Quality <span class="dk-acc">✦</span>
+    </span>
+</div>
 
 <!-- CATEGORIES -->
 <section class="dk-section">
     <div class="dk-section-head">
         <div>
-            <h2 class="dk-section-title">Shop by category</h2>
+            <div class="dk-section-eyebrow">Browse</div>
+            <div class="dk-section-title">Shop by <em>category</em></div>
         </div>
-        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">All products</a>
+        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">All products →</a>
     </div>
     <div class="dk-cat-grid">
         <?php
@@ -115,9 +136,10 @@ $dk_first = $dk_hero ? $dk_hero[0] : null;
 <section class="dk-section-alt">
     <div class="dk-section-head">
         <div>
-            <h2 class="dk-section-title">New arrivals</h2>
+            <div class="dk-section-eyebrow">Just dropped</div>
+            <div class="dk-section-title">New <em>arrivals</em></div>
         </div>
-        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">View all</a>
+        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">View all →</a>
     </div>
     <div class="dk-product-grid">
         <?php
@@ -177,55 +199,146 @@ $dk_first = $dk_hero ? $dk_hero[0] : null;
     </div>
 </section>
 
-<!-- TAGLINE BAND -->
-<section class="dk-band">
-    <p class="dk-band-line">Style for every woman.<br>Price for every pocket.</p>
-    <p class="dk-band-sub">
-        Cut, stitched and finished in Chittagong since 2020.
-        <a href="<?php echo esc_url(get_permalink(get_page_by_path('about-us'))); ?>">Read our story</a>
-    </p>
-</section>
+<!-- STORY STRIP -->
+<div class="dk-story-strip">
+    <div>
+        <div class="dk-story-sup">Our story</div>
+        <div class="dk-story-title">Handcrafted for <em>your story.</em><br>Proudly made in Chittagong.</div>
+        <div class="dk-story-sub">Every piece made with love and care since 2020.</div>
+    </div>
+    <div class="dk-stats">
+        <div class="dk-stat">
+            <div class="dk-stat-num">5K+</div>
+            <div class="dk-stat-label">Happy customers</div>
+        </div>
+        <div class="dk-stat">
+            <div class="dk-stat-num">2020</div>
+            <div class="dk-stat-label">Est. in CTG</div>
+        </div>
+        <div class="dk-stat">
+            <div class="dk-stat-num">100%</div>
+            <div class="dk-stat-label">Local made</div>
+        </div>
+    </div>
+</div>
 
-<!-- CUSTOMER WORDS
-     PLACEHOLDER (Dec 2026): invented quotes for the client demo only.
-     Replace with real customer messages (with permission) before launch, or remove. -->
+<!-- CUSTOMER REVIEWS -->
 <section class="dk-section">
     <div class="dk-section-head">
-        <h2 class="dk-section-title">What customers say</h2>
+        <div>
+            <div class="dk-section-eyebrow">What they say</div>
+            <div class="dk-section-title">Customer <em>reviews</em></div>
+        </div>
     </div>
-    <div class="dk-quotes">
-        <figure class="dk-quote">
-            <blockquote>The fabric feels premium and the fit is perfect. It arrived beautifully packed.</blockquote>
-            <figcaption>Riya, Chittagong</figcaption>
-        </figure>
-        <figure class="dk-quote">
-            <blockquote>The prices are so reasonable, and the clothes look exactly like the photos.</blockquote>
-            <figcaption>Nusrat, Dhaka</figcaption>
-        </figure>
-        <figure class="dk-quote">
-            <blockquote>The embroidery on my dress is even better in person.</blockquote>
-            <figcaption>Sumaiya, Sylhet</figcaption>
-        </figure>
+    <div class="dk-reviews-grid">
+        <div class="dk-review-card">
+            <div class="dk-stars">★★★★★</div>
+            <div class="dk-review-text">The quality is amazing! I ordered a kurti and it arrived beautifully packaged. The fabric feels premium and the fit is perfect.</div>
+            <div class="dk-review-author">
+                <div class="dk-review-avatar dk-av-1">R</div>
+                <div>
+                    <div class="dk-review-name">Riya Akter</div>
+                    <div class="dk-review-location">Chittagong</div>
+                </div>
+                <div class="dk-review-verified">✓ Verified</div>
+            </div>
+        </div>
+        <div class="dk-review-card">
+            <div class="dk-stars">★★★★★</div>
+            <div class="dk-review-text">Absolutely love Daam Koto! The prices are so reasonable and the clothes look exactly like the photos. Delivery was super fast!</div>
+            <div class="dk-review-author">
+                <div class="dk-review-avatar dk-av-2">N</div>
+                <div>
+                    <div class="dk-review-name">Nusrat Jahan</div>
+                    <div class="dk-review-location">Dhaka</div>
+                </div>
+                <div class="dk-review-verified">✓ Verified</div>
+            </div>
+        </div>
+        <div class="dk-review-card">
+            <div class="dk-stars">★★★★★</div>
+            <div class="dk-review-text">Best online clothing shop! The packaging feels like receiving a gift. The embroidery work on my dress is absolutely stunning.</div>
+            <div class="dk-review-author">
+                <div class="dk-review-avatar dk-av-3">S</div>
+                <div>
+                    <div class="dk-review-name">Sumaiya Islam</div>
+                    <div class="dk-review-location">Sylhet</div>
+                </div>
+                <div class="dk-review-verified">✓ Verified</div>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- PACKAGING -->
-<section class="dk-wrap">
-    <div class="dk-wrap-media">
-        <?php /* PLACEHOLDER: replace this panel with a real photo of the packaging:
-                 <img src="..." alt="A Daam Koto order wrapped in tissue paper with a hang tag" /> */ ?>
-        <div class="dk-wrap-seal" aria-hidden="true">
-            <span lang="bn">দাম কতো?</span>
+<section class="dk-section-alt">
+    <div>
+        <div class="dk-section-eyebrow">The experience</div>
+        <div class="dk-section-title">Every order is <em>a gift</em></div>
+    </div>
+    <div class="dk-pack-grid">
+        <div class="dk-pack-card">
+            <div class="dk-pack-icon">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="15" rx="1" stroke="#fff" stroke-width="1.5"/><path d="M2 7L12 1L22 7" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
+            </div>
+            <div class="dk-pack-title">Custom Packaging</div>
+            <div class="dk-pack-desc">Every order wrapped in our signature tissue paper with the Daam Koto seal.</div>
+        </div>
+        <div class="dk-pack-card">
+            <div class="dk-pack-icon">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="1" stroke="#fff" stroke-width="1.5"/><line x1="8" y1="8" x2="16" y2="8" stroke="#fff" stroke-width="1"/><line x1="8" y1="12" x2="16" y2="12" stroke="#fff" stroke-width="1"/><line x1="8" y1="16" x2="12" y2="16" stroke="#fff" stroke-width="1"/></svg>
+            </div>
+            <div class="dk-pack-title">Hang Tag Included</div>
+            <div class="dk-pack-desc">Premium black hang tag with care instructions on every single garment.</div>
+        </div>
+        <div class="dk-pack-card">
+            <div class="dk-pack-icon">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.5"/><path d="M8 12L11 15L16 9" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>
+            <div class="dk-pack-title">Fast Delivery</div>
+            <div class="dk-pack-desc">1–3 days inside Chittagong. 3–7 days anywhere in Bangladesh.</div>
         </div>
     </div>
-    <div class="dk-wrap-text">
-        <h2 class="dk-section-title">Every order arrives wrapped</h2>
-        <ul class="dk-wrap-list">
-            <li>Folded in tissue paper and sealed with the Daam Koto sticker.</li>
-            <li>A hang tag with care instructions on every piece.</li>
-            <li>1–3 days inside Chittagong city, 3–7 days anywhere else in Bangladesh.</li>
-        </ul>
-    </div>
 </section>
+
+<!-- BKASH BAR -->
+<!-- PAYMENT METHODS STRIP -->
+<div class="dk-payment-strip">
+    <div class="dk-payment-strip-inner">
+        <div class="dk-payment-label">Secure payment via</div>
+        <div class="dk-payment-icons">
+            <!-- bKash -->
+            <div class="dk-pay-icon dk-pay-bkash">
+                <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#E2136E">bKash</text>
+                </svg>
+            </div>
+            <!-- Nagad -->
+            <div class="dk-pay-icon dk-pay-nagad">
+                <svg viewBox="0 0 60 24" fill="none">
+                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#F26522">Nagad</text>
+                </svg>
+            </div>
+            <!-- COD -->
+            <div class="dk-pay-icon dk-pay-cod">
+                <svg viewBox="0 0 60 24" fill="none">
+                    <text x="0" y="18" font-family="Arial" font-size="13" font-weight="bold" fill="#888">COD</text>
+                </svg>
+            </div>
+            <!-- SSL -->
+            <div class="dk-pay-icon dk-pay-ssl">
+                <svg viewBox="0 0 80 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="80" height="24" rx="2" fill="#1A1714"/>
+                    <text x="8" y="17" font-family="Arial" font-size="11" font-weight="bold" fill="#D4891A">SSL</text>
+                    <text x="32" y="17" font-family="Arial" font-size="11" fill="#888">Secured</text>
+                </svg>
+            </div>
+        </div>
+        <div class="dk-payment-divider"></div>
+        <div class="dk-payment-checkout-note">
+            All transactions are encrypted and secure
+        </div>
+    </div>
+</div>
 
 <?php get_footer(); ?>

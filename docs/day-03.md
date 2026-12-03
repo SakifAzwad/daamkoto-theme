@@ -1,78 +1,62 @@
-# Day 3: the homepage
+# Day 3: the homepage hero
 
-**Brief:** the client didn't like the left side of the hero. Sakif: make it look designed, not like a template
-("not AI slop"), keep the approved black + amber. Dummy content is fine for now.
+**Brief:** the client didn't like the left side of the hero. Sakif: make it look designed, not like a template;
+keep the approved black + amber; no italics.
 
-**Result:** a new hero built on the brand's own name, the template giveaways removed from the rest of the page,
-secondary text made legible site-wide, and Bengali set in a real font everywhere.
+**Result:** a new hero (direction "A"), readable secondary text across the site, and Bengali in a real font
+everywhere. The rest of the homepage is unchanged for now.
 
----
+## What went wrong first (kept so it isn't repeated)
 
-## 1. The hero: the question and its answer
+A first version ("the question → the price", big cream Bengali, price as a headline, photo column sized by
+the hero's height) was rejected: on Sakif's screen the photo took a third of the width and left a black void;
+the white Bengali looked blunt; and stripping the other sections (plain headings, bare quotes, a placeholder
+seal) made the page look unfinished. Lesson: **show a mockup with real photos before building**, and don't
+remove decoration without putting a stronger idea in its place. That version was undone.
 
-"Daam Koto?" means "what's the price?". The hero asks it in large Bengali and answers it with the price of the
-piece in the photo. Both change together as the slides change.
+## The hero
 
 ```
-┌──────────────────────────────┬──────────────────────┐
-│ দাম কতো?   (Tiro Bangla,      │                      │
-│            cream, 64–140px)  │  product photo, 3:4, │
-│                              │  full height, runs   │
-│ ৳1,000     (Playfair, amber) │  to the edges        │
-│ Flowy Palazzo Set  (link)    │                      │
-│ [Shop the collection]        │                      │
-│ ── ── ── ──  (slide bars)    │                      │
-└──────────────────────────────┴──────────────────────┘
-Phone: question → photo → price, name, button
+┌──────────────────────────────────┬─────────────────────────┐
+│ দাম কতো?   (Tiro Bangla, amber)   │ product photo, cropped  │
+│ Handmade clothes,                │ to fill (any background │
+│ honest prices.   (Playfair)      │ works)                  │
+│ Kurtis, three-pieces, co-ords…   │   ┌────────┐            │
+│ [Shop the collection]  New arr.  │   │ দাম     │ paper tag  │
+│ Cash on delivery… Exchange…      │   │ ৳1,000 │ = answer   │
+│                                  │   └────────┘   ── ── ── │
+└──────────────────────────────────┴─────────────────────────┘
+Phone: question + headline → photo with tag → description, button, link, note
 ```
 
-- **Removed:** eyebrow, corner brackets, short amber rule, second English headline, grey paragraph, the second
-  button, the "MADE IN BD" badge, the floating price card, the frame around the photo.
-- **Motion:** one moment only. The photos cross-fade; the price and name fade out, change and fade in. Autoplay
-  every 5 s, paused on hover or keyboard focus. With "reduce motion" on, no autoplay and no fades.
-- **Accessibility:** the slide bars are real buttons with names ("Show Flowy Palazzo Set") and `aria-current`;
-  hidden slides are out of the tab order; visible focus rings.
-- Markup: `front-page.php` (classes `.dk-qa-*`). Styles: new `assets/home.css`, loaded on the front page only,
-  after `style.css`. JS: the "HERO SLIDER" block in `slider.js`, edited in place.
+- **The idea:** the brand's name asks "what's the price?"; a paper price tag on the garment answers it. The tag
+  (cream, notched corners, punched hole, slight tilt) echoes her real hang tags and works on any photo.
+- **Copy (made up, approve with the client):** "Handmade clothes, honest prices." / "Kurtis, three-pieces,
+  co-ords and dupattas, cut and stitched in Chittagong and delivered anywhere in Bangladesh." / "Cash on
+  delivery across Bangladesh. Exchange within 3 days." (check the 3-day exchange matches the Return policy).
+- **Removed:** eyebrow, corner brackets, short amber rule, italic English headline, grey paragraph, "View
+  collection" ghost button, "MADE IN BD" badge, the floating price card, the photo frame.
+- **Slides:** the 5 newest products with a photo and price. Photos cross-fade every 5 s; the tag's price, name
+  and link follow. Paused on hover/focus; no autoplay or fades with "reduce motion". Slide bars are named
+  buttons with `aria-current`, on a dark pill so they show on light photos.
+- Files: `front-page.php` (hero only), new `assets/home.css` (front page only, after `style.css`; classes
+  `.dk-hh-*` so the old `.dk-hero` rules can't reach them), the "HERO SLIDER" block in `slider.js` (edited in
+  place).
 
-### Why new classes and a new CSS file
-
-The old hero was styled in five places across `style.css` (`.dk-hero*` at lines ~224, 2703, 3110, 3321, plus
-media queries). New class names can't be reached by any of those rules, so there's nothing to fight. The old
-rules are now unused; delete them in a later CSS cleanup.
-
-## 2. The rest of the page
-
-| Before | After |
-|---|---|
-| ALL-CAPS label above every heading (BROWSE, JUST DROPPED, …) | Removed; headings are real `<h2>`s |
-| One word in grey italic in every heading | Plain headings |
-| "All products →", "View all →", "View →" | No arrows; underlined text links |
-| Ticker repeating the announcement bar | Removed |
-| Amber strip with invented stats (5K+, 2020, 100%) | Amber band with the tagline "Style for every woman. Price for every pocket." and a link to About |
-| Review cards with avatars, stars, "✓ Verified" | Plain quotes with first name and city, **marked PLACEHOLDER in the code**; no "Verified" |
-| "Every order is a gift": 3 identical icon cards | A photo panel (stand-in: the brand seal on cream, **PLACEHOLDER**) + three plain lines |
-| Payment strip with bKash, Nagad, COD, SSL logos | Removed (payment wording is set when bKash goes live) |
-| Announcement bar in tracked caps with "Pay with bKash" | One sentence: delivery prices |
-
-## 3. Site-wide
+## Site-wide
 
 - **Text contrast:** `--dk-text-dim` #666 → **#8A847A** (≈5:1 on black), new `--dk-text-soft` **#A39D92**
-  (≈7:1). 64 hardcoded text colours (#333–#777, #1E1A16, #2A2520, #3A3530) now use these tokens. Borders and
-  backgrounds untouched. Exceptions kept dark on purpose: the disabled add-to-cart button, the empty-cart icon.
-  The footer description and copyright were near-invisible; now readable.
-- **Bengali font:** Tiro Bangla is loaded with the other Google fonts and is the fallback in every
-  DM Sans / Playfair stack, so `৳` and any Bengali text use a real font, the same on every device. The header,
-  footer and mobile wordmarks use it directly.
+  (≈7:1); 64 hardcoded text colours (#333–#777, #1E1A16, #2A2520, #3A3530) now use them. Borders and
+  backgrounds untouched; the disabled add-to-cart button and the empty-cart icon stay dark on purpose.
+- **Bengali font:** Tiro Bangla is loaded with the Google fonts, used for every Bengali wordmark, and is the
+  fallback in every DM Sans / Playfair stack, so `৳` and Bengali text look the same on every device.
 
-## 4. Checked
+## Checked
 
-- `php -l` on all PHP, `node --check` on `slider.js`.
-- Rendered in Chrome (a static copy of the homepage with stand-in images): desktop 1440 and 1280, phone 390.
-  Clicking a slide bar changes photo, price, name and link; autoplay advances; reduce-motion stops it.
+`php -l`, `node --check`; rendered in Chrome with Sakif's product photos at 1440, 900 and 390 wide; clicking a
+slide bar changes photo, tag price, name and link.
 
-## 5. Open
+## Open
 
-- Brand spelling: the header fallback says `দাম কত?`, everything else `দাম কতো?` (waiting on the client).
-- Real packaging photo and real customer messages replace the two placeholders before launch.
-- Category photos: same model and backdrop in every tile; replace with real ones when available.
+- Brand spelling: header fallback `দাম কত?` vs `দাম কতো?` everywhere else (client).
+- Rest of the homepage (section labels, reviews, packaging, ticker, payment strip): in the page review.
