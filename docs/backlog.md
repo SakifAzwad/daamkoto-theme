@@ -3,17 +3,22 @@
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
 delivered (last: Day 1, 3 Dec 2026).
 
+## Settled
+
+- **Shipping:** inside Chattogram **city** ৳70, outside the city ৳150. **No free-delivery offer** (the ৳999+
+  promise is dropped everywhere).
+- **Revisions:** there's no written list from the client. Sakif and Claude go through each page together and
+  change what's needed (Days 5–7).
+
 ## Waiting on the client (ask now: these have the longest lead times)
 
 | What | Why it matters |
 |---|---|
-| **The revision list from the review meeting, page by page** | Touches every page; Days 3+ wait on it |
 | **bKash:** has she applied for a merchant account? Trade licence? Direct bKash PGW or an aggregator (SSLCommerz / aamarPay / ShurjoPay)? | Approval takes days to weeks |
 | Real product photos, product descriptions, logo PNG (transparent) | Everything is placeholder |
 | About copy and real numbers (or drop the stats) | The current stats are invented |
 | Real customer reviews she has permission to use, or none | The homepage ones are invented |
 | WhatsApp number, email, studio address, hours, map location | Contact page and footer |
-| "Inside Chittagong" = Chattogram **city** or **district**? Outside price ৳130 or ৳150? Free delivery ৳999+ inside only, or everywhere? | Shipping zones (Day 2) |
 | Which brand spelling: `দাম কতো?` or `দাম কত?` | Used in the logo, header, footer |
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
@@ -23,10 +28,10 @@ delivered (last: Day 1, 3 Dec 2026).
 | Day | Work | Depends on |
 |---|---|---|
 | 1 ✅ | Move to the new PC, site-folder repo, snapshot script, audit | — |
-| 2 | **Fixes from the audit:** B1–B5 in code (homepage footer, privacy link, asset versions, duplicate `dkSwitchTab`, dead code); B8–B10 + leftovers in wp-admin; plugin + Astra updates after a backup, then re-check checkout | — |
-| 3 | **Shipping and checkout rules:** zones by district (state `BD-10` = Chattogram) instead of customer-picked rates, free shipping ৳999+, phone required, Bangladesh checkout fields (drop postcode, company, last name) | Client's shipping answers |
+| 2 | **Fixes from the audit:** B1–B5 in code (homepage footer, privacy link, asset versions, duplicate `dkSwitchTab`, dead code); **remove the ৳999+ free-delivery promise** (announcement bar, cart, product page, shop trust banner, Delivery Policy page if it says so) and delete the free-shipping method; B8–B10 + leftovers in wp-admin; plugin + Astra updates after a backup, then re-check checkout | — |
+| 3 | **Shipping and checkout rules:** ৳70 inside Chattogram city / ৳150 elsewhere, set from the customer's address (a city/area choice at checkout, since WooCommerce's district code `BD-10` covers more than the city) instead of a rate the customer picks; phone required; Bangladesh checkout fields (drop postcode, company, last name) | — |
 | 4 | **Checkout decision + bKash sandbox:** block vs classic checkout, pick the gateway plugin, full sandbox payment flow, COD rules (advance delivery charge outside Chittagong?) | bKash route |
-| 5–7 | **Client revisions,** one page per Day | The revision list |
+| 5–7 | **Page-by-page review with Sakif:** go through Home, Shop, Product, Cart, Checkout, About, Contact together and change what's needed, one page per Day | — |
 | 8 | **Remaining pages:** one shared policy template, thank-you / order-received, My Account, 404, search | — |
 | 9 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact/trust text (Customizer), About/Contact from page content or settings, Shop Manager login for the client, WP Mail SMTP | — |
 | 10 | **Real content swap:** photos, copy, contact details, reviews, logo | Client content |

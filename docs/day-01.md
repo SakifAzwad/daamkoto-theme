@@ -94,8 +94,8 @@ Database Tools, later).
 | B3 | `functions.php` | `slider.js` version is `'4.0.' . time()` | A new URL on every page view: browsers and LiteSpeed never cache the JS on the live site |
 | B4 | `functions.php` | `style.css` version is a fixed `'1.0.0'` | The opposite problem: after a CSS change, returning visitors keep the old file |
 | B5 | `functions.php` + `slider.js` | `dkSwitchTab` defined twice | Works (one overwrites the other), but it's the Bug 1 pattern |
-| B6 | Shipping | One zone "Bangladesh" with **two flat rates the customer picks from** (Inside Chittagong ৳70 / Outside ৳150) | A Dhaka customer can choose ৳70. Doc says ৳130 outside |
-| B7 | Shipping | Free shipping method is **off** and has min ৳0 | The site promises free delivery on ৳999+ in 4 places; checkout never gives it |
+| B6 | Shipping | One zone "Bangladesh" with **two flat rates the customer picks from** (Inside Chittagong ৳70 / Outside ৳150) | A Dhaka customer can choose ৳70. **Decided:** ৳70 inside Chattogram **city**, ৳150 elsewhere, set from the address (Day 3) |
+| B7 | Shipping | Free shipping method is **off** and has min ৳0 | The site promises free delivery on ৳999+ in 4 places; checkout never gives it. **Decided:** there is no such offer; remove the promise and the method (Day 2) |
 | B8 | Checkout | Phone field is **optional** | COD orders without a phone number can't be delivered |
 | B9 | Settings | Sells to **all countries** | Should be Bangladesh only |
 | B10 | Settings | WooCommerce terms page not set | No "I agree to the terms" at checkout |
