@@ -1,0 +1,27 @@
+# Repo root = the LocalWP site folder. Everything is ignored except what is listed.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/scripts/
+!/.github/
+
+!/app/
+/app/*
+!/app/public/
+/app/public/*
+!/app/public/wp-content/
+/app/public/wp-content/*
+
+!/app/public/wp-content/themes/
+/app/public/wp-content/themes/*
+!/app/public/wp-content/themes/astra-child/
+
+!/app/public/wp-content/mu-plugins/
+
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+*.css.map
+/app/public/wp-content/mu-plugins/local-by-flywheel-live-link-helper.php
