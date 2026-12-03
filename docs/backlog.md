@@ -32,7 +32,7 @@ comes first.
 |---|---|---|
 | 1 ✅ | Move to the new PC, site-folder repo, snapshot script, audit | — |
 | 2 ✅ | Fixes from the audit (code + settings), ৳999+ promise removed. **Plugin + Astra updates still to run** | — |
-| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font. Rest of the homepage: in the page review later | — |
+| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad | — |
 | 4 | **Shop** | — |
 | 5 | **Product page** | — |
 | 6 | **Cart + Checkout,** with shipping: ৳70 inside Chittagong city / ৳150 elsewhere set from the address (a city/area choice, since WooCommerce's `BD-10` is the whole district), phone required, Bangladesh checkout fields | — |

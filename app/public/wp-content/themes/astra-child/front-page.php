@@ -72,24 +72,20 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
 </section>
 
 <!-- TICKER -->
-<div class="dk-ticker">
+<div class="dk-ticker" aria-hidden="true">
     <span class="dk-ticker-inner">
-        New Arrivals <span class="dk-acc">✦</span>
-        Handcrafted with Love <span class="dk-acc">✦</span>
-        bKash Payment <span class="dk-acc">✦</span>
-        
-        Easy Returns <span class="dk-acc">✦</span>
+        New arrivals every week <span class="dk-acc">✦</span>
+        Handmade in Chittagong <span class="dk-acc">✦</span>
         দাম কতো? <span class="dk-acc">✦</span>
-        Made in Chittagong <span class="dk-acc">✦</span>
-        Premium Quality <span class="dk-acc">✦</span>
-        New Arrivals <span class="dk-acc">✦</span>
-        Handcrafted with Love <span class="dk-acc">✦</span>
-        bKash Payment <span class="dk-acc">✦</span>
-        
-        Easy Returns <span class="dk-acc">✦</span>
+        Cash on delivery <span class="dk-acc">✦</span>
+        Easy exchange <span class="dk-acc">✦</span>
+        Delivery across Bangladesh <span class="dk-acc">✦</span>
+        New arrivals every week <span class="dk-acc">✦</span>
+        Handmade in Chittagong <span class="dk-acc">✦</span>
         দাম কতো? <span class="dk-acc">✦</span>
-        Made in Chittagong <span class="dk-acc">✦</span>
-        Premium Quality <span class="dk-acc">✦</span>
+        Cash on delivery <span class="dk-acc">✦</span>
+        Easy exchange <span class="dk-acc">✦</span>
+        Delivery across Bangladesh <span class="dk-acc">✦</span>
     </span>
 </div>
 
@@ -98,7 +94,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     <div class="dk-section-head">
         <div>
             <div class="dk-section-eyebrow">Browse</div>
-            <div class="dk-section-title">Shop by <em>category</em></div>
+            <div class="dk-section-title">Shop by category</div>
         </div>
         <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">All products →</a>
     </div>
@@ -137,7 +133,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     <div class="dk-section-head">
         <div>
             <div class="dk-section-eyebrow">Just dropped</div>
-            <div class="dk-section-title">New <em>arrivals</em></div>
+            <div class="dk-section-title">New arrivals</div>
         </div>
         <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">View all →</a>
     </div>
@@ -194,7 +190,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     </div>
 </a>
         <?php endforeach; else : ?>
-        <p style="color:#444;font-family:'DM Sans',sans-serif;">No products yet. Add products in WooCommerce to see them here.</p>
+        <p style="color:var(--dk-text-dim);font-family:'DM Sans',sans-serif;">No products yet. Add products in WooCommerce to see them here.</p>
         <?php endif; ?>
     </div>
 </section>
@@ -203,102 +199,78 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
 <div class="dk-story-strip">
     <div>
         <div class="dk-story-sup">Our story</div>
-        <div class="dk-story-title">Handcrafted for <em>your story.</em><br>Proudly made in Chittagong.</div>
+        <div class="dk-story-title">Handcrafted for your story.<br>Proudly made in Chittagong.</div>
         <div class="dk-story-sub">Every piece made with love and care since 2020.</div>
     </div>
     <div class="dk-stats">
         <div class="dk-stat">
-            <div class="dk-stat-num">5K+</div>
-            <div class="dk-stat-label">Happy customers</div>
-        </div>
-        <div class="dk-stat">
             <div class="dk-stat-num">2020</div>
-            <div class="dk-stat-label">Est. in CTG</div>
+            <div class="dk-stat-label">Started in Chittagong</div>
         </div>
         <div class="dk-stat">
-            <div class="dk-stat-num">100%</div>
-            <div class="dk-stat-label">Local made</div>
+            <div class="dk-stat-num">64</div>
+            <div class="dk-stat-label">Districts we deliver to</div>
+        </div>
+        <div class="dk-stat">
+            <div class="dk-stat-num">COD</div>
+            <div class="dk-stat-label">Pay when it arrives</div>
         </div>
     </div>
 </div>
 
-<!-- CUSTOMER REVIEWS -->
+<!-- CUSTOMER MESSAGES
+     PLACEHOLDER (Dec 2026): invented messages for the client demo only.
+     Replace with real customer messages (with permission) before launch.
+     Styled as a short chat: the customer's message, then the shop's reply. -->
 <section class="dk-section">
     <div class="dk-section-head">
         <div>
             <div class="dk-section-eyebrow">What they say</div>
-            <div class="dk-section-title">Customer <em>reviews</em></div>
+            <div class="dk-section-title">From our customers</div>
         </div>
     </div>
-    <div class="dk-reviews-grid">
-        <div class="dk-review-card">
-            <div class="dk-stars">★★★★★</div>
-            <div class="dk-review-text">The quality is amazing! I ordered a kurti and it arrived beautifully packaged. The fabric feels premium and the fit is perfect.</div>
-            <div class="dk-review-author">
-                <div class="dk-review-avatar dk-av-1">R</div>
-                <div>
-                    <div class="dk-review-name">Riya Akter</div>
-                    <div class="dk-review-location">Chittagong</div>
-                </div>
-                <div class="dk-review-verified">✓ Verified</div>
-            </div>
-        </div>
-        <div class="dk-review-card">
-            <div class="dk-stars">★★★★★</div>
-            <div class="dk-review-text">Absolutely love Daam Koto! The prices are so reasonable and the clothes look exactly like the photos. Delivery was super fast!</div>
-            <div class="dk-review-author">
-                <div class="dk-review-avatar dk-av-2">N</div>
-                <div>
-                    <div class="dk-review-name">Nusrat Jahan</div>
-                    <div class="dk-review-location">Dhaka</div>
-                </div>
-                <div class="dk-review-verified">✓ Verified</div>
-            </div>
-        </div>
-        <div class="dk-review-card">
-            <div class="dk-stars">★★★★★</div>
-            <div class="dk-review-text">Best online clothing shop! The packaging feels like receiving a gift. The embroidery work on my dress is absolutely stunning.</div>
-            <div class="dk-review-author">
-                <div class="dk-review-avatar dk-av-3">S</div>
-                <div>
-                    <div class="dk-review-name">Sumaiya Islam</div>
-                    <div class="dk-review-location">Sylhet</div>
-                </div>
-                <div class="dk-review-verified">✓ Verified</div>
-            </div>
-        </div>
+    <div class="dk-msgs">
+        <figure class="dk-msg">
+            <blockquote class="dk-msg-in">Apu kurti ta haate pelam. Fabric ta onek soft, size o perfect hoise 😍</blockquote>
+            <p class="dk-msg-out">ধন্যবাদ আপু! আবার আসবেন 🧡</p>
+            <figcaption class="dk-msg-from">Riya, Chittagong</figcaption>
+        </figure>
+        <figure class="dk-msg">
+            <blockquote class="dk-msg-in">Dhaka te 3 diner moddhe peye gelam. Packaging dekhe mone holo gift khulchi!</blockquote>
+            <p class="dk-msg-out">Thank you apu! 🧡</p>
+            <figcaption class="dk-msg-from">Nusrat, Dhaka</figcaption>
+        </figure>
+        <figure class="dk-msg">
+            <blockquote class="dk-msg-in">The embroidery is even prettier in person. Ordering one more for my sister.</blockquote>
+            <p class="dk-msg-out">We'll pack it with love 🧡</p>
+            <figcaption class="dk-msg-from">Sumaiya, Sylhet</figcaption>
+        </figure>
     </div>
 </section>
 
-<!-- PACKAGING -->
-<section class="dk-section-alt">
+<!-- PACKAGING: three paper tags on a line (the hero's price tag, again) -->
+<section class="dk-section-alt dk-tags-sec">
     <div>
         <div class="dk-section-eyebrow">The experience</div>
-        <div class="dk-section-title">Every order is <em>a gift</em></div>
+        <div class="dk-section-title">Every order is a gift</div>
     </div>
-    <div class="dk-pack-grid">
-        <div class="dk-pack-card">
-            <div class="dk-pack-icon">
-                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="15" rx="1" stroke="#fff" stroke-width="1.5"/><path d="M2 7L12 1L22 7" stroke="#fff" stroke-width="1.5" fill="none"/></svg>
-            </div>
-            <div class="dk-pack-title">Custom Packaging</div>
-            <div class="dk-pack-desc">Every order wrapped in our signature tissue paper with the Daam Koto seal.</div>
-        </div>
-        <div class="dk-pack-card">
-            <div class="dk-pack-icon">
-                <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="2" width="16" height="20" rx="1" stroke="#fff" stroke-width="1.5"/><line x1="8" y1="8" x2="16" y2="8" stroke="#fff" stroke-width="1"/><line x1="8" y1="12" x2="16" y2="12" stroke="#fff" stroke-width="1"/><line x1="8" y1="16" x2="12" y2="16" stroke="#fff" stroke-width="1"/></svg>
-            </div>
-            <div class="dk-pack-title">Hang Tag Included</div>
-            <div class="dk-pack-desc">Premium black hang tag with care instructions on every single garment.</div>
-        </div>
-        <div class="dk-pack-card">
-            <div class="dk-pack-icon">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.5"/><path d="M8 12L11 15L16 9" stroke="#fff" stroke-width="1.5"/></svg>
-            </div>
-            <div class="dk-pack-title">Fast Delivery</div>
-            <div class="dk-pack-desc">1–3 days inside Chittagong. 3–7 days anywhere in Bangladesh.</div>
-        </div>
-    </div>
+    <ul class="dk-tags">
+        <li class="dk-tags-item">
+            <span class="dk-tags-bn" lang="bn">মোড়ক</span>
+            <span class="dk-tags-title">Custom packaging</span>
+            <span class="dk-tags-desc">Wrapped in our signature tissue paper with the Daam Koto seal.</span>
+        </li>
+        <li class="dk-tags-item">
+            <span class="dk-tags-bn" lang="bn">ট্যাগ</span>
+            <span class="dk-tags-title">Hang tag included</span>
+            <span class="dk-tags-desc">A black hang tag with care instructions on every garment.</span>
+        </li>
+        <li class="dk-tags-item">
+            <span class="dk-tags-bn" lang="bn">ডেলিভারি</span>
+            <span class="dk-tags-title">Delivered to your door</span>
+            <span class="dk-tags-desc">1–3 days inside Chittagong city, 3–7 days anywhere in Bangladesh.</span>
+        </li>
+    </ul>
 </section>
 
 <!-- BKASH BAR -->
@@ -311,12 +283,6 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
             <div class="dk-pay-icon dk-pay-bkash">
                 <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#E2136E">bKash</text>
-                </svg>
-            </div>
-            <!-- Nagad -->
-            <div class="dk-pay-icon dk-pay-nagad">
-                <svg viewBox="0 0 60 24" fill="none">
-                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#F26522">Nagad</text>
                 </svg>
             </div>
             <!-- COD -->

@@ -3,8 +3,8 @@
 **Brief:** the client didn't like the left side of the hero. Sakif: make it look designed, not like a template;
 keep the approved black + amber; no italics.
 
-**Result:** a new hero (direction "A"), readable secondary text across the site, and Bengali in a real font
-everywhere. The rest of the homepage is unchanged for now.
+**Result:** a new hero (direction "A"), the rest of the homepage reworked around the same paper-tag idea,
+readable secondary text across the site, and Bengali in a real font everywhere.
 
 ## What went wrong first (kept so it isn't repeated)
 
@@ -43,6 +43,22 @@ Phone: question + headline → photo with tag → description, button, link, not
   `.dk-hh-*` so the old `.dk-hero` rules can't reach them), the "HERO SLIDER" block in `slider.js` (edited in
   place).
 
+## The rest of the homepage
+
+Kept the structure the client already knows (eyebrow labels, the amber band, the ticker, the category and
+product grids). Changed only what was false, generic or italic:
+
+| Section | Change |
+|---|---|
+| Ticker | Only true statements: new arrivals every week, handmade in Chittagong, দাম কতো?, cash on delivery, easy exchange, delivery across Bangladesh. "bKash payment" and "Premium quality" out. Hidden from screen readers (it repeats). |
+| Section titles | No italic word ("Shop by category", "New arrivals", …). |
+| Amber band | No italic. Invented stats (5K+ customers, 100% local) → 2020 / started in Chittagong, 64 / districts we deliver to, COD / pay when it arrives. **Confirm the 64 with the client** (true only if couriers reach every district). |
+| Reviews | Now **customer messages**: her message in a dark chat bubble, the shop's reply in amber, then first name and city. No stars, no "✓ Verified". Placeholder text (marked in the code) in the mix of Banglish, Bengali and English real messages will have, so real screenshots/quotes drop straight in. |
+| "Every order is a gift" | The three icon cards → **three paper tags hanging from one line** (the hero's tag again), each with a Bengali word (মোড়ক, ট্যাগ, ডেলিভারি), a title and one line. A slight tilt; they straighten on hover. Stacked without the line on phones. |
+| Payment strip | Nagad removed. |
+
+New classes `.dk-msg*` and `.dk-tags*`, styled in `assets/home.css`.
+
 ## Site-wide
 
 - **Text contrast:** `--dk-text-dim` #666 → **#8A847A** (≈5:1 on black), new `--dk-text-soft` **#A39D92**
@@ -59,4 +75,4 @@ slide bar changes photo, tag price, name and link.
 ## Open
 
 - Brand spelling: header fallback `দাম কত?` vs `দাম কতো?` everywhere else (client).
-- Rest of the homepage (section labels, reviews, packaging, ticker, payment strip): in the page review.
+- Confirm with the client: "64 districts", the 3-day exchange, the placeholder messages' tone.

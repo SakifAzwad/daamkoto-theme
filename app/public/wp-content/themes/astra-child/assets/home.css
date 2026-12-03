@@ -307,12 +307,178 @@
   }
 }
 
+/* ============================================================
+   CUSTOMER MESSAGES (replaces the review cards)
+   A short chat per customer: her message on the left, the shop's
+   reply in amber on the right. Real messages drop straight in.
+============================================================ */
+.dk-msgs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.dk-msg {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dk-msg-in,
+.dk-msg-out {
+  margin: 0 !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  padding: 14px 18px !important;
+  max-width: 88%;
+  border: 0 !important;
+}
+
+.dk-msg-in {
+  align-self: flex-start;
+  background: #1D1B19;
+  color: var(--dk-cream);
+  border-radius: 18px 18px 18px 4px;
+  font-style: normal !important;
+}
+
+.dk-msg-out {
+  align-self: flex-end;
+  background: var(--dk-amber);
+  color: var(--dk-black);
+  border-radius: 18px 18px 4px 18px;
+  font-size: 15px;
+}
+
+.dk-msg-from {
+  margin-top: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--dk-text-dim);
+}
+
+/* ============================================================
+   PACKAGING: three paper tags hanging from one line
+============================================================ */
+.dk-tags {
+  list-style: none;
+  margin: 48px 0 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  position: relative;
+  border-top: 1px solid #5a4a30;
+  padding-top: 46px !important;
+}
+
+.dk-tags-item {
+  position: relative;
+  background: var(--dk-cream);
+  color: var(--dk-black);
+  padding: 40px 26px 26px;
+  clip-path: polygon(12% 0, 88% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+  transform-origin: 50% -46px;
+  transition: transform 0.4s ease;
+}
+
+.dk-tags-item:nth-child(1) { transform: rotate(-2.5deg); }
+.dk-tags-item:nth-child(2) { transform: rotate(1.5deg); }
+.dk-tags-item:nth-child(3) { transform: rotate(-1deg); }
+
+.dk-tags-item:hover { transform: rotate(0deg); }
+
+/* punched hole */
+.dk-tags-item::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--dk-dark);
+  box-shadow: 0 0 0 2px var(--dk-amber);
+}
+
+.dk-tags-bn {
+  display: block;
+  font-family: var(--dk-bn), serif;
+  font-size: 15px;
+  color: #7a5a20;
+}
+
+.dk-tags-title {
+  display: block;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 6px 0 12px;
+  color: var(--dk-black);
+}
+
+.dk-tags-desc {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #3b342c;
+  border-top: 1px dashed #b9ad9c;
+  padding-top: 12px;
+}
+
+/* Strings, one per tag, from the line down to the hole: three 1px
+   background stripes centred on the three grid columns (the tags are
+   clipped, so they can't draw their own string). */
+.dk-tags-sec .dk-tags {
+  --dk-string: #8a7a60;
+  background-image:
+    linear-gradient(var(--dk-string), var(--dk-string)),
+    linear-gradient(var(--dk-string), var(--dk-string)),
+    linear-gradient(var(--dk-string), var(--dk-string));
+  background-repeat: no-repeat;
+  background-size: 1px 52px, 1px 52px, 1px 52px;
+  background-position:
+    calc((100% - 2 * clamp(20px, 3vw, 48px)) / 6) 0,
+    50% 0,
+    calc(100% - (100% - 2 * clamp(20px, 3vw, 48px)) / 6) 0;
+}
+
+@media (max-width: 1024px) {
+  .dk-msgs {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dk-tags {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    padding-top: 0 !important;
+    gap: 28px;
+    background-image: none !important;
+  }
+  .dk-tags-item:nth-child(n) {
+    transform: none;
+  }
+  .dk-msg-in,
+  .dk-msg-out {
+    max-width: 92%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dk-hh-slide,
   .dk-hh-tag,
   .dk-hh-tag-price,
   .dk-hh-tag-name,
-  .dk-hh-dot::after {
+  .dk-hh-dot::after,
+  .dk-tags-item {
     transition: none !important;
   }
 }
