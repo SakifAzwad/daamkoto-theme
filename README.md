@@ -34,4 +34,4 @@ settings, shipping, products, menus.
 2. In the site folder: connect the repo (`scripts/move-to-site-root.sh` on a fresh import).
 3. After CSS or PHP changes: LiteSpeed Cache → Purge All, then hard-refresh.
 
-Start with `docs/handoff.md`.
+Start with the doc `docs/handoff.md`.
