@@ -24,6 +24,16 @@ function astra_child_enqueue_styles() {
 }
 add_action('wp_enqueue_scripts', 'astra_child_enqueue_styles');
 
+// Site-wide polish (assets/site.css): header, eyebrow labels, footer. After style.css.
+add_action('wp_enqueue_scripts', function() {
+    wp_enqueue_style(
+        'dk-site',
+        get_stylesheet_directory_uri() . '/assets/site.css',
+        array('astra-child-style'),
+        filemtime(get_stylesheet_directory() . '/assets/site.css')
+    );
+});
+
 // Homepage styles (assets/home.css), after the main stylesheet.
 add_action('wp_enqueue_scripts', function() {
     if (!is_front_page()) return;
@@ -58,9 +68,14 @@ remove_action('wp_head', 'wp_generator');
 // Add the Logo Bar at the very top of the site (above Astra's navbar)
 add_action( 'astra_header_before', 'dk_add_logo_bar' );
 function dk_add_logo_bar() {
-    // If you only want the logo bar on the homepage, uncomment the line below:
-    // if ( ! is_front_page() ) return;
+    // Desktop header, top to bottom: announcement bar, logo row (logo centred,
+    // bag at the far right), then Astra's menu row. Phones use dk_mobile_header().
     ?>
+    <!-- ANNOUNCEMENT BAR (every page) -->
+    <div class="dk-announcement-bar">
+        Delivery across Bangladesh: ৳70 inside Chittagong city, ৳150 elsewhere
+    </div>
+
     <!-- LOGO BAR -->
     <div class="dk-logo-bar">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="dk-logo-link">
@@ -76,6 +91,7 @@ function dk_add_logo_bar() {
                 </div>
             <?php } ?>
         </a>
+        <div class="dk-logo-cart"><?php echo dk_cart_icon(); ?></div>
     </div>
     <?php
 }
@@ -140,12 +156,9 @@ function dk_cart_icon() {
 }
 
 // Add cart icon to end of primary desktop menu
-add_filter('wp_nav_menu_items', function($items, $args) {
-    if ($args->theme_location === 'primary') {
-        $items .= '<li class="dk-nav-cart-item">' . dk_cart_icon() . '</li>';
-    }
-    return $items;
-}, 10, 2);
+// The desktop bag icon lives in the logo row (dk_add_logo_bar), not in the menu,
+// so the menu stays centred. The mobile header has its own (dk_mobile_header).
+
 
 
 

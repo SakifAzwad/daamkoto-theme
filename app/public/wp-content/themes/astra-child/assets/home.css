@@ -144,7 +144,9 @@
   transform: rotate(-5deg);
   transform-origin: 50% 0;
   clip-path: polygon(18% 0, 82% 0, 100% 13%, 100% 100%, 0 100%, 0 13%);
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.3));
+  /* Two shadows: a tight dark edge so the tag separates from white or cream
+     photos, and a soft drop for depth. */
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.55)) drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
   transition: transform 0.3s ease;
 }
 
@@ -308,6 +310,106 @@
 }
 
 /* ============================================================
+   SHOP BY CATEGORY: portrait tiles, name under the photo
+============================================================ */
+.dk-cats {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dk-cats li {
+  margin: 0;
+}
+
+.dk-cats-item {
+  display: block;
+  text-decoration: none !important;
+}
+
+.dk-cats-img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--dk-card);
+}
+
+.dk-cats-img img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.dk-cats-item:hover .dk-cats-img img {
+  transform: scale(1.04);
+}
+
+.dk-cats-name {
+  display: block;
+  margin-top: 12px;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--dk-cream) !important;
+  -webkit-text-fill-color: var(--dk-cream);
+  transition: color 0.2s;
+}
+
+.dk-cats-item:hover .dk-cats-name {
+  color: var(--dk-amber) !important;
+  -webkit-text-fill-color: var(--dk-amber);
+}
+
+.dk-cats-item:focus-visible {
+  outline: 2px solid var(--dk-amber);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  .dk-cats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}
+
+/* Phones: one swipeable row, about two and a half tiles visible */
+@media (max-width: 760px) {
+  .dk-cats {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    margin: 0 -20px !important;
+    padding: 0 20px 6px !important;
+    scrollbar-width: none;
+  }
+  .dk-cats::-webkit-scrollbar {
+    display: none;
+  }
+  .dk-cats li {
+    flex: 0 0 40%;
+    scroll-snap-align: start;
+  }
+  .dk-cats-name {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-cats-img img {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
    CUSTOMER MESSAGES (replaces the review cards)
    A short chat per customer: her message on the left, the shop's
    reply in amber on the right. Real messages drop straight in.
@@ -340,6 +442,7 @@
   align-self: flex-start;
   background: #1D1B19;
   color: var(--dk-cream);
+  border: 1px solid var(--dk-border) !important;
   border-radius: 18px 18px 18px 4px;
   font-style: normal !important;
 }

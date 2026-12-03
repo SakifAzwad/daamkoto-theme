@@ -32,7 +32,7 @@ comes first.
 |---|---|---|
 | 1 ✅ | Move to the new PC, site-folder repo, snapshot script, audit | — |
 | 2 ✅ | Fixes from the audit (code + settings), ৳999+ promise removed. **Plugin + Astra updates still to run** | — |
-| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad | — |
+| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad; polish: portrait category tiles, slimmer header with the bag in the logo row, announcement bar on every page, footer badges | — |
 | 4 | **Shop** | — |
 | 5 | **Product page** | — |
 | 6 | **Cart + Checkout,** with shipping: ৳70 inside Chittagong city / ৳150 elsewhere set from the address (a city/area choice, since WooCommerce's `BD-10` is the whole district), phone required, Bangladesh checkout fields | — |
@@ -49,7 +49,8 @@ comes first.
 
 - Courier integration (Steadfast / Pathao / RedX) from the order screen.
 - Order SMS to customer and owner (a Bangladeshi SMS gateway).
-- AJAX mini-cart + no-reload add-to-cart (master doc 7.4; variable products need a custom call).
+- AJAX mini-cart + no-reload add-to-cart (master doc 7.4; variable products need a custom call), and with it a
+  "quick add" with a size picker on product cards.
 - `style.css` cleanup (9,000 lines, 3,698 `!important`): split per page, delete the old `.dk-hero*` rules (unused since Day 3), only if time allows.
 
 ## Decided against (don't reopen)

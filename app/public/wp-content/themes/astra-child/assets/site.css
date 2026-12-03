@@ -1,0 +1,91 @@
+/* ============================================================
+   DAAM KOTO — SITE-WIDE POLISH (Day 3, Dec 2026)
+   Loaded on every page after style.css (functions.php). Kept small
+   and separate so it can't be lost in style.css's 9,000 lines.
+============================================================ */
+
+/* ── ANNOUNCEMENT BAR: very top of every page, one plain sentence ── */
+body .dk-announcement-bar {
+  background: var(--dk-amber) !important;
+  color: var(--dk-black) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+  padding: 8px 20px !important;
+}
+
+@media (max-width: 1024px) {
+  body .dk-announcement-bar {
+    font-size: 12px !important;
+    padding: 7px 14px !important;
+  }
+}
+
+/* ── DESKTOP HEADER: logo centred, bag at the far right, slimmer rows ── */
+.dk-logo-cart {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  body .dk-logo-bar {
+    position: relative !important;
+    padding: 12px 48px !important;
+  }
+
+  .dk-logo-cart {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  #masthead,
+  .ast-primary-header-bar,
+  .ast-primary-header-bar .ast-container,
+  .ast-main-header-bar .ast-container {
+    height: 46px !important;
+    min-height: 46px !important;
+  }
+}
+
+/* ── EYEBROW LABELS: same amber, readable size ── */
+body .dk-section-eyebrow {
+  font-size: 12px !important;
+  letter-spacing: 0.16em !important;
+}
+
+/* ── FOOTER: lighter text, real payment badges ── */
+body .dk-footer-links li a,
+body .dk-footer-links li,
+body .dk-footer-desc {
+  color: var(--dk-text-soft) !important;
+}
+
+body .dk-footer-links li a:hover {
+  color: var(--dk-cream) !important;
+}
+
+body .dk-pay-tag {
+  background: #1D1B19 !important;
+  border: 1px solid #3a3632 !important;
+  color: var(--dk-cream) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  padding: 6px 12px !important;
+}
+
+body .dk-pay-tag.bk {
+  background: var(--dk-bkash) !important;
+  border-color: var(--dk-bkash) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}

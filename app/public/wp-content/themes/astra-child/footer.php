@@ -55,9 +55,7 @@
         <div class="dk-footer-copy">© <?php echo date('Y'); ?> Daam Koto. All rights reserved. Made with care in Chittagong.</div>
         <div class="dk-pay-row">
             <div class="dk-pay-tag bk">bKash</div>
-            <div class="dk-pay-tag">COD</div>
-            <div class="dk-pay-tag">SSL</div>
-            <div class="dk-pay-tag am">দাম কতো?</div>
+            <div class="dk-pay-tag">Cash on delivery</div>
         </div>
     </div>
 </footer>

@@ -59,6 +59,28 @@ product grids). Changed only what was false, generic or italic:
 
 New classes `.dk-msg*` and `.dk-tags*`, styled in `assets/home.css`.
 
+## Polish after review (Sakif's list)
+
+| Point | Decision |
+|---|---|
+| Category tiles crop the clothes to faces | **Done.** Portrait 3:4 tiles, all six in one row on desktop, three per row on tablet, a swipeable row on phones; the name sits under the photo (no amber pill). New classes `.dk-cats*`. |
+| Hero tag melts into white photos | **Done.** Two shadows: a 1px dark edge plus a deeper soft drop. |
+| Sparkle in the photos' corner | Not code: Google Gemini's watermark inside the image files. Goes with the real photos. |
+| "Quick add" on product cards | **Later**, with the mini-cart (needs a size picker and no-reload add-to-cart). The cards already show "View Product" on hover. |
+| Header too tall, bag next to "About us" | **Done (desktop).** Kept the centred logo with the menu below (Sakif likes it). Announcement bar moved to the very top of **every** page (one sentence, slimmer), bag moved to the far right of the logo row, rows tightened (logo row 12px padding, menu 46px). Phones keep the mobile header. |
+| Footer and eyebrow contrast | **Done.** Footer links and description → `--dk-text-soft`; eyebrows 10px → 12px. |
+| Payment badges faint; two places | **Done.** Payment strip above the footer removed. Footer badges: bKash in its pink, "Cash on delivery" on a dark filled pill. "SSL" and the "দাম কতো?" tag removed (not payment methods). |
+| Message bubbles blend into black | **Done.** 1px `--dk-border` edge on the customer bubble. |
+| Tilted tags on mobile | Already straight and stacked on phones. |
+
+New file `assets/site.css` (every page, after `style.css`): announcement bar, desktop header, eyebrow size,
+footer. The cart filter that put the bag inside the menu is removed; `dk_add_logo_bar()` now prints the
+announcement bar, the logo and the bag.
+
+**Not verifiable here:** Astra's real header markup (the static render mocks the menu row). Check the header on
+the site: bag at the far right of the logo row, nothing in the menu after "About us", and the menu still
+centred.
+
 ## Site-wide
 
 - **Text contrast:** `--dk-text-dim` #666 → **#8A847A** (≈5:1 on black), new `--dk-text-soft` **#A39D92**

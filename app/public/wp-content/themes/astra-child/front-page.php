@@ -5,11 +5,6 @@
  */
 get_header();
 ?>
-<!-- ANNOUNCEMENT BAR -->
-<div class="dk-announcement-bar">
-    Handcrafted for your story &nbsp;✦&nbsp; Delivery across Bangladesh &nbsp;✦&nbsp; Pay with bKash
-</div>
-
 <?php
 // HERO — left: the brand's question and what the shop is; right: the product
 // photo with a paper price tag that answers it. Price, name and link on the tag
@@ -89,7 +84,8 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     </span>
 </div>
 
-<!-- CATEGORIES -->
+<!-- CATEGORIES: portrait tiles (3:4) so the clothes show, name under the photo.
+     Six in a row on desktop, three on tablet, a swipeable row on phones. -->
 <section class="dk-section">
     <div class="dk-section-head">
         <div>
@@ -98,34 +94,32 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         </div>
         <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-view-all">All products →</a>
     </div>
-    <div class="dk-cat-grid">
-        <?php
-        $categories = get_terms(array(
-            'taxonomy'   => 'product_cat',
-            'hide_empty' => false,
-            'number'     => 6,
-            'exclude'    => array(get_option('default_product_cat')),
-        ));
-        $cat_classes = array('dk-cat-bg-1', 'dk-cat-bg-2', 'dk-cat-bg-3');
-        if (!empty($categories) && !is_wp_error($categories)) :
-            foreach ($categories as $i => $cat) :
-                $cat_link  = get_term_link($cat);
-                $thumbnail = get_term_meta($cat->term_id, 'thumbnail_id', true);
-                $img_url   = $thumbnail ? wp_get_attachment_url($thumbnail) : '';
+    <?php
+    $categories = get_terms(array(
+        'taxonomy'   => 'product_cat',
+        'hide_empty' => false,
+        'number'     => 6,
+        'exclude'    => array(get_option('default_product_cat')),
+    ));
+    if (!empty($categories) && !is_wp_error($categories)) : ?>
+    <ul class="dk-cats">
+        <?php foreach ($categories as $cat) :
+            $thumbnail = get_term_meta($cat->term_id, 'thumbnail_id', true);
+            $img_url   = $thumbnail ? wp_get_attachment_url($thumbnail) : '';
         ?>
-        <div class="dk-cat-card <?php echo $cat_classes[$i % 3]; ?>">
-            <?php if ($img_url) : ?>
-                <img class="dk-cat-img" src="<?php echo esc_url($img_url); ?>" alt="<?php echo esc_attr($cat->name); ?>" />
-            <?php endif; ?>
-            <div class="dk-cat-overlay"></div>
-            <a href="<?php echo esc_url($cat_link); ?>" class="dk-cat-label"><?php echo esc_html($cat->name); ?></a>
-        </div>
-        <?php endforeach; else : ?>
-        <div class="dk-cat-card dk-cat-bg-1"><div class="dk-cat-overlay"></div><span class="dk-cat-label">New Arrivals</span></div>
-        <div class="dk-cat-card dk-cat-bg-2"><div class="dk-cat-overlay"></div><span class="dk-cat-label">Kurtis</span></div>
-        <div class="dk-cat-card dk-cat-bg-3"><div class="dk-cat-overlay"></div><span class="dk-cat-label">On Sale</span></div>
-        <?php endif; ?>
-    </div>
+        <li>
+            <a class="dk-cats-item" href="<?php echo esc_url(get_term_link($cat)); ?>">
+                <span class="dk-cats-img">
+                    <?php if ($img_url) : ?>
+                    <img src="<?php echo esc_url($img_url); ?>" alt="" loading="lazy" />
+                    <?php endif; ?>
+                </span>
+                <span class="dk-cats-name"><?php echo esc_html(html_entity_decode($cat->name, ENT_QUOTES, 'UTF-8')); ?></span>
+            </a>
+        </li>
+        <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
 </section>
 
 <!-- NEW ARRIVALS PRODUCTS -->
@@ -272,39 +266,5 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         </li>
     </ul>
 </section>
-
-<!-- BKASH BAR -->
-<!-- PAYMENT METHODS STRIP -->
-<div class="dk-payment-strip">
-    <div class="dk-payment-strip-inner">
-        <div class="dk-payment-label">Secure payment via</div>
-        <div class="dk-payment-icons">
-            <!-- bKash -->
-            <div class="dk-pay-icon dk-pay-bkash">
-                <svg viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <text x="0" y="18" font-family="Arial" font-size="14" font-weight="bold" fill="#E2136E">bKash</text>
-                </svg>
-            </div>
-            <!-- COD -->
-            <div class="dk-pay-icon dk-pay-cod">
-                <svg viewBox="0 0 60 24" fill="none">
-                    <text x="0" y="18" font-family="Arial" font-size="13" font-weight="bold" fill="#888">COD</text>
-                </svg>
-            </div>
-            <!-- SSL -->
-            <div class="dk-pay-icon dk-pay-ssl">
-                <svg viewBox="0 0 80 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="0" y="0" width="80" height="24" rx="2" fill="#1A1714"/>
-                    <text x="8" y="17" font-family="Arial" font-size="11" font-weight="bold" fill="#D4891A">SSL</text>
-                    <text x="32" y="17" font-family="Arial" font-size="11" fill="#888">Secured</text>
-                </svg>
-            </div>
-        </div>
-        <div class="dk-payment-divider"></div>
-        <div class="dk-payment-checkout-note">
-            All transactions are encrypted and secure
-        </div>
-    </div>
-</div>
 
 <?php get_footer(); ?>
