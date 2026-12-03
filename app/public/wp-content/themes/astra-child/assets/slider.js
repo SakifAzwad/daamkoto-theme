@@ -1,5 +1,5 @@
 /* Daam Koto - main JS (single clean version) */
-function dkSwitchTab(target) {
+function dkSwitchTab(target, scroll) {
   var btns = document.querySelectorAll(".dk-tab-btn");
   var panels = document.querySelectorAll(".dk-tab-panel");
   btns.forEach(function (b) {
@@ -12,44 +12,87 @@ function dkSwitchTab(target) {
   if (btn) btn.classList.add("active");
   var panel = document.getElementById("dk-tab-" + target);
   if (panel) panel.classList.add("active");
+  if (scroll) {
+    var wrap = document.querySelector(".dk-single-tabs-wrap");
+    if (wrap) {
+      setTimeout(function () {
+        wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+  }
 }
 document.addEventListener("DOMContentLoaded", function () {
-  /* HERO SLIDER */
-  var slides = document.querySelectorAll("#dkSlider .dk-slide");
-  var dots = document.querySelectorAll(".dk-slider-dot");
-  var nameEl = document.getElementById("dkProductName");
-  var priceEl = document.getElementById("dkProductPrice");
-  var linkEl = document.getElementById("dkProductLink");
+  /* HERO SLIDER (homepage): "দাম কতো?" is answered by the price of the piece
+     on screen. Each slide carries data-name / data-price / data-link; the
+     answer block fades out, takes the new values and fades back in. */
+  var hero = document.getElementById("dkHero");
+  var slides = hero ? hero.querySelectorAll(".dk-qa-slide") : [];
+  var dots = hero ? hero.querySelectorAll(".dk-qa-dot") : [];
+  var answer = document.getElementById("dkHeroAnswer");
+  var nameEl = document.getElementById("dkHeroName");
+  var priceEl = document.getElementById("dkHeroPrice");
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current = 0,
-    timer;
-  if (slides.length) {
-    function upd(i) {
-      var s = slides[i];
-      if (nameEl) nameEl.textContent = s.getAttribute("data-name") || "";
+    timer = null;
+  if (slides.length > 1) {
+    var showAnswer = function (s) {
+      if (nameEl) {
+        nameEl.textContent = s.getAttribute("data-name") || "";
+        nameEl.href = s.getAttribute("data-link") || "#";
+      }
       if (priceEl) priceEl.textContent = s.getAttribute("data-price") || "";
-      if (linkEl) linkEl.href = s.getAttribute("data-link") || "#";
-    }
-    function go(i) {
+    };
+    var go = function (i) {
+      if (i === current) return;
       slides[current].classList.remove("active");
-      if (dots[current]) dots[current].classList.remove("active");
+      slides[current].setAttribute("tabindex", "-1");
+      slides[current].setAttribute("aria-hidden", "true");
+      if (dots[current]) {
+        dots[current].classList.remove("active");
+        dots[current].removeAttribute("aria-current");
+      }
       current = i;
-      slides[current].classList.add("active");
-      if (dots[current]) dots[current].classList.add("active");
-      upd(current);
-    }
-    function auto() {
+      var s = slides[current];
+      s.classList.add("active");
+      s.removeAttribute("tabindex");
+      s.removeAttribute("aria-hidden");
+      if (dots[current]) {
+        dots[current].classList.add("active");
+        dots[current].setAttribute("aria-current", "true");
+      }
+      if (reduceMotion || !answer) {
+        showAnswer(s);
+        return;
+      }
+      answer.classList.add("is-changing");
+      setTimeout(function () {
+        showAnswer(s);
+        answer.classList.remove("is-changing");
+      }, 280);
+    };
+    var stop = function () {
+      if (timer) clearInterval(timer);
+      timer = null;
+    };
+    var start = function () {
+      if (reduceMotion) return;
+      stop();
       timer = setInterval(function () {
         go((current + 1) % slides.length);
-      }, 3500);
-    }
+      }, 5000);
+    };
     dots.forEach(function (d, i) {
       d.addEventListener("click", function () {
-        clearInterval(timer);
         go(i);
-        auto();
+        start();
       });
     });
-    auto();
+    hero.addEventListener("mouseenter", stop);
+    hero.addEventListener("mouseleave", start);
+    hero.addEventListener("focusin", stop);
+    start();
   }
   /* BURGER */
   var burger = document.getElementById("dkBurger");

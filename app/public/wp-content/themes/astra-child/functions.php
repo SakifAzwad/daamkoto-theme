@@ -5,21 +5,35 @@ function astra_child_enqueue_styles() {
         'astra-parent-style',
         get_template_directory_uri() . '/style.css'
     );
+    // Version = file modification time: browsers and LiteSpeed cache the file,
+    // and get the new one as soon as it changes.
     wp_enqueue_style(
         'astra-child-style',
         get_stylesheet_directory_uri() . '/style.css',
         array('astra-parent-style'),
-        '1.0.0'
+        filemtime(get_stylesheet_directory() . '/style.css')
     );
     // Google Fonts
     wp_enqueue_style(
         'dk-fonts',
-        'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap',
+        // Tiro Bangla: Bengali glyphs (Playfair and DM Sans have none), so "দাম কতো?" looks the same on every device.
+        'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Tiro+Bangla&display=swap',
         array(),
         null
     );
 }
 add_action('wp_enqueue_scripts', 'astra_child_enqueue_styles');
+
+// Homepage styles (assets/home.css), after the main stylesheet.
+add_action('wp_enqueue_scripts', function() {
+    if (!is_front_page()) return;
+    wp_enqueue_style(
+        'dk-home',
+        get_stylesheet_directory_uri() . '/assets/home.css',
+        array('astra-child-style'),
+        filemtime(get_stylesheet_directory() . '/assets/home.css')
+    );
+});
 
 // Remove Astra page title on front page
 add_filter('astra_the_title', function($title) {
@@ -40,9 +54,6 @@ add_filter('astra_footer_credits', function() {
 
 // Remove WordPress generator meta tag
 remove_action('wp_head', 'wp_generator');
-
-// Enqueue homepage slider script
-
 
 // Add the Logo Bar at the very top of the site (above Astra's navbar)
 add_action( 'astra_header_before', 'dk_add_logo_bar' );
@@ -69,48 +80,17 @@ function dk_add_logo_bar() {
     <?php
 }
 
-
-// Force our custom footer on all WooCommerce pages
-add_action('wp_footer', function() {
-    if (is_woocommerce() && !is_front_page()) {
-        // Footer is rendered via get_footer() in templates
-    }
-});
-
 // Remove WooCommerce default breadcrumb (we use our own)
 add_filter('woocommerce_breadcrumb_defaults', function($defaults) {
     return array_merge($defaults, array('wrap_before' => '', 'wrap_after' => ''));
 });
-
-// Add dkSwitchTab as inline script before our main JS
-add_action('wp_head', function() {
-    if (is_product()) :
-    ?>
-    <script>
-    function dkSwitchTab(target) {
-        var btns   = document.querySelectorAll('.dk-tab-btn');
-        var panels = document.querySelectorAll('.dk-tab-panel');
-        btns.forEach(function(b)   { b.classList.remove('active'); });
-        panels.forEach(function(p) { p.classList.remove('active'); });
-        var btn = document.querySelector('[data-tab="' + target + '"]');
-        if (btn) btn.classList.add('active');
-        var panel = document.getElementById('dk-tab-' + target);
-        if (panel) panel.classList.add('active');
-        var wrap = document.querySelector('.dk-single-tabs-wrap');
-        if (wrap) setTimeout(function() { wrap.scrollIntoView({behavior:'smooth',block:'start'}); }, 50);
-    }
-    </script>
-    <?php
-    endif;
-}, 5);
-
 
 function dk_enqueue_scripts() {
     wp_enqueue_script(
         'dk-main',
         get_stylesheet_directory_uri() . '/assets/slider.js',
         array('jquery'),
-        '4.0.' . time(),
+        filemtime(get_stylesheet_directory() . '/assets/slider.js'),
         true  // Load in footer
     );
 }
@@ -320,7 +300,7 @@ function dk_custom_cart() {
                     </a>
 
                     <div class="dk-cart-trust">
-                        <div class="dk-cart-trust-item"><span>✦</span> Free delivery inside Chittagong on ৳999+</div>
+                        <div class="dk-cart-trust-item"><span>✦</span> Delivery ৳70 inside Chittagong city, ৳150 elsewhere</div>
                         <div class="dk-cart-trust-item"><span>✦</span> bKash, Nagad & Cash on Delivery</div>
                         <div class="dk-cart-trust-item"><span>✦</span> Easy 3-day exchange policy</div>
                     </div>

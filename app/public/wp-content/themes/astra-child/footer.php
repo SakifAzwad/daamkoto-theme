@@ -45,7 +45,7 @@
             <div class="dk-footer-col-title">About</div>
             <ul class="dk-footer-links">
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('about-us'))); ?>">Our story</a></li>
-                <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('privacy-policy'))); ?>">Privacy policy</a></li>
+                <li><a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Privacy policy</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('terms-conditions'))); ?>">Terms &amp; conditions</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Track order</a></li>
             </ul>

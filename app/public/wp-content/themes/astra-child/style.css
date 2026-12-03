@@ -37,7 +37,12 @@ Text Domain: astra-child
   --dk-amber2:     #C8820F;
   --dk-cream:      #F5F0E8;
   --dk-text:       #B0A090;
-  --dk-text-dim:   #666666;
+  /* Secondary text, raised in Dec 2026 for legibility on black
+     (was #666 and a scatter of #333–#777): dim ≈ 5:1, soft ≈ 7:1 on #0A0A0A. */
+  --dk-text-dim:   #8A847A;
+  --dk-text-soft:  #A39D92;
+  /* Bengali type: Playfair and DM Sans have no Bengali glyphs. */
+  --dk-bn:         'Tiro Bangla';
   --dk-bkash:      #E2136E;
 }
 
@@ -55,14 +60,14 @@ html {
 body {
   background-color: var(--dk-black) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   color: var(--dk-cream) !important;
   line-height: 1.2;
 }
@@ -122,7 +127,7 @@ img {
   letter-spacing: 0.14em;
   padding: 9px 20px;
   text-transform: uppercase;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
 }
 
 /* ============================================================
@@ -140,7 +145,7 @@ img {
 .site-title a,
 .ast-site-identity .site-title a {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 15px !important;
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
@@ -152,7 +157,7 @@ img {
 .ast-main-navigation a,
 #ast-hf-menu-1 a {
   color: var(--dk-text-dim) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
@@ -199,7 +204,7 @@ p.demo_store {
 .dk-ticker-inner {
   display: inline-block;
   animation: dkTicker 24s linear infinite;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -280,7 +285,7 @@ p.demo_store {
 }
 
 .dk-eyebrow-text {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -289,7 +294,7 @@ p.demo_store {
 }
 
 .dk-hero-bn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 60px;
   font-weight: 700;
   color: var(--dk-amber);
@@ -298,7 +303,7 @@ p.demo_store {
 }
 
 .dk-hero-en {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 34px;
   font-weight: 400;
   font-style: italic;
@@ -315,7 +320,7 @@ p.demo_store {
 }
 
 .dk-hero-sub {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 14px;
   font-weight: 300;
   color: var(--dk-text-dim);
@@ -333,7 +338,7 @@ p.demo_store {
 .dk-btn-primary {
   background: var(--dk-amber);
   color: var(--dk-black);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -354,7 +359,7 @@ p.demo_store {
 .dk-btn-ghost {
   background: transparent;
   color: var(--dk-amber);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -426,7 +431,7 @@ p.demo_store {
 }
 
 .dk-price-label {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -436,16 +441,16 @@ p.demo_store {
 }
 
 .dk-price-val {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 26px;
   color: var(--dk-cream);
   line-height: 1;
 }
 
 .dk-price-sub {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
-  color: #444;
+  color: var(--dk-text-dim);
   margin-top: 4px;
   letter-spacing: 0.06em;
 }
@@ -468,7 +473,7 @@ p.demo_store {
 }
 
 .dk-badge-text {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -521,7 +526,7 @@ p.demo_store {
 }
 
 .dk-section-eyebrow {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -531,7 +536,7 @@ p.demo_store {
 }
 
 .dk-section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 28px;
   font-weight: 400;
   color: var(--dk-cream);
@@ -539,16 +544,16 @@ p.demo_store {
 
 .dk-section-title em {
   font-style: italic;
-  color: #555;
+  color: var(--dk-text-dim);
 }
 
 .dk-view-all {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #444;
+  color: var(--dk-text-dim);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -619,7 +624,7 @@ p.demo_store {
 .dk-cat-label {
   position: relative;
   z-index: 1;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -678,7 +683,7 @@ p.demo_store {
   position: absolute;
   top: 10px;
   left: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -703,7 +708,7 @@ p.demo_store {
 }
 
 .dk-product-name {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   font-weight: 300;
   color: #AAA;
@@ -719,15 +724,15 @@ p.demo_store {
 }
 
 .dk-product-price {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 18px;
   color: var(--dk-cream);
 }
 
 .dk-product-price-old {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px;
-  color: #333;
+  color: var(--dk-text-dim);
   text-decoration: line-through;
 }
 
@@ -738,10 +743,10 @@ p.demo_store {
 }
 
 .dk-size-tag {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
-  color: #444;
+  color: var(--dk-text-dim);
   border: 1px solid var(--dk-border);
   padding: 3px 7px;
   letter-spacing: 0.06em;
@@ -766,7 +771,7 @@ p.demo_store {
 }
 
 .dk-story-sup {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -776,7 +781,7 @@ p.demo_store {
 }
 
 .dk-story-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 26px;
   color: var(--dk-black);
   line-height: 1.3;
@@ -787,7 +792,7 @@ p.demo_store {
 }
 
 .dk-story-sub {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   color: rgba(10,10,10,0.5);
   margin-top: 6px;
@@ -804,14 +809,14 @@ p.demo_store {
 }
 
 .dk-stat-num {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 32px;
   color: var(--dk-black);
   line-height: 1;
 }
 
 .dk-stat-label {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -853,7 +858,7 @@ p.demo_store {
 }
 
 .dk-review-text {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 13px;
   font-weight: 300;
   color: #888;
@@ -864,7 +869,7 @@ p.demo_store {
 
 .dk-review-text::before {
   content: '"';
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 28px;
   color: var(--dk-amber);
   line-height: 0;
@@ -887,7 +892,7 @@ p.demo_store {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 14px;
   font-weight: 600;
   color: var(--dk-black);
@@ -899,22 +904,22 @@ p.demo_store {
 .dk-av-3 { background: #6B8B6B; }
 
 .dk-review-name {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   font-weight: 600;
   color: var(--dk-cream);
 }
 
 .dk-review-location {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
-  color: #444;
+  color: var(--dk-text-dim);
   letter-spacing: 0.04em;
 }
 
 .dk-review-verified {
   margin-left: auto;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -964,7 +969,7 @@ p.demo_store {
 }
 
 .dk-pack-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -974,10 +979,10 @@ p.demo_store {
 }
 
 .dk-pack-desc {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   font-weight: 300;
-  color: #555;
+  color: var(--dk-text-dim);
   line-height: 1.7;
 }
 
@@ -996,7 +1001,7 @@ p.demo_store {
 }
 
 .dk-bkash-title {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 22px;
   color: var(--dk-cream);
   margin-bottom: 4px;
@@ -1008,16 +1013,16 @@ p.demo_store {
 }
 
 .dk-bkash-sub {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
-  color: #444;
+  color: var(--dk-text-dim);
   letter-spacing: 0.02em;
 }
 
 .dk-bkash-btn {
   background: var(--dk-bkash);
   color: #fff;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px;
   font-weight: 700;
   padding: 14px 28px;
@@ -1062,7 +1067,7 @@ p.demo_store {
 }
 
 .dk-footer-logo-en {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1071,7 +1076,7 @@ p.demo_store {
 }
 
 .dk-footer-logo-bn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--dk-amber);
@@ -1079,10 +1084,10 @@ p.demo_store {
 }
 
 .dk-footer-desc {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   font-weight: 300;
-  color: #3A3530;
+  color: var(--dk-text-dim);
   line-height: 1.8;
   margin-bottom: 20px;
 }
@@ -1119,7 +1124,7 @@ p.demo_store {
 }
 
 .dk-footer-col-title {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -1139,10 +1144,10 @@ p.demo_store {
 
 .dk-footer-links li a,
 .dk-footer-links li {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 12px;
   font-weight: 300;
-  color: #3A3530;
+  color: var(--dk-text-dim);
   cursor: pointer;
   transition: color 0.2s;
   text-decoration: none;
@@ -1162,9 +1167,9 @@ p.demo_store {
 }
 
 .dk-footer-copy {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 10px;
-  color: #1E1A16;
+  color: var(--dk-text-dim);
   letter-spacing: 0.04em;
 }
 
@@ -1175,14 +1180,14 @@ p.demo_store {
 }
 
 .dk-pay-tag {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 5px 10px;
   border: 1px solid #1E1A16;
-  color: #2A2520;
+  color: var(--dk-text-dim);
 }
 
 .dk-pay-tag.bk {
@@ -1211,7 +1216,7 @@ p.demo_store {
 .woocommerce .cart-collaterals .cart_totals .checkout-button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -1232,14 +1237,14 @@ p.demo_store {
 .woocommerce .price,
 .woocommerce .amount {
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
 }
 
 /* Sale badge */
 .woocommerce span.onsale {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-weight: 700 !important;
   border-radius: 0 !important;
 }
@@ -1258,7 +1263,7 @@ p.demo_store {
 /* Product titles */
 .woocommerce ul.products li.product .woocommerce-loop-product__title {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 300 !important;
 }
@@ -1274,7 +1279,7 @@ p.demo_store {
 .woocommerce table.shop_table th {
   background: var(--dk-card) !important;
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
@@ -1297,7 +1302,7 @@ p.demo_store {
   color: var(--dk-cream) !important;
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   padding: 10px 14px !important;
 }
 
@@ -1311,7 +1316,7 @@ p.demo_store {
 .woocommerce form label,
 .woocommerce-checkout label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 500 !important;
 }
@@ -1505,7 +1510,7 @@ p.demo_store {
 }
 
 .page-template-default .entry-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 40px !important;
   font-weight: 400 !important;
   color: var(--dk-cream) !important;
@@ -1517,7 +1522,7 @@ p.demo_store {
 }
 
 .page-template-default .entry-content p {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 300 !important;
   color: #888 !important;
@@ -1526,7 +1531,7 @@ p.demo_store {
 }
 
 .page-template-default .entry-content h2 {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 22px !important;
   color: var(--dk-cream) !important;
   margin: 36px 0 14px !important;
@@ -1536,7 +1541,7 @@ p.demo_store {
 }
 
 .page-template-default .entry-content h3 {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
@@ -1548,7 +1553,7 @@ p.demo_store {
 .page-template-default .entry-content ul,
 .page-template-default .entry-content ol {
   color: #888 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 300 !important;
   line-height: 1.9 !important;
@@ -1579,7 +1584,7 @@ p.demo_store {
   width: 100% !important;
   border-collapse: collapse !important;
   margin: 24px 0 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .page-template-default .entry-content table th {
@@ -1647,7 +1652,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-contact-label {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1657,7 +1662,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-contact-value {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 13px;
   color: #888;
   font-weight: 300;
@@ -1670,7 +1675,7 @@ body.page [class*="contact"] .entry-content {
 
 .wpforms-form .wpforms-field-label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.1em !important;
@@ -1687,7 +1692,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 12px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   width: 100% !important;
 }
@@ -1706,7 +1711,7 @@ body.page [class*="contact"] .entry-content {
 .wpforms-form button[type=submit] {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -1748,8 +1753,8 @@ body.page [class*="contact"] .entry-content {
 
 .ast-breadcrumbs-wrapper span,
 .ast-breadcrumbs-wrapper a {
-  color: #444 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  color: var(--dk-text-dim) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.06em !important;
 }
@@ -1765,7 +1770,7 @@ body.page [class*="contact"] .entry-content {
   background: var(--dk-card) !important;
   border-top-color: var(--dk-amber) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 
@@ -1780,7 +1785,7 @@ body.page [class*="contact"] .entry-content {
 
 .woocommerce-cart .entry-title,
 .woocommerce-cart .page-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 36px !important;
   color: var(--dk-cream) !important;
   font-weight: 400 !important;
@@ -1799,7 +1804,7 @@ body.page [class*="contact"] .entry-content {
 .woocommerce table.shop_table thead th {
   background: var(--dk-card) !important;
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
@@ -1824,7 +1829,7 @@ body.page [class*="contact"] .entry-content {
 /* Product name in cart */
 .woocommerce table.cart td.product-name a {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 400 !important;
 }
@@ -1837,7 +1842,7 @@ body.page [class*="contact"] .entry-content {
 .woocommerce table.cart td.product-price,
 .woocommerce table.cart td.product-subtotal {
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
 }
 
@@ -1848,14 +1853,14 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 8px 12px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   width: 70px !important;
   text-align: center !important;
 }
 
 /* Remove button */
 .woocommerce table.cart td.product-remove a {
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   font-size: 18px !important;
   transition: color 0.2s !important;
 }
@@ -1893,7 +1898,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 10px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -1911,7 +1916,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .woocommerce .cart_totals h2 {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -1932,7 +1937,7 @@ body.page [class*="contact"] .entry-content {
   border: none !important;
   border-bottom: 1px solid var(--dk-border) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -1946,7 +1951,7 @@ body.page [class*="contact"] .entry-content {
   border: none !important;
   border-bottom: 1px solid var(--dk-border) !important;
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
   padding: 14px 0 !important;
   text-align: right !important;
@@ -1967,7 +1972,7 @@ body.page [class*="contact"] .entry-content {
 .woocommerce .cart_totals .wc-proceed-to-checkout a.checkout-button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -1990,7 +1995,7 @@ body.page [class*="contact"] .entry-content {
 ============================================================ */
 .woocommerce-checkout .entry-title,
 .woocommerce-checkout .page-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 36px !important;
   color: var(--dk-cream) !important;
   font-weight: 400 !important;
@@ -2008,7 +2013,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Checkout headings */
 .woocommerce-checkout h3 {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -2032,7 +2037,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 12px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   width: 100% !important;
   transition: border-color 0.2s !important;
@@ -2049,7 +2054,7 @@ body.page [class*="contact"] .entry-content {
 /* Checkout labels */
 .woocommerce-checkout label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.06em !important;
@@ -2059,7 +2064,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Order review box */
 #order_review_heading {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -2085,7 +2090,7 @@ body.page [class*="contact"] .entry-content {
   border: none !important;
   border-bottom: 1px solid var(--dk-border) !important;
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
@@ -2098,14 +2103,14 @@ body.page [class*="contact"] .entry-content {
   border: none !important;
   border-bottom: 1px solid var(--dk-border) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   padding: 12px 0 !important;
 }
 
 .woocommerce-checkout-review-order-table .order-total td {
   color: var(--dk-amber) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 20px !important;
   border-bottom: none !important;
 }
@@ -2130,7 +2135,7 @@ body.page [class*="contact"] .entry-content {
 
 .woocommerce-checkout #payment ul.payment_methods li label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -2140,7 +2145,7 @@ body.page [class*="contact"] .entry-content {
 .woocommerce-checkout #payment .payment_box {
   background: var(--dk-mid) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -2152,7 +2157,7 @@ body.page [class*="contact"] .entry-content {
 .woocommerce-checkout #payment #place_order {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -2177,7 +2182,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .woocommerce-order-received h2 {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 24px !important;
   color: var(--dk-cream) !important;
   margin-bottom: 16px !important;
@@ -2185,7 +2190,7 @@ body.page [class*="contact"] .entry-content {
 
 .woocommerce-order-received p {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .woocommerce-notice--success,
@@ -2193,7 +2198,7 @@ body.page [class*="contact"] .entry-content {
   background: var(--dk-card) !important;
   border-top: 3px solid var(--dk-amber) !important;
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   border-radius: 0 !important;
 }
 
@@ -2215,7 +2220,7 @@ body.page [class*="contact"] .entry-content {
 
 .woocommerce-thankyou-order-details li strong {
   display: block !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 20px !important;
   color: var(--dk-amber) !important;
   margin-top: 4px !important;
@@ -2241,7 +2246,7 @@ body.page [class*="contact"] .entry-content {
   display: block !important;
   padding: 12px 16px !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0.06em !important;
   border-bottom: 1px solid var(--dk-border) !important;
@@ -2257,7 +2262,7 @@ body.page [class*="contact"] .entry-content {
 
 .woocommerce-MyAccount-content {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .woocommerce-MyAccount-content p {
@@ -2282,7 +2287,7 @@ body.page [class*="contact"] .entry-content {
 .wp-block-woocommerce-checkout h2,
 .wc-block-checkout h2,
 .wc-block-components-title {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -2295,7 +2300,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Page title */
 .woocommerce-checkout .entry-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 36px !important;
   color: var(--dk-cream) !important;
   font-weight: 400 !important;
@@ -2317,7 +2322,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 12px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
 }
 
@@ -2334,7 +2339,7 @@ body.page [class*="contact"] .entry-content {
 .wc-block-components-select label,
 .wc-block-checkout label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.06em !important;
@@ -2351,13 +2356,13 @@ body.page [class*="contact"] .entry-content {
 .wc-block-order-summary-item__description,
 .wc-block-components-order-summary-item__description {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .wc-block-components-order-summary-item__individual-price,
 .wc-block-components-order-summary-item__total-price {
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
 }
 
 /* Totals */
@@ -2368,13 +2373,13 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-components-totals-item__label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
 }
 
 .wc-block-components-totals-item__value {
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
 }
 
@@ -2404,13 +2409,13 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-components-radio-control__label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
 }
 
 .wc-block-components-radio-control__description {
   color: var(--dk-text-dim) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -2419,7 +2424,7 @@ body.page [class*="contact"] .entry-content {
 .wc-block-checkout__place-order button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -2439,7 +2444,7 @@ body.page [class*="contact"] .entry-content {
 /* Return to cart link */
 .wc-block-checkout__return-to-cart-link {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -2450,7 +2455,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 10px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .wc-block-components-totals-coupon__button {
@@ -2458,7 +2463,7 @@ body.page [class*="contact"] .entry-content {
   color: var(--dk-amber) !important;
   border: 1px solid var(--dk-amber) !important;
   border-radius: 0 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.1em !important;
@@ -2478,13 +2483,13 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-components-radio-control-accordion-option__label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 /* Privacy policy text */
 .wc-block-checkout__privacy-policy {
-  color: #444 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  color: var(--dk-text-dim) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
 }
 
@@ -2507,14 +2512,14 @@ body.page [class*="contact"] .entry-content {
   background: var(--dk-card) !important;
   border-left: 3px solid var(--dk-amber) !important;
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   border-radius: 0 !important;
 }
 
 /* Step indicator text */
 .wc-block-checkout__add-note .wc-block-checkout__add-note-label {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -2523,7 +2528,7 @@ body.page [class*="contact"] .entry-content {
   color: var(--dk-cream) !important;
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 /* Checkbox styling */
@@ -2534,7 +2539,7 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-components-checkbox__label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 
@@ -2555,7 +2560,7 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-cart-items__header-title {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
@@ -2573,7 +2578,7 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-cart-item__product-name {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 400 !important;
 }
@@ -2588,7 +2593,7 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-cart-item__prices .wc-block-components-product-price {
   color: var(--dk-cream) !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
 }
 
@@ -2601,7 +2606,7 @@ body.page [class*="contact"] .entry-content {
 
 .wc-block-components-quantity-selector__value {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   background: transparent !important;
 }
 
@@ -2616,8 +2621,8 @@ body.page [class*="contact"] .entry-content {
 
 /* Remove item button */
 .wc-block-cart-item__remove-link {
-  color: #444 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  color: var(--dk-text-dim) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   transition: color 0.2s !important;
 }
@@ -2637,7 +2642,7 @@ body.page [class*="contact"] .entry-content {
 .wc-block-cart__submit-container .wc-block-cart__submit-button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -2678,7 +2683,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Total label font */
 .wc-block-components-totals-footer-item__label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   color: var(--dk-cream) !important;
@@ -2825,13 +2830,13 @@ body.page [class*="contact"] .entry-content {
 
 /* Footer — fix description text visibility */
 .dk-footer-desc {
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
 }
 
 /* Footer links visibility */
 .dk-footer-links li,
 .dk-footer-links li a {
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
 }
 
 .dk-footer-links li:hover,
@@ -2873,7 +2878,7 @@ body.page [class*="contact"] .entry-content {
 
 .dk-ticker-inner {
   font-size: 11px !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
 }
 
 /* Product view button */
@@ -3038,7 +3043,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-logo-main {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 22px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -3048,7 +3053,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-logo-bn {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   color: var(--dk-amber) !important;
@@ -3084,7 +3089,7 @@ body.page [class*="contact"] .entry-content {
 .ast-main-navigation a,
 #ast-hf-menu-1 a {
   color: #888 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.14em !important;
@@ -3223,7 +3228,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Product name — fixed height, truncated if too long */
 .dk-price-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   color: #888 !important;
   letter-spacing: 0.04em !important;
@@ -3239,7 +3244,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Price — always same size */
 .dk-price-val {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 26px !important;
   color: var(--dk-cream) !important;
   line-height: 1 !important;
@@ -3250,7 +3255,7 @@ body.page [class*="contact"] .entry-content {
 /* View button */
 .dk-price-btn {
   display: block !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -3499,7 +3504,7 @@ body.page [class*="contact"] .entry-content {
 .ast-mobile-popup-drawer a,
 .ast-mobile-popup-drawer .menu-item a {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 400 !important;
   border: none !important;
@@ -3640,7 +3645,7 @@ body.page [class*="contact"] .entry-content {
 .ast-mobile-popup-drawer a,
 .ast-mobile-popup-drawer .menu-item a {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 400 !important;
   border: none !important;
@@ -3800,7 +3805,7 @@ body.page [class*="contact"] .entry-content {
 .ast-mobile-popup-content ul li a,
 .ast-header-break-point #ast-hf-menu-1 li a {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
@@ -3862,7 +3867,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .ast-header-break-point .ast-site-identity .site-title a {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
@@ -4070,7 +4075,7 @@ body.page [class*="contact"] .entry-content {
   }
 
   .ast-header-break-point .ast-site-identity .site-title a {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 15px !important;
     font-weight: 700 !important;
     letter-spacing: 0.1em !important;
@@ -4123,7 +4128,7 @@ body.page [class*="contact"] .entry-content {
     font-size: 11px !important;
     letter-spacing: 0.1em !important;
     text-transform: uppercase !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   }
 
   .ast-header-break-point .ast-mobile-menu-buttons .menu-toggle:hover {
@@ -4179,7 +4184,7 @@ body.page [class*="contact"] .entry-content {
     display: block !important;
     padding: 16px 24px !important;
     color: var(--dk-text) !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 12px !important;
     font-weight: 500 !important;
     letter-spacing: 0.12em !important;
@@ -4296,7 +4301,7 @@ body.page [class*="contact"] .entry-content {
     display: block !important;
     padding: 15px 24px !important;
     color: #888 !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 11px !important;
     font-weight: 500 !important;
     letter-spacing: 0.14em !important;
@@ -4372,7 +4377,7 @@ body.page [class*="contact"] .entry-content {
   }
 
   .dk-mobile-logo-en {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 14px !important;
     font-weight: 700 !important;
     letter-spacing: 0.12em !important;
@@ -4381,7 +4386,7 @@ body.page [class*="contact"] .entry-content {
   }
 
   .dk-mobile-logo-bn {
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 11px !important;
     font-weight: 700 !important;
     color: var(--dk-amber) !important;
@@ -4452,7 +4457,7 @@ body.page [class*="contact"] .entry-content {
     display: block !important;
     padding: 14px 24px !important;
     color: #888 !important;
-    font-family: 'DM Sans', sans-serif !important;
+    font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     letter-spacing: 0.14em !important;
@@ -4792,7 +4797,7 @@ body.page [class*="contact"] .entry-content {
 .dk-hover-btn {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -4815,7 +4820,7 @@ body.page [class*="contact"] .entry-content {
   position: absolute !important;
   top: 10px !important;
   left: 10px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
@@ -4834,7 +4839,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-product-name {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   color: #CCC !important;
@@ -4850,15 +4855,15 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-product-price {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 17px !important;
   color: var(--dk-cream) !important;
 }
 
 .dk-product-price-old {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: line-through !important;
 }
 
@@ -4870,9 +4875,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-size-tag {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   border: 1px solid var(--dk-border) !important;
   padding: 3px 7px !important;
   letter-spacing: 0.06em !important;
@@ -4952,7 +4957,7 @@ body.page [class*="contact"] .entry-content {
 .dk-cat-label {
   position: relative !important;
   z-index: 2 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -5034,12 +5039,12 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-payment-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 500 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   white-space: nowrap !important;
 }
 
@@ -5079,9 +5084,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-payment-checkout-note {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #333 !important;
+  color: var(--dk-text-dim) !important;
   letter-spacing: 0.04em !important;
   display: flex !important;
   align-items: center !important;
@@ -5201,7 +5206,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-hero-eyebrow .dk-eyebrow-text {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 500 !important;
   letter-spacing: 0.2em !important;
@@ -5210,7 +5215,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-hero-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 52px !important;
   font-weight: 400 !important;
   color: var(--dk-cream) !important;
@@ -5219,10 +5224,10 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-hero-sub {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 300 !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   margin-bottom: 20px !important;
   letter-spacing: 0.02em !important;
 }
@@ -5233,13 +5238,13 @@ body.page [class*="contact"] .entry-content {
   align-items: center !important;
   justify-content: center !important;
   gap: 8px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.08em !important;
 }
 
 .dk-shop-breadcrumb a {
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: none !important;
   transition: color 0.2s !important;
 }
@@ -5286,7 +5291,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-filter-title {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 600 !important;
   letter-spacing: 0.2em !important;
@@ -5310,10 +5315,10 @@ body.page [class*="contact"] .entry-content {
   align-items: center !important;
   justify-content: space-between !important;
   padding: 9px 12px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 400 !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   text-decoration: none !important;
   letter-spacing: 0.04em !important;
   transition: all 0.2s !important;
@@ -5334,7 +5339,7 @@ body.page [class*="contact"] .entry-content {
 
 .dk-cat-count {
   font-size: 10px !important;
-  color: #333 !important;
+  color: var(--dk-text-dim) !important;
   background: var(--dk-mid) !important;
   padding: 2px 6px !important;
   font-weight: 500 !important;
@@ -5348,10 +5353,10 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-size-filter-btn {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   border: 1px solid var(--dk-border) !important;
   padding: 7px 12px !important;
   text-decoration: none !important;
@@ -5409,15 +5414,15 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-price-filter-wrap .price_slider_amount .price_label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
 }
 
 .dk-price-filter-wrap .price_slider_amount button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
@@ -5430,12 +5435,12 @@ body.page [class*="contact"] .entry-content {
 /* Clear filters */
 .dk-clear-filters {
   display: inline-block !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: none !important;
   border: 1px solid var(--dk-border) !important;
   padding: 8px 16px !important;
@@ -5467,9 +5472,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-result-count {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   letter-spacing: 0.04em !important;
 }
 
@@ -5483,7 +5488,7 @@ body.page [class*="contact"] .entry-content {
   color: var(--dk-text) !important;
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.06em !important;
   padding: 9px 14px !important;
@@ -5554,7 +5559,7 @@ body.page [class*="contact"] .entry-content {
   position: absolute !important;
   top: 10px !important;
   left: 10px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
@@ -5593,7 +5598,7 @@ body.page [class*="contact"] .entry-content {
 .dk-shop-card-overlay-btn {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -5609,7 +5614,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-card-cat {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
@@ -5619,7 +5624,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-card-name {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   color: #CCC !important;
@@ -5634,15 +5639,15 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-price-current {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 17px !important;
   color: var(--dk-cream) !important;
 }
 
 .dk-price-old {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: line-through !important;
 }
 
@@ -5656,7 +5661,7 @@ body.page [class*="contact"] .entry-content {
 
 .dk-shop-pagination a,
 .dk-shop-pagination span {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   color: var(--dk-text) !important;
   background: var(--dk-card) !important;
@@ -5693,9 +5698,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shop-empty p {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   margin-bottom: 24px !important;
 }
 
@@ -5703,19 +5708,23 @@ body.page [class*="contact"] .entry-content {
 .dk-shop-trust {
   background: #0C0C0C !important;
   border-top: 1px solid var(--dk-border) !important;
-  padding: 28px 60px !important;
+  padding: 28px 40px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 0 !important;
-  flex-wrap: wrap !important;
+  /* Desktop: one row; items shrink and their text wraps instead of a whole item
+     dropping to a second line. Tablet/phone layouts below set their own wrapping. */
+  flex-wrap: nowrap !important;
 }
 
 .dk-trust-item {
   display: flex !important;
   align-items: center !important;
   gap: 14px !important;
-  padding: 0 40px !important;
+  padding: 0 28px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
 }
 
 .dk-trust-icon {
@@ -5725,7 +5734,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-trust-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   color: var(--dk-cream) !important;
@@ -5734,9 +5743,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-trust-sub {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   letter-spacing: 0.02em !important;
 }
 
@@ -5780,6 +5789,7 @@ body.page [class*="contact"] .entry-content {
   .dk-shop-trust {
     padding: 24px !important;
     gap: 20px !important;
+    flex-wrap: wrap !important;
   }
 
   .dk-trust-item {
@@ -5854,9 +5864,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-single-breadcrumb a {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: none !important;
   letter-spacing: 0.06em !important;
   transition: color 0.2s !important;
@@ -5867,9 +5877,9 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-single-breadcrumb span {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   letter-spacing: 0.06em !important;
 }
 
@@ -5961,7 +5971,7 @@ body.page [class*="contact"] .entry-content {
   position: absolute !important;
   top: 14px !important;
   left: 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -5985,7 +5995,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-single-cat a {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.2em !important;
@@ -5997,7 +6007,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Product title */
 .dk-single-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 32px !important;
   font-weight: 400 !important;
   color: var(--dk-cream) !important;
@@ -6012,13 +6022,13 @@ body.page [class*="contact"] .entry-content {
 
 .dk-single-price .price,
 .dk-single-price .woocommerce-Price-amount {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 28px !important;
   color: var(--dk-cream) !important;
 }
 
 .dk-single-price del .woocommerce-Price-amount {
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   font-size: 18px !important;
 }
 
@@ -6032,10 +6042,10 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-single-short-desc p {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 300 !important;
-  color: #777 !important;
+  color: var(--dk-text-soft) !important;
   line-height: 1.85 !important;
   margin-bottom: 8px !important;
 }
@@ -6053,7 +6063,7 @@ body.page [class*="contact"] .entry-content {
 /* Variation label */
 .dk-single-info .variations label,
 .dk-single-info table.variations td.label label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -6083,7 +6093,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 11px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0.06em !important;
   width: 100% !important;
@@ -6098,9 +6108,9 @@ body.page [class*="contact"] .entry-content {
 
 /* Clear variation link */
 .dk-single-info .reset_variations {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: none !important;
   letter-spacing: 0.06em !important;
 }
@@ -6137,7 +6147,7 @@ body.page [class*="contact"] .entry-content {
   width: 52px !important;
   height: 48px !important;
   text-align: center !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
   outline: none !important;
   padding: 0 !important;
@@ -6169,7 +6179,7 @@ body.page [class*="contact"] .entry-content {
 .dk-single-info button.single_add_to_cart_button {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -6190,7 +6200,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Out of stock */
 .dk-single-info .stock.out-of-stock {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
@@ -6199,7 +6209,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-single-info .stock.in-stock {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   letter-spacing: 0.08em !important;
   color: #5A9A5A !important;
@@ -6218,10 +6228,10 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 300 !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
 }
 
 .dk-trust-bullet-icon {
@@ -6244,19 +6254,19 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-meta-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   min-width: 80px !important;
 }
 
 .dk-meta-val {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
 }
 
 .dk-meta-val a {
@@ -6277,12 +6287,12 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-tab-btn {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   background: transparent !important;
   border: none !important;
   border-bottom: 2px solid transparent !important;
@@ -6306,7 +6316,7 @@ body.page [class*="contact"] .entry-content {
 
 .dk-tab-count {
   font-size: 10px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
 }
 
 /* Tab panels */
@@ -6324,16 +6334,16 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-tab-content p {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 300 !important;
-  color: #777 !important;
+  color: var(--dk-text-soft) !important;
   line-height: 1.9 !important;
   margin-bottom: 14px !important;
 }
 
 .dk-tab-empty {
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   font-style: italic !important;
 }
 
@@ -6345,7 +6355,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-size-guide-title {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -6357,7 +6367,7 @@ body.page [class*="contact"] .entry-content {
 .dk-size-table {
   width: 100% !important;
   border-collapse: collapse !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 .dk-size-table th {
@@ -6375,7 +6385,7 @@ body.page [class*="contact"] .entry-content {
 .dk-size-table td {
   padding: 11px 16px !important;
   font-size: 13px !important;
-  color: #777 !important;
+  color: var(--dk-text-soft) !important;
   border: 1px solid var(--dk-border) !important;
   background: var(--dk-black) !important;
 }
@@ -6410,7 +6420,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shipping-title {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
@@ -6419,10 +6429,10 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-shipping-desc {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 300 !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   line-height: 1.7 !important;
 }
 
@@ -6434,7 +6444,7 @@ body.page [class*="contact"] .entry-content {
 .dk-tab-content .comment-form-comment label,
 .dk-tab-content .comment-form label {
   color: var(--dk-text) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.08em !important;
@@ -6448,7 +6458,7 @@ body.page [class*="contact"] .entry-content {
   border: 1px solid var(--dk-border) !important;
   border-radius: 0 !important;
   padding: 12px 14px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   width: 100% !important;
 }
 
@@ -6460,7 +6470,7 @@ body.page [class*="contact"] .entry-content {
 
 .dk-tab-content #reply-title,
 .dk-tab-content .woocommerce-Reviews-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 20px !important;
   color: var(--dk-cream) !important;
   font-weight: 400 !important;
@@ -6470,7 +6480,7 @@ body.page [class*="contact"] .entry-content {
 .dk-tab-content .comment-form .form-submit input {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -6484,8 +6494,8 @@ body.page [class*="contact"] .entry-content {
 /* Review message */
 .dk-tab-content .woocommerce-no-reviews,
 .dk-tab-content p.noreviews {
-  color: #444 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  color: var(--dk-text-dim) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-style: italic !important;
 }
@@ -6529,7 +6539,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-sticky-atc-name {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   color: var(--dk-cream) !important;
   flex: 1 !important;
@@ -6539,7 +6549,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-sticky-atc-price {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
   color: var(--dk-amber) !important;
   flex-shrink: 0 !important;
@@ -6548,7 +6558,7 @@ body.page [class*="contact"] .entry-content {
 .dk-sticky-atc-btn {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -6714,7 +6724,7 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.1em !important;
@@ -6799,7 +6809,7 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   color: rgba(245,240,232,0.6) !important;
   letter-spacing: 0.06em !important;
@@ -6824,7 +6834,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-size-selector-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
@@ -6840,10 +6850,10 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 5px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 400 !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   text-decoration: none !important;
   letter-spacing: 0.08em !important;
   border-bottom: 1px solid var(--dk-border) !important;
@@ -6867,11 +6877,11 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.06em !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   border: 1px solid var(--dk-border) !important;
   cursor: pointer !important;
   transition: all 0.2s !important;
@@ -6908,7 +6918,7 @@ body.page [class*="contact"] .entry-content {
 
 /* Variation message */
 .dk-variation-msg {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   color: #888 !important;
   margin-top: 8px !important;
@@ -6972,7 +6982,7 @@ body.page [class*="contact"] .entry-content {
   border-left: 1px solid var(--dk-border) !important;
   border-right: 1px solid var(--dk-border) !important;
   text-align: center !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 17px !important;
   outline: none !important;
   padding: 0 !important;
@@ -6990,7 +7000,7 @@ body.page [class*="contact"] .entry-content {
   height: 50px !important;
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -7025,10 +7035,10 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 300 !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   line-height: 1.4 !important;
 }
 
@@ -7051,23 +7061,23 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-no-reviews-title {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 20px !important;
   color: var(--dk-cream) !important;
   margin-bottom: 8px !important;
 }
 
 .dk-no-reviews p {
-  color: #555 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  color: var(--dk-text-dim) !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
 }
 
 /* ── SIZE NOTE ── */
 .dk-size-note {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   font-style: italic !important;
   margin-top: 14px !important;
   line-height: 1.6 !important;
@@ -7094,7 +7104,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-sticky-name {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   color: var(--dk-cream) !important;
   white-space: nowrap !important;
@@ -7104,7 +7114,7 @@ body.page [class*="contact"] .entry-content {
 }
 
 .dk-sticky-price {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
   color: var(--dk-amber) !important;
 }
@@ -7112,7 +7122,7 @@ body.page [class*="contact"] .entry-content {
 .dk-sticky-atc-btn {
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -7142,7 +7152,7 @@ body.page [class*="contact"] .entry-content {
 /* Category color fix */
 .dk-single-cat a {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   font-weight: 600 !important;
   letter-spacing: 0.2em !important;
@@ -7200,7 +7210,7 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   color: rgba(245,240,232,0.6) !important;
   letter-spacing: 0.06em !important;
@@ -7222,9 +7232,9 @@ body.page [class*="contact"] .entry-content {
 
 /* Out of stock message */
 .dk-out-of-stock-msg {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   background: var(--dk-card) !important;
   border: 1px solid var(--dk-border) !important;
   border-left: 3px solid #E2136E !important;
@@ -7235,9 +7245,9 @@ body.page [class*="contact"] .entry-content {
 
 /* Variation success/error messages */
 .dk-variation-msg {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
-  color: #555 !important;
+  color: var(--dk-text-dim) !important;
   margin-top: 10px !important;
   min-height: 18px !important;
   letter-spacing: 0.04em !important;
@@ -7281,7 +7291,7 @@ body.page [class*="contact"] .entry-content {
   height: 50px !important;
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -7351,7 +7361,7 @@ body.page [class*="contact"] .entry-content {
   border-left: 1px solid var(--dk-border) !important;
   border-right: 1px solid var(--dk-border) !important;
   text-align: center !important;
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 16px !important;
   outline: none !important;
   -moz-appearance: textfield !important;
@@ -7369,10 +7379,10 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
-  color: #666 !important;
+  color: var(--dk-text-soft) !important;
   border: 1px solid var(--dk-border) !important;
   cursor: pointer !important;
   transition: all 0.15s !important;
@@ -7404,12 +7414,12 @@ body.page [class*="contact"] .entry-content {
   border-bottom: 2px solid transparent !important;
   padding: 18px 24px !important;
   cursor: pointer !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: #444 !important;
+  color: var(--dk-text-dim) !important;
   transition: all 0.2s !important;
   margin-bottom: -1px !important;
   position: relative !important;
@@ -7514,7 +7524,7 @@ body.page [class*="contact"] .entry-content {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   color: rgba(245,240,232,0.7) !important;
   background: rgba(10,10,10,0.6) !important;
@@ -7603,7 +7613,7 @@ body.page [class*="contact"] .entry-content {
   right: -6px !important;
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 9px !important;
   font-weight: 700 !important;
   min-width: 16px !important;
@@ -7618,7 +7628,7 @@ body.page [class*="contact"] .entry-content {
 /* Hide badge when empty */
 .dk-cart-count:not(.has-items) {
   background: #333 !important;
-  color: #777 !important;
+  color: var(--dk-text-soft) !important;
 }
 
 /* Desktop nav cart item */
@@ -7682,18 +7692,18 @@ body.page [class*="contact"] .entry-content {
 }
 .dk-cart-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 .dk-cart-breadcrumb {
-  font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.06em;
-  color: #666; margin-bottom: 18px; text-transform: uppercase;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; letter-spacing: 0.06em;
+  color: var(--dk-text-soft); margin-bottom: 18px; text-transform: uppercase;
 }
 .dk-cart-breadcrumb a { color: #888; text-decoration: none; }
 .dk-cart-breadcrumb a:hover { color: var(--dk-amber); }
 .dk-cart-breadcrumb span { margin: 0 8px; }
 .dk-cart-hero-title {
-  font-family: 'Playfair Display', serif; font-size: 46px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 46px; color: var(--dk-cream);
   margin: 0 0 8px; font-weight: 500; line-height: 1;
 }
 .dk-cart-hero-title em { color: var(--dk-amber); font-style: italic; }
-.dk-cart-hero-sub { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #888; margin: 0; letter-spacing: 0.04em; }
+.dk-cart-hero-sub { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 13px; color: #888; margin: 0; letter-spacing: 0.04em; }
 
 /* LAYOUT */
 .dk-cart-layout {
@@ -7715,15 +7725,15 @@ body.page [class*="contact"] .entry-content {
 .dk-cart-card-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .dk-cart-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .dk-cart-card-name {
-  font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 18px; color: var(--dk-cream);
   text-decoration: none; display: block; margin-bottom: 6px; line-height: 1.2;
 }
 a.dk-cart-card-name:hover { color: var(--dk-amber); }
-.dk-cart-card-meta { font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--dk-amber); letter-spacing: 0.04em; }
+.dk-cart-card-meta { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px; color: var(--dk-amber); letter-spacing: 0.04em; }
 .dk-cart-card-meta .wc-item-meta,
 .dk-cart-card-meta p { margin: 0; }
 .dk-cart-remove {
-  background: transparent; border: none; color: #555; cursor: pointer;
+  background: transparent; border: none; color: var(--dk-text-dim); cursor: pointer;
   padding: 4px; transition: color 0.2s; flex-shrink: 0; line-height: 0;
 }
 .dk-cart-remove:hover { color: var(--dk-bkash); }
@@ -7739,12 +7749,12 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-cart-qty-input {
   width: 40px; height: 38px; background: transparent; border: none;
   border-left: 1px solid var(--dk-border); border-right: 1px solid var(--dk-border);
-  color: var(--dk-cream); text-align: center; font-family: 'DM Sans', sans-serif;
+  color: var(--dk-cream); text-align: center; font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 13px; outline: none; pointer-events: none; -moz-appearance: textfield;
 }
 .dk-cart-qty-input::-webkit-outer-spin-button,
 .dk-cart-qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.dk-cart-card-price { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dk-cream); }
+.dk-cart-card-price { font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 18px; color: var(--dk-cream); }
 .dk-cart-card-price bdi { font-family: inherit; }
 
 .dk-cart-card.dk-removing { opacity: 0; transform: translateX(-20px); }
@@ -7752,7 +7762,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 /* continue */
 .dk-cart-continue {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
-  font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px; letter-spacing: 0.08em;
   text-transform: uppercase; color: #888; text-decoration: none; transition: color 0.2s;
 }
 .dk-cart-continue:hover { color: var(--dk-amber); }
@@ -7761,12 +7771,12 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-cart-summary { position: sticky; top: 100px; }
 .dk-cart-summary-card { background: var(--dk-card); border: 1px solid var(--dk-border); padding: 28px; }
 .dk-cart-summary-title {
-  font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 22px; color: var(--dk-cream);
   margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--dk-border);
 }
 .dk-cart-summary-row {
   display: flex; justify-content: space-between; align-items: center;
-  font-family: 'DM Sans', sans-serif; font-size: 14px; color: #bbb; margin-bottom: 14px;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 14px; color: #bbb; margin-bottom: 14px;
 }
 .dk-cart-summary-row bdi { font-family: inherit; }
 
@@ -7775,7 +7785,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-cart-coupon-toggle {
   width: 100%; display: flex; justify-content: space-between; align-items: center;
   background: transparent; border: none; padding: 8px 0; cursor: pointer;
-  font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px; letter-spacing: 0.04em;
   color: var(--dk-amber); text-transform: uppercase;
 }
 .dk-cart-coupon-toggle svg { transition: transform 0.25s; }
@@ -7785,13 +7795,13 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-coupon-form { display: flex; gap: 8px; padding: 12px 0 4px; }
 .dk-coupon-input {
   flex: 1; background: var(--dk-dark); border: 1px solid var(--dk-border);
-  color: var(--dk-cream); padding: 0 12px; height: 40px; font-family: 'DM Sans', sans-serif;
+  color: var(--dk-cream); padding: 0 12px; height: 40px; font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 13px; outline: none;
 }
 .dk-coupon-input:focus { border-color: var(--dk-amber); }
 .dk-coupon-apply {
   background: transparent; border: 1px solid var(--dk-amber); color: var(--dk-amber);
-  padding: 0 18px; height: 40px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  padding: 0 18px; height: 40px; cursor: pointer; font-family: 'DM Sans', var(--dk-bn), sans-serif;
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s;
 }
 .dk-coupon-apply:hover { background: var(--dk-amber); color: var(--dk-black); }
@@ -7799,17 +7809,17 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-cart-summary-divider { height: 1px; background: var(--dk-border); margin: 18px 0; }
 .dk-cart-summary-total { font-size: 15px; color: var(--dk-cream); margin-bottom: 4px; }
 .dk-cart-summary-total span:last-child {
-  font-family: 'Playfair Display', serif; font-size: 26px; color: var(--dk-amber);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 26px; color: var(--dk-amber);
 }
-.dk-cart-summary-total bdi { font-family: 'Playfair Display', serif !important; color: var(--dk-amber); }
+.dk-cart-summary-total bdi { font-family: 'Playfair Display', var(--dk-bn), serif !important; color: var(--dk-amber); }
 .dk-cart-summary-note {
-  font-family: 'DM Sans', sans-serif; font-size: 11px; color: #666;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; color: var(--dk-text-soft);
   margin-bottom: 22px; letter-spacing: 0.03em;
 }
 .dk-cart-checkout-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: 100%; height: 54px; background: var(--dk-amber); color: var(--dk-black);
-  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px; font-weight: 700;
   letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
   transition: background 0.2s, gap 0.2s;
 }
@@ -7818,7 +7828,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 
 .dk-cart-trust { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
 .dk-cart-trust-item {
-  font-family: 'DM Sans', sans-serif; font-size: 11.5px; color: #888;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11.5px; color: #888;
   display: flex; align-items: center; gap: 8px; letter-spacing: 0.02em;
 }
 .dk-cart-trust-item span { color: var(--dk-amber); font-size: 10px; }
@@ -7826,11 +7836,11 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 /* EMPTY */
 .dk-cart-empty { max-width: 480px; margin: 0 auto; padding: 90px 40px; text-align: center; }
 .dk-cart-empty-icon { color: #333; margin-bottom: 24px; }
-.dk-cart-empty-title { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--dk-cream); margin-bottom: 12px; }
-.dk-cart-empty-text { font-family: 'DM Sans', sans-serif; font-size: 14px; color: #888; line-height: 1.7; margin-bottom: 30px; }
+.dk-cart-empty-title { font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 30px; color: var(--dk-cream); margin-bottom: 12px; }
+.dk-cart-empty-text { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 14px; color: #888; line-height: 1.7; margin-bottom: 30px; }
 .dk-cart-empty-btn {
   display: inline-block; background: var(--dk-amber); color: var(--dk-black);
-  padding: 16px 40px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+  padding: 16px 40px; font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px;
   font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   text-decoration: none; transition: background 0.2s;
 }
@@ -7908,7 +7918,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   border-left: 1px solid var(--dk-border) !important;
   border-right: 1px solid var(--dk-border) !important;
   text-align: center !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   padding: 0 !important;
   -moz-appearance: textfield !important;
@@ -7926,7 +7936,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   height: 54px !important;
   background: var(--dk-amber) !important;
   color: var(--dk-black) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -7949,7 +7959,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-cart-page a.dk-cart-card-name,
 .dk-cart-page a.dk-cart-card-name:link,
 .dk-cart-page a.dk-cart-card-name:visited {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 18px !important;
   color: var(--dk-cream) !important;
   text-decoration: none !important;
@@ -8041,7 +8051,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   border-left: 1px solid var(--dk-border) !important;
   border-right: 1px solid var(--dk-border) !important;
   text-align: center !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   padding: 0 !important;
   -moz-appearance: textfield !important;
@@ -8070,7 +8080,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .woocommerce-checkout .entry-content::before {
   content: "Checkout";
   display: block;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
   font-size: 44px;
   color: var(--dk-cream);
   padding: 50px 0 34px;
@@ -8093,7 +8103,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 
 /* ---- Section step headings (Contact, Shipping, Payment) ---- */
 .wc-block-components-checkout-step__title {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -8110,7 +8120,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .wc-block-components-checkout-step__description,
 .wc-block-components-checkout-step__heading-content {
   color: #888 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 /* ---- Input fields ---- */
@@ -8125,7 +8135,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   color: var(--dk-cream) !important;
   border-radius: 0 !important;
   height: 54px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   padding: 20px 16px 6px !important;
   transition: border-color 0.2s !important;
@@ -8142,7 +8152,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .wc-block-components-combobox label,
 .wc-block-components-select label {
   color: #888 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 13px !important;
 }
 .wc-block-components-text-input.is-active label,
@@ -8186,13 +8196,13 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 }
 .wc-block-components-radio-control__label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   font-weight: 600 !important;
 }
 .wc-block-components-radio-control__description {
   color: #888 !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12.5px !important;
 }
 
@@ -8221,7 +8231,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   border-width: 0 2px 2px 0 !important;
   transform: rotate(45deg) !important;
 }
-.wc-block-components-checkbox__label { color: #bbb !important; font-family: 'DM Sans', sans-serif !important; font-size: 13px !important; }
+.wc-block-components-checkbox__label { color: #bbb !important; font-family: 'DM Sans', var(--dk-bn), sans-serif !important; font-size: 13px !important; }
 
 /* ---- Order summary sidebar ---- */
 .wc-block-components-sidebar,
@@ -8234,15 +8244,15 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .wc-block-components-order-summary__title,
 .wc-block-components-totals-item__label {
   color: var(--dk-cream) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 .wc-block-components-order-summary-item__name { color: var(--dk-amber) !important; font-weight: 600 !important; }
 .wc-block-components-product-metadata { color: #888 !important; }
-.wc-block-components-totals-item__value { color: var(--dk-cream) !important; font-family: 'DM Sans', sans-serif !important; }
+.wc-block-components-totals-item__value { color: var(--dk-cream) !important; font-family: 'DM Sans', var(--dk-bn), sans-serif !important; }
 
 /* order total */
 .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 24px !important;
   color: var(--dk-amber) !important;
 }
@@ -8254,7 +8264,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .wc-block-components-totals-coupon__button,
 .wc-block-components-panel__button {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
 }
 
 /* ---- Place Order button ---- */
@@ -8265,7 +8275,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   -webkit-text-fill-color: var(--dk-black) !important;
   border-radius: 0 !important;
   height: 56px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -8280,7 +8290,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 /* ---- Return to cart link ---- */
 .wc-block-components-checkout-return-to-cart-button {
   color: var(--dk-amber) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0.06em !important;
 }
@@ -8487,7 +8497,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   grid-area: price !important;
   align-self: center !important;
   text-align: right !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   color: var(--dk-cream) !important;
   white-space: nowrap !important;
@@ -8496,13 +8506,13 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 
 /* Unify all totals-item numbers (Subtotal, shipping) to same font */
 .wc-block-components-totals-item__label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   color: #bbb !important;
 }
 .wc-block-components-totals-item__value,
 .wc-block-components-totals-item__value bdi {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 15px !important;
   color: var(--dk-cream) !important;
   font-weight: 500 !important;
@@ -8510,14 +8520,14 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 
 /* Grand total — bigger amber, Playfair, but consistent styling */
 .wc-block-components-totals-footer-item .wc-block-components-totals-item__label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 15px !important;
   color: var(--dk-cream) !important;
   font-weight: 600 !important;
 }
 .wc-block-components-totals-footer-item .wc-block-components-totals-item__value,
 .wc-block-components-totals-footer-item .wc-block-components-totals-item__value bdi {
-  font-family: 'Playfair Display', serif !important;
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
   font-size: 26px !important;
   color: var(--dk-amber) !important;
   font-weight: 500 !important;
@@ -8529,15 +8539,15 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-about { background: var(--dk-black); color: var(--dk-cream); overflow: hidden; }
 .dk-about .dk-about-section-eyebrow,
 .dk-about-eyebrow {
-  font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.22em;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--dk-amber); margin-bottom: 18px;
 }
 .dk-about-h2 {
-  font-family: 'Playfair Display', serif; font-size: 40px; line-height: 1.1;
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 40px; line-height: 1.1;
   color: var(--dk-cream); font-weight: 500; margin: 0 0 24px;
 }
 .dk-about-h2 em { font-style: italic; color: var(--dk-amber); }
-.dk-about p { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85; color: #b0a99e; margin: 0 0 18px; }
+.dk-about p { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 15px; line-height: 1.85; color: #b0a99e; margin: 0 0 18px; }
 
 /* HERO */
 .dk-about-hero {
@@ -8547,16 +8557,16 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 }
 .dk-about-hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 2; }
 .dk-about-hero-title {
-  font-family: 'Playfair Display', serif; font-size: 66px; line-height: 1.05;
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 66px; line-height: 1.05;
   color: var(--dk-cream); font-weight: 500; margin: 0 0 26px;
 }
 .dk-about-hero-title em { font-style: italic; color: var(--dk-amber); }
 .dk-about-hero-sub {
-  font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 16px; line-height: 1.8;
   color: #9c948a; max-width: 520px; margin: 0 auto;
 }
 .dk-about-hero-bn {
-  font-family: 'Playfair Display', serif; font-size: 120px; color: rgba(212,137,26,0.05);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 120px; color: rgba(212,137,26,0.05);
   position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
   white-space: nowrap; z-index: 1; pointer-events: none;
 }
@@ -8573,8 +8583,8 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   color: var(--dk-black); padding: 22px 30px; text-align: center; display: flex;
   flex-direction: column; gap: 2px;
 }
-.dk-about-story-badge-year { font-family: 'Playfair Display', serif; font-size: 34px; line-height: 1; }
-.dk-about-story-badge-label { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.dk-about-story-badge-year { font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 34px; line-height: 1; }
+.dk-about-story-badge-label { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
 
 /* VALUES */
 .dk-about-values { max-width: 1200px; margin: 0 auto; padding: 40px 40px 100px; }
@@ -8588,7 +8598,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-about-value:hover { border-color: var(--dk-amber); transform: translateY(-4px); }
 .dk-about-value-icon { color: var(--dk-amber); font-size: 20px; margin-bottom: 18px; }
 .dk-about-value h3 {
-  font-family: 'Playfair Display', serif; font-size: 19px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 19px; color: var(--dk-cream);
   margin: 0 0 12px; font-weight: 500;
 }
 .dk-about-value p { font-size: 13.5px; line-height: 1.7; margin: 0; }
@@ -8604,8 +8614,8 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   display: flex; flex-direction: column; gap: 8px;
 }
 .dk-about-stat:last-child { border-right: none; }
-.dk-about-stat-num { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--dk-amber); line-height: 1; }
-.dk-about-stat-label { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; }
+.dk-about-stat-num { font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 42px; color: var(--dk-amber); line-height: 1; }
+.dk-about-stat-label { font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #888; }
 
 /* HERITAGE */
 .dk-about-heritage {
@@ -8615,7 +8625,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-about-heritage-img img { width: 100%; height: 520px; object-fit: cover; display: block; }
 .dk-about-cta {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 14px;
-  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--dk-amber);
   text-decoration: none; transition: gap 0.25s;
 }
@@ -8628,18 +8638,18 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   background: radial-gradient(ellipse at 50% 100%, #171310 0%, var(--dk-black) 60%);
 }
 .dk-about-closing-bn {
-  font-family: 'Playfair Display', serif; font-size: 100px; color: rgba(212,137,26,0.06);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 100px; color: rgba(212,137,26,0.06);
   position: absolute; top: 20px; left: 50%; transform: translateX(-50%); pointer-events: none;
 }
 .dk-about-closing-title {
-  font-family: 'Playfair Display', serif; font-size: 44px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 44px; color: var(--dk-cream);
   font-weight: 500; margin: 0 0 16px; position: relative; z-index: 2;
 }
 .dk-about-closing-title em { font-style: italic; color: var(--dk-amber); }
 .dk-about-closing p { font-size: 15px; margin-bottom: 32px; position: relative; z-index: 2; }
 .dk-about-closing-btn {
   display: inline-block; background: var(--dk-amber); color: var(--dk-black);
-  padding: 17px 46px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+  padding: 17px 46px; font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 12px;
   font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   text-decoration: none; transition: background 0.2s; position: relative; z-index: 2;
 }
@@ -8687,11 +8697,11 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 ============================================================ */
 .dk-contact { background: var(--dk-black); color: var(--dk-cream); overflow: hidden; }
 .dk-contact-section-eyebrow, .dk-contact-eyebrow {
-  font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.22em;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--dk-amber); margin-bottom: 18px;
 }
 .dk-contact-h2 {
-  font-family: 'Playfair Display', serif; font-size: 38px; line-height: 1.1;
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 38px; line-height: 1.1;
   color: var(--dk-cream); font-weight: 500; margin: 0 0 18px;
 }
 .dk-contact-h2 em { font-style: italic; color: var(--dk-amber); }
@@ -8704,12 +8714,12 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
 .dk-contact-hero-inner { max-width: 720px; margin: 0 auto; }
 .dk-contact-eyebrow { text-align: center; }
 .dk-contact-hero-title {
-  font-family: 'Playfair Display', serif; font-size: 58px; line-height: 1.06;
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 58px; line-height: 1.06;
   color: var(--dk-cream); font-weight: 500; margin: 0 0 24px;
 }
 .dk-contact-hero-title em { font-style: italic; color: var(--dk-amber); }
 .dk-contact-hero-sub {
-  font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.8;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 16px; line-height: 1.8;
   color: #9c948a; max-width: 520px; margin: 0 auto;
 }
 
@@ -8719,7 +8729,7 @@ a.dk-cart-card-name:hover { color: var(--dk-amber); }
   display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: start;
 }
 .dk-contact-lead {
-  font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.8;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 15px; line-height: 1.8;
   color: #b0a99e; margin: 0 0 34px;
 }
 
@@ -8738,17 +8748,17 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
 }
 .dk-contact-method-body { display: flex; flex-direction: column; gap: 3px; }
 .dk-contact-method-label {
-  font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px; letter-spacing: 0.12em;
   text-transform: uppercase; color: #888;
 }
 .dk-contact-method-value {
-  font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--dk-cream);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 15px; color: var(--dk-cream);
 }
 
 /* socials */
 .dk-contact-socials { border-top: 1px solid var(--dk-border); padding-top: 28px; }
 .dk-contact-socials-label {
-  display: block; font-family: 'DM Sans', sans-serif; font-size: 11px;
+  display: block; font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 11px;
   letter-spacing: 0.14em; text-transform: uppercase; color: #888; margin-bottom: 14px;
 }
 .dk-contact-socials-row { display: flex; gap: 12px; }
@@ -8764,16 +8774,16 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   background: var(--dk-card); border: 1px solid var(--dk-border); padding: 40px;
 }
 .dk-contact-form-title {
-  font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dk-cream);
+  font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 24px; color: var(--dk-cream);
   margin: 0 0 8px; font-weight: 500;
 }
 .dk-contact-form-sub {
-  font-family: 'DM Sans', sans-serif; font-size: 13.5px; color: #9c948a; margin: 0 0 28px;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif; font-size: 13.5px; color: #9c948a; margin: 0 0 28px;
 }
 
 /* WPForms overrides */
 .dk-contact-form .wpforms-field-label {
-  font-family: 'DM Sans', sans-serif !important; font-size: 12px !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important; font-size: 12px !important;
   letter-spacing: 0.06em !important; color: #aaa !important; font-weight: 500 !important;
   margin-bottom: 8px !important;
 }
@@ -8788,7 +8798,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   color: var(--dk-cream) !important;
   border-radius: 0 !important;
   padding: 14px 16px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   width: 100% !important;
   box-shadow: none !important;
@@ -8800,7 +8810,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   border-color: var(--dk-amber) !important; outline: none !important;
 }
 .dk-contact-form input::placeholder,
-.dk-contact-form textarea::placeholder { color: #666 !important; }
+.dk-contact-form textarea::placeholder { color: var(--dk-text-soft) !important; }
 .dk-contact-form textarea { min-height: 130px !important; resize: vertical !important; }
 
 .dk-contact-form .wpforms-submit,
@@ -8810,7 +8820,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   border: none !important;
   border-radius: 0 !important;
   padding: 16px 40px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
@@ -8853,7 +8863,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
 
 /* Main field labels — amber-tinted, uppercase, refined */
 .dk-contact-form .wpforms-field-label {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
@@ -8865,11 +8875,11 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
 
 /* Sub-labels (First / Last / etc.) */
 .dk-contact-form .wpforms-field-sublabel {
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 10px !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #777 !important;
+  color: var(--dk-text-soft) !important;
   margin-top: 7px !important;
   font-weight: 400 !important;
 }
@@ -8888,7 +8898,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   border-radius: 0 !important;
   height: 52px !important;
   padding: 0 16px !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 14px !important;
   width: 100% !important;
   box-shadow: none !important;
@@ -8930,7 +8940,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
   border-radius: 0 !important;
   height: 54px !important;
   width: 100% !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   letter-spacing: 0.16em !important;
@@ -8944,7 +8954,7 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
 /* Validation error text */
 .dk-contact-form .wpforms-error {
   color: var(--dk-bkash) !important;
-  font-family: 'DM Sans', sans-serif !important;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
   font-size: 12px !important;
 }
 .dk-contact-form input.wpforms-error,
@@ -9029,3 +9039,20 @@ a.dk-contact-method:hover { border-color: var(--dk-amber); transform: translateX
 
 /* sublabels aligned left under each field */
 .dk-contact-form .wpforms-field-sublabel { text-align: left !important; }
+
+
+/* ============================================================
+   BENGALI TYPE (Dec 2026)
+   Every Bengali wordmark uses Tiro Bangla (loaded in functions.php),
+   so it renders the same on Windows, Android and iPhone. Tiro Bangla is
+   also the fallback in every DM Sans / Playfair stack, which gives the
+   taka sign (৳) and any Bengali text a real font instead of the system's.
+============================================================ */
+.dk-logo-bn,
+.dk-mobile-logo-bn,
+.dk-footer-logo-bn,
+.dk-footer-desc span,
+.dk-pay-tag.am,
+[lang="bn"] {
+  font-family: var(--dk-bn), serif !important;
+}

@@ -96,7 +96,7 @@ if ($has_variations) {
 
             <?php if ($cat_name) : ?>
             <div class="dk-single-cat">
-                <a href="<?php echo esc_url($cat_link); ?>"><?php echo esc_html(strtoupper($cat_name)); ?></a>
+                <a href="<?php echo esc_url($cat_link); ?>"><?php echo esc_html(strtoupper(html_entity_decode($cat_name, ENT_QUOTES, 'UTF-8'))); ?></a>
             </div>
             <?php endif; ?>
 
@@ -135,7 +135,7 @@ if ($has_variations) {
             <div class="dk-size-selector-wrap">
                 <div class="dk-size-selector-label">
                     Select Size
-                    <a href="#" class="dk-size-guide-link" onclick="dkSwitchTab('details');return false;">
+                    <a href="#" class="dk-size-guide-link" onclick="dkSwitchTab('details', true);return false;">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="20" height="8" rx="1"/><line x1="6" y1="8" x2="6" y2="16"/><line x1="10" y1="8" x2="10" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/></svg>
                         Size Guide
                     </a>
@@ -186,7 +186,7 @@ if ($has_variations) {
 
             <!-- TRUST -->
             <div class="dk-single-trust">
-                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Free delivery inside Chittagong on orders &#2547;999+</div>
+                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Delivery &#2547;70 inside Chittagong city, &#2547;150 elsewhere</div>
                 <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Secure payment via bKash, Nagad &amp; Cash on Delivery</div>
                 <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Easy 3-day exchange policy</div>
                 <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Handcrafted with care in Chittagong</div>
@@ -239,12 +239,12 @@ if ($has_variations) {
                     <div class="dk-shipping-card">
                         <div class="dk-shipping-icon">&#10022;</div>
                         <div class="dk-shipping-title">Inside Chittagong</div>
-                        <div class="dk-shipping-desc">1&ndash;3 working days. Free on orders &#2547;999+. &#2547;70 below &#2547;999.</div>
+                        <div class="dk-shipping-desc">1&ndash;3 working days inside Chittagong city. &#2547;70 delivery charge.</div>
                     </div>
                     <div class="dk-shipping-card">
                         <div class="dk-shipping-icon">&#10022;</div>
                         <div class="dk-shipping-title">Outside Chittagong</div>
-                        <div class="dk-shipping-desc">3&ndash;7 working days. &#2547;130 delivery charge applies.</div>
+                        <div class="dk-shipping-desc">3&ndash;7 working days. &#2547;150 delivery charge.</div>
                     </div>
                     <div class="dk-shipping-card">
                         <div class="dk-shipping-icon">&#10022;</div>

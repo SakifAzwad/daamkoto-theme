@@ -196,7 +196,7 @@ get_header();
                 <!-- INFO -->
                 <div class="dk-shop-card-info">
                     <?php if ($cat_name) : ?>
-                    <div class="dk-shop-card-cat"><?php echo esc_html(strtoupper($cat_name)); ?></div>
+                    <div class="dk-shop-card-cat"><?php echo esc_html(strtoupper(html_entity_decode($cat_name, ENT_QUOTES, 'UTF-8'))); ?></div>
                     <?php endif; ?>
                     <div class="dk-shop-card-name"><?php echo esc_html($product->get_name()); ?></div>
                     <div class="dk-shop-card-price">
@@ -242,8 +242,8 @@ get_header();
     <div class="dk-trust-item">
         <div class="dk-trust-icon">✦</div>
         <div class="dk-trust-text">
-            <div class="dk-trust-label">Free Delivery</div>
-            <div class="dk-trust-sub">Inside Chittagong on orders ৳999+</div>
+            <div class="dk-trust-label">Nationwide Delivery</div>
+            <div class="dk-trust-sub">৳70 Chittagong city · ৳150 outside</div>
         </div>
     </div>
     <div class="dk-trust-divider"></div>

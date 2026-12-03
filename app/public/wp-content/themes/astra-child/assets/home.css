@@ -1,0 +1,443 @@
+/* ============================================================
+   DAAM KOTO — HOMEPAGE (Day 3, Dec 2026)
+   Loaded on the front page only, after style.css (functions.php).
+   New classes are prefixed .dk-qa / .dk-band / .dk-quote / .dk-wrap so the
+   older homepage rules in style.css (.dk-hero, .dk-story-strip, …) can't
+   reach them. Overrides of shared classes are scoped to body.home.
+============================================================ */
+
+/* ── ANNOUNCEMENT BAR: one plain sentence ── */
+body.home .dk-announcement-bar {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 10px 20px !important;
+}
+
+/* ============================================================
+   HERO — "দাম কতো?" asks, the price answers
+   Desktop: text left (question top, answer bottom), photo right at 3:4,
+   running to the top, bottom and right edges.
+============================================================ */
+.dk-qa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "q m"
+    "a m";
+  height: min(86vh, 800px);
+  min-height: 560px;
+  background: var(--dk-black);
+  border-bottom: 1px solid var(--dk-border);
+}
+
+.dk-qa-q {
+  grid-area: q;
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 80px) 0;
+}
+
+.dk-qa-question {
+  font-family: var(--dk-bn), serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(64px, 8.6vw, 140px) !important;
+  line-height: 1.12 !important;
+  color: var(--dk-cream) !important;
+  margin: 0 !important;
+  letter-spacing: 0;
+}
+
+.dk-qa-a {
+  grid-area: a;
+  align-self: end;
+  padding: 0 clamp(24px, 5vw, 80px) clamp(40px, 5.5vw, 80px);
+}
+
+.dk-qa-price {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: clamp(56px, 7vw, 116px);
+  line-height: 1;
+  color: var(--dk-amber);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.dk-qa-name {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 17px;
+  color: var(--dk-cream) !important;
+  -webkit-text-fill-color: var(--dk-cream);
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.dk-qa-name:hover,
+.dk-qa-name:focus-visible {
+  border-bottom-color: var(--dk-amber);
+}
+
+/* Price + name change together when the slide changes (slider.js). */
+.dk-qa-price,
+.dk-qa-name {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.dk-qa-a.is-changing .dk-qa-price,
+.dk-qa-a.is-changing .dk-qa-name {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.dk-qa-actions {
+  margin-top: 36px;
+}
+
+.dk-qa-btn {
+  display: inline-block;
+  background: var(--dk-amber);
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 16px 30px;
+  text-decoration: none !important;
+  transition: background 0.2s;
+}
+
+.dk-qa-btn:hover {
+  background: #e6a640;
+}
+
+/* Slide indicators: short bars; the button is larger than the bar it draws. */
+.dk-qa-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 36px;
+}
+
+.dk-qa-dot {
+  width: 36px;
+  height: 24px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  cursor: pointer;
+  position: relative;
+}
+
+.dk-qa-dot::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 11px;
+  height: 2px;
+  background: #3a3632;
+  transition: background 0.3s;
+}
+
+.dk-qa-dot:hover::after {
+  background: var(--dk-text-dim);
+}
+
+.dk-qa-dot.active::after {
+  background: var(--dk-amber);
+}
+
+/* Photo column: 3:4, full height of the hero. */
+.dk-qa-media {
+  grid-area: m;
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #e9e3d9;
+}
+
+.dk-qa-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+
+.dk-qa-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dk-qa-slide img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Keyboard focus, everywhere in the hero */
+.dk-qa a:focus-visible,
+.dk-qa button:focus-visible {
+  outline: 2px solid var(--dk-amber);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   SECTION HEADS (shared classes, homepage only)
+============================================================ */
+body.home .dk-section-title {
+  margin: 0 !important;
+  font-size: clamp(26px, 2.6vw, 34px) !important;
+}
+
+body.home .dk-view-all {
+  font-size: 14px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--dk-text-soft) !important;
+  -webkit-text-fill-color: var(--dk-text-soft);
+  border-bottom: 1px solid var(--dk-border);
+  padding-bottom: 2px;
+}
+
+body.home .dk-view-all:hover {
+  color: var(--dk-amber) !important;
+  -webkit-text-fill-color: var(--dk-amber);
+  border-bottom-color: var(--dk-amber);
+}
+
+body.home .dk-product-name {
+  color: var(--dk-cream) !important;
+}
+
+/* ============================================================
+   TAGLINE BAND (replaces the story strip + invented stats)
+============================================================ */
+.dk-band {
+  background: var(--dk-amber);
+  padding: clamp(44px, 5vw, 72px) clamp(24px, 5vw, 60px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.dk-band-line {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.12;
+  color: var(--dk-black);
+  margin: 0;
+}
+
+.dk-band-sub {
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2b1d08;
+  max-width: 34ch;
+  margin: 0;
+}
+
+.dk-band-sub a {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black);
+  font-weight: 600;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+/* ============================================================
+   CUSTOMER WORDS
+============================================================ */
+.dk-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.dk-quote {
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--dk-border);
+}
+
+.dk-quote blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--dk-cream);
+  quotes: "“" "”";
+}
+
+.dk-quote blockquote::before { content: open-quote; }
+.dk-quote blockquote::after  { content: close-quote; }
+
+.dk-quote figcaption {
+  margin-top: 16px;
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 14px;
+  color: var(--dk-text-dim);
+}
+
+/* ============================================================
+   PACKAGING
+============================================================ */
+.dk-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(48px, 6vw, 88px) clamp(24px, 5vw, 60px);
+  background: var(--dk-dark);
+  border-top: 1px solid var(--dk-border);
+}
+
+.dk-wrap-media {
+  aspect-ratio: 4 / 3;
+  background: #e9e3d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dk-wrap-media img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* Stand-in until the real packaging photo arrives: the brand's seal. */
+.dk-wrap-seal {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--dk-amber);
+  box-shadow: inset 0 0 0 6px #e9e3d9, inset 0 0 0 7px rgba(212, 137, 26, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--dk-bn), serif;
+  font-size: clamp(22px, 2.6vw, 36px);
+  color: var(--dk-amber);
+}
+
+.dk-wrap-list {
+  list-style: none;
+  margin: 28px 0 0 !important;
+  padding: 0 !important;
+}
+
+.dk-wrap-list li {
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--dk-text-soft);
+  padding: 16px 0;
+  border-top: 1px solid var(--dk-border);
+}
+
+.dk-wrap-list li:last-child {
+  border-bottom: 1px solid var(--dk-border);
+}
+
+/* ============================================================
+   TABLET
+============================================================ */
+@media (max-width: 1024px) {
+  .dk-qa {
+    height: min(78vh, 680px);
+    min-height: 520px;
+  }
+  .dk-quotes {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .dk-quote {
+    padding: 22px 0;
+  }
+}
+
+/* ============================================================
+   PHONE: question → photo → answer
+============================================================ */
+@media (max-width: 760px) {
+  .dk-qa {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "q"
+      "m"
+      "a";
+    height: auto;
+    min-height: 0;
+  }
+  .dk-qa-q {
+    padding: 36px 20px 24px;
+  }
+  .dk-qa-question {
+    font-size: clamp(56px, 17vw, 84px) !important;
+  }
+  .dk-qa-media {
+    height: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+  .dk-qa-a {
+    padding: 28px 20px 44px;
+  }
+  .dk-qa-price {
+    font-size: clamp(52px, 15vw, 72px);
+  }
+  .dk-qa-actions {
+    margin-top: 28px;
+  }
+  .dk-qa-btn {
+    display: block;
+    text-align: center;
+  }
+  .dk-qa-dots {
+    margin-top: 24px;
+  }
+
+  body.home .dk-announcement-bar {
+    font-size: 12px !important;
+  }
+
+  .dk-band {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .dk-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION: no fades (slider.js also stops autoplay)
+============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .dk-qa-slide,
+  .dk-qa-price,
+  .dk-qa-name,
+  .dk-qa-dot::after {
+    transition: none !important;
+  }
+}
