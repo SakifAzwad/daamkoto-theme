@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 4, 6 Dec 2026).
+delivered (last: Day 5, 6 Dec 2026).
 
 ## Settled
 
@@ -21,6 +21,7 @@ delivered (last: Day 4, 6 Dec 2026).
 | WhatsApp number, email, studio address, hours, map location | Contact page and footer |
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Midi dress: Fusion or a Dress category? Dupattas: sold or not? | Category tree (Day 4) |
+| Size guide measurements (per category if they differ); delivery days; exchange terms | Product page shows placeholders (Day 5) |
 | Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
 
 ## Days
@@ -34,7 +35,7 @@ comes first.
 | 2 ✅ | Fixes from the audit (code + settings), ৳999+ promise removed. **Plugin + Astra updates still to run** | — |
 | 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad; polish: portrait category tiles, slimmer header with the bag in the logo row, announcement bar on every page, footer badges; brand logo in header/footer/hero, business-card story band, stitched seam | — |
 | 4 ✅ | **Shop**: client's category tree (Ethnic / Fusion / Saree / Homewear), দাম কতো? price tags, cards like New arrivals, tailor's-sketch placeholders, 14 demo products (`dk-demo`); homepage fixes (sizes, scroll-to-top, footer links, messages, 4 category tiles) | — |
-| 5 | **Product page** | — |
+| 5 ✅ | **Product page**: price as the paper tag, sizes in order with sold-out marked, live payment line, Details/Size guide/Delivery/Reviews sections, More like this from the same category, notices | — |
 | 6 | **Cart + Checkout,** with shipping: ৳70 inside Chittagong city / ৳150 elsewhere set from the address (a city/area choice, since WooCommerce's `BD-10` is the whole district), phone required, Bangladesh checkout fields | — |
 | 7 | **About + Contact** | — |
 | 8 | **Policy pages (one shared template) + thank-you page** | — |

@@ -35,13 +35,25 @@ add_action('wp_enqueue_scripts', function() {
 });
 
 // Shop, category, tag and product-search pages (assets/shop.css), Day 4.
+// The product page reuses its cards (.dk-sp-card) for "More like this".
 add_action('wp_enqueue_scripts', function() {
-    if (!dk_is_shop_page()) return;
+    if (!dk_is_shop_page() && !is_product()) return;
     wp_enqueue_style(
         'dk-shop',
         get_stylesheet_directory_uri() . '/assets/shop.css',
         array('dk-site'),
         filemtime(get_stylesheet_directory() . '/assets/shop.css')
+    );
+});
+
+// Single product (assets/product.css), Day 5.
+add_action('wp_enqueue_scripts', function() {
+    if (!is_product()) return;
+    wp_enqueue_style(
+        'dk-product',
+        get_stylesheet_directory_uri() . '/assets/product.css',
+        array('dk-shop'),
+        filemtime(get_stylesheet_directory() . '/assets/product.css')
     );
 });
 

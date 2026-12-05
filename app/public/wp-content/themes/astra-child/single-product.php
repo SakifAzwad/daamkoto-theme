@@ -1,326 +1,326 @@
 <?php
 /**
- * Daam Koto — Single Product v5 (clean)
+ * Daam Koto — Single product (Day 5).
+ *
+ * Crumbs → gallery | info (category, title, the paper price tag, short description,
+ * sizes, qty + add to cart, delivery/payment/exchange, Details / Size guide /
+ * Delivery & exchange / Reviews) → More like this. Phones: sticky buy bar.
+ * Styles: assets/product.css (.dk-pp-*); the related cards reuse shop.css (.dk-sp-*).
+ * JS: assets/slider.js, "PRODUCT PAGE" (ids dkMainImgEl, dkQtyInput, dkAtcBtn, …).
+ *
+ * Rules from past bugs: the form is class="cart dk-cart-form", NEVER variations_form
+ * (WooCommerce hides that until its own JS runs). One size selector, one #dkVarMsg.
+ * The footer comes from get_footer() only.
  */
 get_header();
+
 while (have_posts()) : the_post();
-global $product;
-$product = wc_get_product(get_the_ID());
+    $product = wc_get_product(get_the_ID());
+    if (!$product) continue;
+    $pid = $product->get_id();
 
-$main_img_id  = $product->get_image_id();
-$main_img_url = wp_get_attachment_image_url($main_img_id, 'large');
-$gallery_ids  = $product->get_gallery_image_ids();
-$all_imgs     = array_merge([$main_img_id], $gallery_ids);
+    // ── Images
+    $img_ids = array_values(array_filter(array_merge(array($product->get_image_id()), $product->get_gallery_image_ids())));
 
-$cats     = get_the_terms(get_the_ID(), 'product_cat');
-$cat_name = ''; $cat_link = '';
-if ($cats && !is_wp_error($cats)) {
-    foreach ($cats as $c) {
-        if ($c->slug !== 'uncategorized') {
-            $cat_name = $c->name;
-            $cat_link = get_term_link($c);
-            break;
+    // ── Category: the most specific one, and its top-level parent
+    $sub = null;
+    $cats = get_the_terms($pid, 'product_cat');
+    if ($cats && !is_wp_error($cats)) {
+        foreach ($cats as $c) {
+            if ((int) $c->term_id === (int) get_option('default_product_cat')) continue;
+            if (!$sub || $c->parent) $sub = $c;
         }
     }
-}
+    $top = $sub;
+    while ($top && $top->parent) {
+        $top = get_term($top->parent, 'product_cat');
+    }
+    $cat_name = function ($t) { return html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'); };
 
-$related_ids  = wc_get_related_products(get_the_ID(), 4);
-$is_in_stock  = $product->is_in_stock();
-$stock_qty    = $product->get_stock_quantity();
-$review_count = $product->get_review_count();
-$is_variable  = $product->is_type('variable');
+    // ── Price (the tag). Variable products keep prices on the variations.
+    $is_variable = $product->is_type('variable');
+    if ($is_variable) {
+        $now = (float) $product->get_variation_price('min');
+        $max = (float) $product->get_variation_price('max');
+        $reg = (float) $product->get_variation_regular_price('min');
+    } else {
+        $now = (float) $product->get_price();
+        $max = $now;
+        $reg = (float) $product->get_regular_price();
+    }
+    $on_sale = $product->is_on_sale() && $reg > $now;
+    $tk = function ($n) { return '৳' . number_format((float) $n, 0); };
 
-$variation_attrs = $is_variable ? $product->get_variation_attributes() : array();
-$variations_data = $is_variable ? $product->get_available_variations() : array();
-$has_variations  = $is_variable && !empty($variation_attrs) && !empty($variations_data);
-if ($has_variations) {
-    $attr_keys      = array_keys($variation_attrs);
-    $first_attr     = $attr_keys[0];
-    $first_attr_key = 'attribute_' . sanitize_title($first_attr);
-    $first_values   = $variation_attrs[$first_attr];
-}
+    // ── Sizes: in the order set in Products → Attributes → Size; sold-out sizes marked
+    $variations = $is_variable ? $product->get_available_variations() : array();
+    $attrs      = $is_variable ? $product->get_variation_attributes() : array();
+    $sizes      = array();
+    $attr_key   = '';
+    if ($is_variable && $attrs && $variations) {
+        $attr_name = isset($attrs['pa_size']) ? 'pa_size' : array_key_first($attrs);
+        $attr_key  = 'attribute_' . sanitize_title($attr_name);
+        $values    = $attrs[$attr_name];
+        if (taxonomy_exists($attr_name)) {
+            $terms  = wc_get_product_terms($pid, $attr_name, array('fields' => 'all'));
+            $labels = array();
+            foreach ($terms as $t) {
+                if (in_array($t->slug, $values, true)) $labels[$t->slug] = $t->name;
+            }
+        } else {
+            $labels = array_combine($values, $values);
+        }
+        foreach ($labels as $slug => $label) {
+            $in = false;
+            foreach ($variations as $v) {
+                $va = isset($v['attributes'][$attr_key]) ? $v['attributes'][$attr_key] : '';
+                if (($va === '' || $va === $slug) && $v['is_in_stock'] && $v['is_purchasable']) {
+                    $in = true;
+                    break;
+                }
+            }
+            $sizes[] = array('slug' => $slug, 'label' => strtoupper($label), 'in' => $in);
+        }
+    }
+    $has_sizes = (bool) $sizes;
+
+    // ── Payment: whatever is switched on (today: Cash on delivery; bKash from Day 9)
+    $pay = array();
+    foreach (WC()->payment_gateways() ? WC()->payment_gateways()->get_available_payment_gateways() : array() as $g) {
+        $pay[] = wp_strip_all_tags($g->get_title());
+    }
+    $page_url = function ($slug) {
+        $p = get_page_by_path($slug);
+        return ($p && $p->post_status === 'publish') ? get_permalink($p) : '';
+    };
+
+    // ── More like this: same subcategory, then the same top-level category
+    $related = array();
+    foreach (array_filter(array($sub, $top !== $sub ? $top : null)) as $t) {
+        if (count($related) >= 4) break;
+        foreach (wc_get_products(array(
+            'status'   => 'publish',
+            'limit'    => 8,
+            'orderby'  => 'date',
+            'order'    => 'DESC',
+            'category' => array($t->slug),
+            'exclude'  => array_merge(array($pid), array_keys($related)),
+        )) as $rp) {
+            if (count($related) >= 4) break;
+            $related[$rp->get_id()] = $rp;
+        }
+    }
+    $details = trim(get_the_content());
 ?>
 
-<div class="dk-single-wrap">
+<main class="dk-pp">
 
-    <!-- BREADCRUMB -->
-    <div class="dk-single-breadcrumb">
-        <a href="<?php echo home_url(); ?>">Home</a>
-        <span class="dk-bc-sep">·</span>
-        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">Shop</a>
-        <?php if ($cat_name) : ?>
-        <span class="dk-bc-sep">·</span>
-        <a href="<?php echo esc_url($cat_link); ?>"><?php echo esc_html($cat_name); ?></a>
-        <?php endif; ?>
-        <span class="dk-bc-sep">·</span>
-        <span><?php echo esc_html($product->get_name()); ?></span>
-    </div>
+    <?php woocommerce_output_all_notices(); /* "added to your cart", errors */ ?>
 
-    <!-- PRODUCT MAIN -->
-    <div class="dk-single-product">
+    <nav class="dk-pp-crumbs" aria-label="Breadcrumb">
+        <a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">·</span>
+        <a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">Shop</a>
+        <?php if ($top) : ?><span aria-hidden="true">·</span><a href="<?php echo esc_url(get_term_link($top)); ?>"><?php echo esc_html($cat_name($top)); ?></a><?php endif; ?>
+        <?php if ($sub && $sub !== $top) : ?><span aria-hidden="true">·</span><a href="<?php echo esc_url(get_term_link($sub)); ?>"><?php echo esc_html($cat_name($sub)); ?></a><?php endif; ?>
+    </nav>
+
+    <div class="dk-pp-main">
 
         <!-- GALLERY -->
-        <div class="dk-single-gallery">
-            <?php if (count($all_imgs) > 1) : ?>
-            <div class="dk-thumb-col">
-                <?php foreach ($all_imgs as $i => $img_id) :
-                    $t = wp_get_attachment_image_url($img_id, 'thumbnail');
-                    $f = wp_get_attachment_image_url($img_id, 'large');
-                    if (!$t) continue;
-                ?>
-                <div class="dk-thumb <?php echo $i === 0 ? 'active' : ''; ?>" data-img="<?php echo esc_url($f); ?>">
-                    <img src="<?php echo esc_url($t); ?>" alt="" />
-                </div>
+        <div class="dk-pp-gallery" id="dkGallery">
+            <div class="dk-pp-photo" id="dkMainImgContainer">
+                <?php if ($img_ids) :
+                    echo wp_get_attachment_image($img_ids[0], 'large', false, array(
+                        'id'            => 'dkMainImgEl',
+                        'alt'           => $product->get_name(),
+                        'fetchpriority' => 'high',
+                        'sizes'         => '(max-width: 900px) 100vw, 55vw',
+                    ));
+                endif; ?>
+                <span class="dk-pp-hint" id="dkZoomHint">Hover to zoom</span>
+            </div>
+            <?php if (count($img_ids) > 1) : ?>
+            <div class="dk-pp-thumbs">
+                <?php foreach ($img_ids as $i => $img_id) : ?>
+                <button type="button" class="dk-pp-thumb<?php echo $i === 0 ? ' active' : ''; ?>" data-img="<?php echo esc_url(wp_get_attachment_image_url($img_id, 'large')); ?>" aria-label="Photo <?php echo $i + 1; ?>">
+                    <?php echo wp_get_attachment_image($img_id, 'thumbnail', false, array('alt' => '')); ?>
+                </button>
                 <?php endforeach; ?>
             </div>
             <?php endif; ?>
-
-            <div class="dk-main-img-wrap" id="dkImgWrap">
-                <?php if ($product->is_on_sale()) : ?>
-                <span class="dk-single-badge dk-badge-sale">Sale</span>
-                <?php endif; ?>
-                <div class="dk-main-img" id="dkMainImgContainer">
-                    <?php if ($main_img_url) : ?>
-                    <img src="<?php echo esc_url($main_img_url); ?>" id="dkMainImgEl" alt="<?php echo esc_attr($product->get_name()); ?>" />
-                    <?php endif; ?>
-                </div>
-                <div class="dk-zoom-hint" id="dkZoomHint">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>
-                    Hover to zoom
-                </div>
-            </div>
         </div>
 
         <!-- INFO -->
-        <div class="dk-single-info">
-
-            <?php if ($cat_name) : ?>
-            <div class="dk-single-cat">
-                <a href="<?php echo esc_url($cat_link); ?>"><?php echo esc_html(strtoupper(html_entity_decode($cat_name, ENT_QUOTES, 'UTF-8'))); ?></a>
+        <div class="dk-pp-info">
+            <?php if ($top) : ?>
+            <div class="dk-pp-cat">
+                <a href="<?php echo esc_url(get_term_link($top)); ?>"><?php echo esc_html($cat_name($top)); ?></a>
+                <?php if ($sub && $sub !== $top) : ?><span aria-hidden="true">·</span><a href="<?php echo esc_url(get_term_link($sub)); ?>"><?php echo esc_html($cat_name($sub)); ?></a><?php endif; ?>
             </div>
             <?php endif; ?>
 
-            <h1 class="dk-single-title"><?php echo esc_html($product->get_name()); ?></h1>
+            <h1 class="dk-pp-title"><?php echo esc_html($product->get_name()); ?></h1>
 
-            <div class="dk-stock-status <?php echo $is_in_stock ? 'in-stock' : 'out-of-stock'; ?>">
-                <span class="dk-stock-dot <?php echo $is_in_stock ? '' : 'out'; ?>"></span>
-                <?php if ($is_in_stock) : ?>
-                    <?php if ($stock_qty && $stock_qty <= 5) : ?>
-                        Only <?php echo $stock_qty; ?> left in stock
-                    <?php else : ?>
-                        In Stock
-                    <?php endif; ?>
-                <?php else : ?>
-                    Out of Stock
-                <?php endif; ?>
-            </div>
-
-            <div class="dk-single-price" id="dkPriceDisplay">
-                <?php echo $product->get_price_html(); ?>
+            <!-- The price tag: দাম কতো? answered -->
+            <div class="dk-pp-tag" aria-live="polite">
+                <span>
+                    <span class="dk-pp-tag-q" lang="bn" aria-hidden="true">দাম</span>
+                    <span class="dk-pp-now"><?php if ($max > $now) : ?><span class="dk-pp-from" id="dkPriceFrom">From</span><?php endif; ?><span id="dkPriceNow"><?php echo esc_html($tk($now)); ?></span></span>
+                </span>
+                <span class="dk-pp-save" id="dkPriceSave"<?php echo $on_sale ? '' : ' hidden'; ?>>
+                    <s id="dkPriceWas"><?php echo esc_html($tk($reg)); ?></s>
+                    <b><span id="dkPriceOff"><?php echo esc_html($tk($reg - $now)); ?></span> off</b>
+                </span>
             </div>
 
             <?php if ($product->get_short_description()) : ?>
-            <div class="dk-single-short-desc">
-                <?php echo wp_kses_post($product->get_short_description()); ?>
-            </div>
+            <div class="dk-pp-short"><?php echo apply_filters('woocommerce_short_description', $product->get_short_description()); // phpcs:ignore ?></div>
             <?php endif; ?>
 
-            <div class="dk-single-divider"></div>
+            <!-- BUY -->
+            <div class="dk-pp-buy" id="dkBuy">
+            <?php if (!$product->is_in_stock()) : ?>
+                <p class="dk-pp-soldout">Sold out. New pieces arrive every week.</p>
 
-            <?php if (!$is_in_stock) : ?>
-            <div class="dk-out-of-stock-msg">This item is currently out of stock. Check back soon!</div>
-
-            <?php elseif ($has_variations) : ?>
-            <!-- ===== VARIABLE PRODUCT ===== -->
-            <div class="dk-size-selector-wrap">
-                <div class="dk-size-selector-label">
-                    Select Size
-                    <a href="#" class="dk-size-guide-link" onclick="dkSwitchTab('details', true);return false;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="20" height="8" rx="1"/><line x1="6" y1="8" x2="6" y2="16"/><line x1="10" y1="8" x2="10" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/></svg>
-                        Size Guide
-                    </a>
+            <?php elseif ($has_sizes) : ?>
+                <div class="dk-pp-sizehead">
+                    <span class="dk-pp-label" id="dkSizeLabel">Size</span>
+                    <a class="dk-pp-guide-link" href="#dkSizeGuide" data-dk-open="dkSizeGuide">Size guide</a>
                 </div>
-                <div class="dk-size-swatches" data-attr="<?php echo esc_attr($first_attr_key); ?>" id="dkSizeSwatches">
-                    <?php foreach ($first_values as $val) : ?>
-                    <div class="dk-size-swatch" data-value="<?php echo esc_attr($val); ?>"><?php echo esc_html(strtoupper($val)); ?></div>
+                <div class="dk-pp-sizes" role="group" aria-labelledby="dkSizeLabel" data-attr="<?php echo esc_attr($attr_key); ?>">
+                    <?php foreach ($sizes as $s) : ?>
+                    <button type="button" class="dk-pp-size<?php echo $s['in'] ? '' : ' is-out'; ?>" data-value="<?php echo esc_attr($s['slug']); ?>" data-label="<?php echo esc_attr($s['label']); ?>" aria-pressed="false"<?php echo $s['in'] ? '' : ' aria-disabled="true" title="Sold out"'; ?>><?php echo esc_html($s['label']); ?></button>
                     <?php endforeach; ?>
                 </div>
-                <div class="dk-variation-msg" id="dkVarMsg">Please select a size to continue</div>
-            </div>
+                <p class="dk-pp-msg" id="dkVarMsg" aria-live="polite">Pick a size</p>
 
-            <form class="cart dk-cart-form" method="post" enctype="multipart/form-data"
-                  data-product_id="<?php echo absint($product->get_id()); ?>"
-                  data-product_variations="<?php echo esc_attr(wp_json_encode($variations_data)); ?>">
-                <select name="<?php echo esc_attr($first_attr_key); ?>" id="<?php echo esc_attr($first_attr_key); ?>" style="display:none!important;">
-                    <option value="">Choose</option>
-                    <?php foreach ($first_values as $val) : ?>
-                    <option value="<?php echo esc_attr($val); ?>"><?php echo esc_html($val); ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <div class="dk-cart-row">
-                    <div class="dk-qty-wrap">
-                        <button type="button" class="dk-qty-btn dk-qty-minus">&minus;</button>
-                        <input type="number" name="quantity" value="1" min="1" class="dk-qty-input" id="dkQtyInput" />
-                        <button type="button" class="dk-qty-btn dk-qty-plus">+</button>
+                <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>"
+                      data-product_id="<?php echo absint($pid); ?>"
+                      data-product_variations="<?php echo esc_attr(wp_json_encode($variations)); ?>">
+                    <select name="<?php echo esc_attr($attr_key); ?>" id="<?php echo esc_attr($attr_key); ?>" hidden style="display:none !important;">
+                        <option value="">Choose</option>
+                        <?php foreach ($sizes as $s) : ?>
+                        <option value="<?php echo esc_attr($s['slug']); ?>"><?php echo esc_html($s['label']); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <div class="dk-pp-row">
+                        <div class="dk-pp-qty">
+                            <button type="button" class="dk-qty-minus" aria-label="One less">&minus;</button>
+                            <input type="number" name="quantity" value="1" min="1" id="dkQtyInput" aria-label="Quantity" />
+                            <button type="button" class="dk-qty-plus" aria-label="One more">+</button>
+                        </div>
+                        <button type="submit" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn" disabled>Select a size</button>
                     </div>
-                    <button type="submit" class="dk-atc-btn single_add_to_cart_button" id="dkAtcBtn" disabled>Select a Size</button>
-                </div>
-                <input type="hidden" name="add-to-cart" value="<?php echo absint($product->get_id()); ?>" />
-                <input type="hidden" name="product_id" value="<?php echo absint($product->get_id()); ?>" />
-                <input type="hidden" name="variation_id" id="dkVariationId" value="" />
-            </form>
+                    <input type="hidden" name="add-to-cart" value="<?php echo absint($pid); ?>" />
+                    <input type="hidden" name="product_id" value="<?php echo absint($pid); ?>" />
+                    <input type="hidden" name="variation_id" id="dkVariationId" value="" />
+                </form>
 
             <?php else : ?>
-            <!-- ===== SIMPLE PRODUCT ===== -->
-            <form class="cart dk-cart-form" method="post" enctype="multipart/form-data">
-                <div class="dk-cart-row">
-                    <div class="dk-qty-wrap">
-                        <button type="button" class="dk-qty-btn dk-qty-minus">&minus;</button>
-                        <input type="number" name="quantity" value="1" min="1" class="dk-qty-input" id="dkQtyInput" />
-                        <button type="button" class="dk-qty-btn dk-qty-plus">+</button>
+                <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>">
+                    <div class="dk-pp-row">
+                        <div class="dk-pp-qty">
+                            <button type="button" class="dk-qty-minus" aria-label="One less">&minus;</button>
+                            <input type="number" name="quantity" value="1" min="1" id="dkQtyInput" aria-label="Quantity" />
+                            <button type="button" class="dk-qty-plus" aria-label="One more">+</button>
+                        </div>
+                        <button type="submit" name="add-to-cart" value="<?php echo absint($pid); ?>" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn">Add to cart</button>
                     </div>
-                    <button type="submit" name="add-to-cart" value="<?php echo absint($product->get_id()); ?>" class="dk-atc-btn single_add_to_cart_button" id="dkAtcBtn">Add to Cart</button>
-                </div>
-            </form>
+                </form>
             <?php endif; ?>
-
-            <!-- TRUST -->
-            <div class="dk-single-trust">
-                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Delivery &#2547;70 inside Chittagong city, &#2547;150 elsewhere</div>
-                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Secure payment via bKash, Nagad &amp; Cash on Delivery</div>
-                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Easy 3-day exchange policy</div>
-                <div class="dk-trust-bullet"><span class="dk-trust-icon-amber">&#10022;</span>Handcrafted with care in Chittagong</div>
             </div>
 
-            <div class="dk-single-divider"></div>
-
-            <div class="dk-single-meta">
-                <?php if ($cat_name) : ?>
-                <div class="dk-meta-row">
-                    <span class="dk-meta-label">Category</span>
-                    <a href="<?php echo esc_url($cat_link); ?>" class="dk-meta-val dk-meta-link"><?php echo esc_html($cat_name); ?></a>
-                </div>
+            <!-- Delivery, payment, exchange (placeholders to confirm with the client: days, exchange terms) -->
+            <dl class="dk-pp-facts">
+                <dt>Delivery</dt>
+                <dd><b>৳70</b> inside Chittagong city (1–3 days), <b>৳150</b> elsewhere (3–7 days)</dd>
+                <?php if ($pay) : ?>
+                <dt>Payment</dt>
+                <dd><?php echo esc_html(implode(' or ', $pay)); ?></dd>
                 <?php endif; ?>
-            </div>
+                <dt>Exchange</dt>
+                <dd>Within 3 days, unworn with the tags on</dd>
+            </dl>
 
-        </div>
-    </div>
+            <div class="dk-pp-more">
+                <?php if ($details) : ?>
+                <details open>
+                    <summary><span>Details</span></summary>
+                    <div class="dk-pp-panel"><?php the_content(); ?></div>
+                </details>
+                <?php endif; ?>
 
-    <!-- TABS -->
-    <div class="dk-single-tabs-wrap">
-        <div class="dk-tabs-nav">
-            <button class="dk-tab-btn active" data-tab="details">Size Guide</button>
-            <button class="dk-tab-btn" data-tab="shipping">Shipping &amp; Returns</button>
-            <button class="dk-tab-btn" data-tab="reviews">Customer Reviews <span class="dk-tab-count">(<?php echo $review_count; ?>)</span></button>
-        </div>
-
-        <div class="dk-tab-panel active" id="dk-tab-details">
-            <div class="dk-tab-content">
-                <div class="dk-size-guide">
-                    <div class="dk-size-guide-title">Size Guide (inches)</div>
-                    <table class="dk-size-table">
-                        <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Length</th><th>Sleeve</th></tr></thead>
-                        <tbody>
-                            <tr><td>S</td><td>36</td><td>30</td><td>42</td><td>22</td></tr>
-                            <tr><td>M</td><td>38</td><td>32</td><td>43</td><td>22.5</td></tr>
-                            <tr><td>L</td><td>40</td><td>34</td><td>44</td><td>23</td></tr>
-                            <tr><td>XL</td><td>42</td><td>36</td><td>45</td><td>23.5</td></tr>
-                            <tr><td>XXL</td><td>44</td><td>38</td><td>46</td><td>24</td></tr>
-                        </tbody>
-                    </table>
-                    <p class="dk-size-note">All measurements in inches. If between sizes, size up for a comfortable fit.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="dk-tab-panel" id="dk-tab-shipping">
-            <div class="dk-tab-content">
-                <div class="dk-shipping-grid">
-                    <div class="dk-shipping-card">
-                        <div class="dk-shipping-icon">&#10022;</div>
-                        <div class="dk-shipping-title">Inside Chittagong</div>
-                        <div class="dk-shipping-desc">1&ndash;3 working days inside Chittagong city. &#2547;70 delivery charge.</div>
+                <?php if ($has_sizes) : ?>
+                <details id="dkSizeGuide">
+                    <summary><span>Size guide</span></summary>
+                    <div class="dk-pp-panel">
+                        <?php /* PLACEHOLDER measurements: replace with the client's real ones (docs/backlog.md). */ ?>
+                        <table class="dk-pp-table">
+                            <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Length</th><th>Sleeve</th></tr></thead>
+                            <tbody>
+                                <tr><td>S</td><td>36</td><td>30</td><td>42</td><td>22</td></tr>
+                                <tr><td>M</td><td>38</td><td>32</td><td>43</td><td>22.5</td></tr>
+                                <tr><td>L</td><td>40</td><td>34</td><td>44</td><td>23</td></tr>
+                                <tr><td>XL</td><td>42</td><td>36</td><td>45</td><td>23.5</td></tr>
+                                <tr><td>XXL</td><td>44</td><td>38</td><td>46</td><td>24</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="dk-pp-note">Inches. Between two sizes? Take the larger one.</p>
                     </div>
-                    <div class="dk-shipping-card">
-                        <div class="dk-shipping-icon">&#10022;</div>
-                        <div class="dk-shipping-title">Outside Chittagong</div>
-                        <div class="dk-shipping-desc">3&ndash;7 working days. &#2547;150 delivery charge.</div>
-                    </div>
-                    <div class="dk-shipping-card">
-                        <div class="dk-shipping-icon">&#10022;</div>
-                        <div class="dk-shipping-title">Easy Returns</div>
-                        <div class="dk-shipping-desc">3-day return or exchange. Item must be unused with original tags.</div>
-                    </div>
-                    <div class="dk-shipping-card">
-                        <div class="dk-shipping-icon">&#10022;</div>
-                        <div class="dk-shipping-title">Payment Methods</div>
-                        <div class="dk-shipping-desc">bKash, Nagad &amp; Cash on Delivery across Bangladesh.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                </details>
+                <?php endif; ?>
 
-        <div class="dk-tab-panel" id="dk-tab-reviews">
-            <div class="dk-tab-content">
-                <?php if ($review_count > 0) : ?>
-                    <?php comments_template(); ?>
-                <?php else : ?>
-                <div class="dk-no-reviews">
-                    <div class="dk-no-reviews-icon">&#10022;</div>
-                    <div class="dk-no-reviews-title">No reviews yet</div>
-                    <p>Have you tried this piece? Share your story with us!</p>
-                    <?php comments_template(); ?>
-                </div>
+                <details>
+                    <summary><span>Delivery &amp; exchange</span></summary>
+                    <div class="dk-pp-panel">
+                        <p>Inside Chittagong city: ৳70, usually 1–3 days. Anywhere else in Bangladesh: ৳150, usually 3–7 days. You pay when it arrives.</p>
+                        <p>Wrong size? Exchange it within 3 days of delivery, unworn and with the tags on.</p>
+                        <?php
+                        $links = array_filter(array(
+                            'Delivery policy' => $page_url('delivery-policy'),
+                            'Return &amp; exchange policy' => $page_url('return-exchange-policy'),
+                        ));
+                        if ($links) {
+                            echo '<p>';
+                            $parts = array();
+                            foreach ($links as $label => $url) {
+                                $parts[] = '<a href="' . esc_url($url) . '">' . $label . '</a>';
+                            }
+                            echo implode(' · ', $parts); // labels are fixed strings above
+                            echo '</p>';
+                        }
+                        ?>
+                    </div>
+                </details>
+
+                <?php if (comments_open() || $product->get_review_count()) : ?>
+                <details>
+                    <summary><span>Reviews <small><?php echo (int) $product->get_review_count(); ?></small></span></summary>
+                    <div class="dk-pp-panel dk-pp-reviews"><?php comments_template(); ?></div>
+                </details>
                 <?php endif; ?>
             </div>
         </div>
     </div>
 
-    <!-- RELATED -->
-    <?php if (!empty($related_ids)) : ?>
-    <div class="dk-related-section">
-        <div class="dk-related-head">
-            <div class="dk-section-eyebrow">Discover more</div>
-            <div class="dk-section-title">You may also <em>like</em></div>
+    <?php if ($related) : ?>
+    <section class="dk-pp-related" aria-labelledby="dkMoreTitle">
+        <div class="dk-pp-related-head">
+            <div class="dk-pp-eyebrow"><?php echo esc_html($sub ? $cat_name($sub) : 'Keep looking'); ?></div>
+            <h2 class="dk-pp-h2" id="dkMoreTitle">More like this</h2>
         </div>
-        <div class="dk-related-grid">
-            <?php foreach ($related_ids as $rid) :
-                $rp = wc_get_product($rid);
-                if (!$rp) continue;
-                $r_img  = get_the_post_thumbnail_url($rid, 'large');
-                $r_sale = $rp->is_on_sale();
-            ?>
-            <a href="<?php echo esc_url($rp->get_permalink()); ?>" class="dk-shop-card">
-                <div class="dk-shop-card-img">
-                    <span class="dk-shop-badge <?php echo $r_sale ? 'dk-badge-sale' : 'dk-badge-new'; ?>"><?php echo $r_sale ? 'Sale' : 'New'; ?></span>
-                    <?php if ($r_img) : ?>
-                    <img src="<?php echo esc_url($r_img); ?>" alt="<?php echo esc_attr($rp->get_name()); ?>" loading="lazy" />
-                    <?php endif; ?>
-                    <div class="dk-shop-card-overlay">
-                        <span class="dk-shop-card-overlay-btn">View Product</span>
-                    </div>
-                </div>
-                <div class="dk-shop-card-info">
-                    <div class="dk-shop-card-name"><?php echo esc_html($rp->get_name()); ?></div>
-                    <div class="dk-shop-card-price">
-                        <span class="dk-price-current">&#2547;<?php echo number_format($rp->get_price(), 0); ?></span>
-                    </div>
-                </div>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
+        <ul class="dk-sp-grid">
+            <?php foreach ($related as $rp) echo dk_sp_card($rp); // escaped inside ?>
+        </ul>
+    </section>
     <?php endif; ?>
 
+</main>
+
+<!-- PHONES: sticky buy bar (slider.js shows it once the photo scrolls away) -->
+<div class="dk-pp-bar" id="dkStickyAtc">
+    <div class="dk-pp-bar-name"><?php echo esc_html($product->get_name()); ?><b><?php echo esc_html(($max > $now ? 'From ' : '') . $tk($now)); ?></b></div>
+    <a class="dk-pp-bar-btn" href="#dkBuy"><?php echo $product->is_in_stock() ? ($has_sizes ? 'Select size' : 'Add to cart') : 'Sold out'; ?></a>
 </div>
 
-<!-- MOBILE STICKY ATC -->
-<div class="dk-sticky-atc" id="dkStickyAtc">
-    <div class="dk-sticky-info">
-        <div class="dk-sticky-name"><?php echo esc_html($product->get_name()); ?></div>
-        <div class="dk-sticky-price">&#2547;<?php echo number_format($product->get_price(), 0); ?></div>
-    </div>
-    <a href="#" class="dk-sticky-atc-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Select Size &amp; Buy</a>
-</div>
-
-<?php endwhile; get_footer(); ?>
+<?php endwhile;
+get_footer();

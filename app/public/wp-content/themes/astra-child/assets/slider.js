@@ -1,26 +1,4 @@
 /* Daam Koto - main JS (single clean version) */
-function dkSwitchTab(target, scroll) {
-  var btns = document.querySelectorAll(".dk-tab-btn");
-  var panels = document.querySelectorAll(".dk-tab-panel");
-  btns.forEach(function (b) {
-    b.classList.remove("active");
-  });
-  panels.forEach(function (p) {
-    p.classList.remove("active");
-  });
-  var btn = document.querySelector('[data-tab="' + target + '"]');
-  if (btn) btn.classList.add("active");
-  var panel = document.getElementById("dk-tab-" + target);
-  if (panel) panel.classList.add("active");
-  if (scroll) {
-    var wrap = document.querySelector(".dk-single-tabs-wrap");
-    if (wrap) {
-      setTimeout(function () {
-        wrap.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
-    }
-  }
-}
 document.addEventListener("DOMContentLoaded", function () {
   /* HERO SLIDER (homepage): "দাম কতো?" is answered by the paper price tag on
      the photo. Each slide carries data-name / data-price / data-link; the tag
@@ -103,250 +81,214 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
   }
-  /* TABS */
-  document.querySelectorAll(".dk-tab-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      dkSwitchTab(this.getAttribute("data-tab"));
-    });
-  });
-  /* GALLERY */
+  /* =====================================================
+     PRODUCT PAGE (single-product.php, Day 5). One handler of each kind.
+     Ids: dkMainImgEl, dkMainImgContainer, dkZoomHint, dkQtyInput, dkVarMsg,
+     dkAtcBtn, dkVariationId, dkPriceNow/From/Save/Was/Off, dkGallery, dkStickyAtc.
+  ===================================================== */
+  /* Photos: thumbnails swap the main photo */
   var mainImg = document.getElementById("dkMainImgEl");
-  document.querySelectorAll(".dk-thumb").forEach(function (t) {
+  document.querySelectorAll(".dk-pp-thumb").forEach(function (t) {
     t.addEventListener("click", function () {
       var src = this.getAttribute("data-img");
       if (mainImg && src) {
         mainImg.style.opacity = "0";
         setTimeout(function () {
+          mainImg.removeAttribute("srcset");
           mainImg.src = src;
           mainImg.style.opacity = "1";
-          initZoom();
         }, 200);
       }
-      document.querySelectorAll(".dk-thumb").forEach(function (x) {
+      document.querySelectorAll(".dk-pp-thumb").forEach(function (x) {
         x.classList.remove("active");
       });
       this.classList.add("active");
     });
   });
-  /* ZOOM */
-/* ZOOM */
-/* ZOOM - inner, no side panel */
-  function initZoom(){
-    if(window.innerWidth<=1024)return;
-    var img=document.getElementById('dkMainImgEl');
-    var box=document.getElementById('dkMainImgContainer');
-    var hint=document.getElementById('dkZoomHint');
-    var res=document.getElementById('dkZoomResult');
-    if(res)res.style.display='none'; /* never use side panel */
-    if(!img||!box)return;
-    box.onmouseenter=function(){
-      img.style.transition='none';
-      img.style.transformOrigin='center center';
-      img.style.transform='scale(2.2)';
-      if(hint)hint.style.opacity='0';
-    };
-    box.onmouseleave=function(){
-      img.style.transform='scale(1)';
-      img.style.transformOrigin='center center';
-      if(hint)hint.style.opacity='1';
-    };
-    box.onmousemove=function(e){
-      var r=box.getBoundingClientRect();
-      var x=((e.clientX-r.left)/r.width)*100;
-      var y=((e.clientY-r.top)/r.height)*100;
-      x=Math.max(0,Math.min(100,x));
-      y=Math.max(0,Math.min(100,y));
-      img.style.transformOrigin=x+'% '+y+'%';
-    };
-  }
-  initZoom();
-  /* QTY - single handler */
+  /* Zoom: inside the photo (2.2x, follows the cursor), desktop only. No side panel. */
+  (function initZoom() {
+    var box = document.getElementById("dkMainImgContainer");
+    var hint = document.getElementById("dkZoomHint");
+    if (!box || !mainImg || window.innerWidth <= 900) return;
+    box.addEventListener("mouseenter", function () {
+      mainImg.style.transform = "scale(2.2)";
+      if (hint) hint.style.opacity = "0";
+    });
+    box.addEventListener("mouseleave", function () {
+      mainImg.style.transform = "scale(1)";
+      mainImg.style.transformOrigin = "center center";
+      if (hint) hint.style.opacity = "1";
+    });
+    box.addEventListener("mousemove", function (e) {
+      var r = box.getBoundingClientRect();
+      var x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+      var y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+      mainImg.style.transformOrigin = x + "% " + y + "%";
+    });
+  })();
+  /* Quantity stepper */
   var qty = document.getElementById("dkQtyInput");
   var minus = document.querySelector(".dk-qty-minus");
   var plus = document.querySelector(".dk-qty-plus");
   if (qty && minus)
     minus.addEventListener("click", function () {
-      var v = parseInt(qty.value) || 1;
+      var v = parseInt(qty.value, 10) || 1;
       if (v > 1) qty.value = v - 1;
     });
   if (qty && plus)
     plus.addEventListener("click", function () {
-      var v = parseInt(qty.value) || 1;
+      var v = parseInt(qty.value, 10) || 1;
       qty.value = v + 1;
     });
-  /* SIZE SWATCHES + VARIATION - single handler */
-  var groups = document.querySelectorAll(".dk-size-swatches");
+  /* Sizes → variation → price tag, message and button */
+  var sizeGroup = document.querySelector(".dk-pp-sizes");
   var vmsg = document.getElementById("dkVarMsg");
   var atc = document.getElementById("dkAtcBtn");
   var vid = document.getElementById("dkVariationId");
-  var wcForm=document.querySelector('form.dk-cart-form');
+  var cartForm = document.querySelector("form.dk-cart-form");
   var vars = [];
-  if (wcForm) {
+  if (cartForm) {
     try {
-      vars = JSON.parse(wcForm.getAttribute("data-product_variations") || "[]");
+      vars = JSON.parse(cartForm.getAttribute("data-product_variations") || "[]");
     } catch (e) {}
   }
-  var isVar = vars.length > 0;
-  var sel = {};
-  groups.forEach(function (g) {
-    var attr = g.getAttribute("data-attr") || "size";
-    sel[attr] = "";
-    g.querySelectorAll(".dk-size-swatch").forEach(function (sw) {
-      sw.addEventListener("click", function () {
-        var val = this.getAttribute("data-value");
-        if (this.classList.contains("selected")) {
-          this.classList.remove("selected");
-          sel[attr] = "";
-        } else {
-          g.querySelectorAll(".dk-size-swatch").forEach(function (s) {
-            s.classList.remove("selected");
-          });
-          this.classList.add("selected");
-          sel[attr] = val;
-          var hs = document.getElementById(attr);
-          if (hs) {
-            hs.value = val;
-            hs.dispatchEvent(new Event("change", { bubbles: true }));
-          }
-        }
-        if (isVar) match();
-        else simple();
-      });
-    });
-  });
-  function simple() {
-    var v = "";
-    groups.forEach(function (g) {
-      var s = g.querySelector(".dk-size-swatch.selected");
-      if (s) v = s.getAttribute("data-value");
-    });
-    var si = document.getElementById("dkSelectedSize");
-    if (si) si.value = v;
-    if (vmsg) {
-      if (v) {
-        vmsg.className = "dk-variation-msg success";
-        vmsg.textContent = "\u2713 Size " + v + " selected";
-      } else {
-        vmsg.className = "dk-variation-msg";
-        vmsg.textContent = "Please select a size to continue";
-      }
+  var taka = function (n) {
+    return "৳" + Math.round(n).toLocaleString("en-US");
+  };
+  var setMsg = function (text, state) {
+    if (!vmsg) return;
+    vmsg.className = "dk-pp-msg" + (state ? " " + state : "");
+    vmsg.textContent = text;
+  };
+  var priceStart = null; // the tag as the page drew it, restored when no size is picked
+  var setPrice = function (v) {
+    var now = document.getElementById("dkPriceNow");
+    var from = document.getElementById("dkPriceFrom");
+    var save = document.getElementById("dkPriceSave");
+    if (!now) return;
+    if (!priceStart) {
+      priceStart = {
+        now: now.textContent,
+        from: from ? from.hidden : true,
+        save: save ? save.hidden : true,
+        was: save ? document.getElementById("dkPriceWas").textContent : "",
+        off: save ? document.getElementById("dkPriceOff").textContent : "",
+      };
     }
-  }
-  function match() {
-    var all = true;
-    for (var k in sel) {
-      if (!sel[k]) {
-        all = false;
-        break;
-      }
-    }
-    if (!all) {
-      if (vmsg) {
-        vmsg.className = "dk-variation-msg";
-        vmsg.textContent = "Please select a size to continue";
-      }
-      if (atc) {
-        atc.disabled = true;
-        atc.textContent = "Select a Size";
+    if (!v) {
+      now.textContent = priceStart.now;
+      if (from) from.hidden = priceStart.from;
+      if (save) {
+        save.hidden = priceStart.save;
+        document.getElementById("dkPriceWas").textContent = priceStart.was;
+        document.getElementById("dkPriceOff").textContent = priceStart.off;
       }
       return;
     }
-    var m = null;
-    for (var i = 0; i < vars.length; i++) {
-      var v = vars[i],
-        ok = true;
-      for (var a in sel) {
-        var ca = a.replace("attribute_", "");
-        var va =
-          v.attributes["attribute_" + ca] ||
-          v.attributes[ca] ||
-          v.attributes[a] ||
-          "";
-        if (
-          va !== "" &&
-          sel[a] !== "" &&
-          va.toLowerCase() !== sel[a].toLowerCase()
-        ) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) {
-        m = v;
-        break;
+    now.textContent = taka(v.display_price);
+    if (from) from.hidden = true;
+    var off = v.display_regular_price - v.display_price;
+    if (save) {
+      save.hidden = !(off > 0);
+      if (off > 0) {
+        document.getElementById("dkPriceWas").textContent = taka(v.display_regular_price);
+        document.getElementById("dkPriceOff").textContent = taka(off);
       }
     }
-    if (m) {
-      if (vid) vid.value = m.variation_id;
-      var ins = m.is_purchasable && m.is_in_stock;
-      if (vmsg) {
-        vmsg.className = "dk-variation-msg " + (ins ? "success" : "error");
-        vmsg.textContent = ins
-          ? "\u2713 Size selected \u2014 ready to add to cart"
-          : "\u2717 This size is out of stock";
-      }
-      if (atc) {
-        atc.disabled = !ins;
-        atc.textContent = ins ? "Add to Cart" : "Out of Stock";
-      }
-      if (m.price_html) {
-        var pe = document.getElementById("dkPriceDisplay");
-        if (pe) pe.innerHTML = m.price_html;
-      }
-    } else {
-      if (vmsg) {
-        vmsg.className = "dk-variation-msg";
-        vmsg.textContent = "Please select all options";
-      }
-      if (atc) {
-        atc.disabled = true;
-        atc.textContent = "Select a Size";
-      }
-    }
-  }
-  /* SUBMIT VALIDATION - single handler */
-  var form = document.querySelector(".dk-cart-form");
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      var picked = false;
-      groups.forEach(function (g) {
-        if (g.querySelector(".dk-size-swatch.selected")) picked = true;
-      });
-      if (groups.length && !picked) {
-        e.preventDefault();
-        if (vmsg) {
-          vmsg.className = "dk-variation-msg error";
-          vmsg.textContent =
-            "\u2717 Please select a size before adding to cart";
+  };
+  if (sizeGroup && vars.length) {
+    var attr = sizeGroup.getAttribute("data-attr");
+    var hidden = attr ? document.getElementById(attr) : null;
+    sizeGroup.querySelectorAll(".dk-pp-size").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (this.classList.contains("is-out")) {
+          var cur = sizeGroup.querySelector(".dk-pp-size.selected");
+          setMsg(
+            "Size " + this.getAttribute("data-label") + " is sold out" +
+              (cur ? ". Size " + cur.getAttribute("data-label") + " is still selected" : ""),
+            "error"
+          );
+          return;
         }
-        groups.forEach(function (g) {
-          g.style.animation = "none";
-          g.offsetHeight;
-          g.style.animation = "dkShake 0.4s ease";
+        var picked = !this.classList.contains("selected");
+        sizeGroup.querySelectorAll(".dk-pp-size").forEach(function (b) {
+          b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
         });
-        return false;
-      }
-      if (isVar && vid && !vid.value) {
-        e.preventDefault();
-        if (vmsg) {
-          vmsg.className = "dk-variation-msg error";
-          vmsg.textContent = "\u2717 Please select a valid size";
+        var val = "";
+        if (picked) {
+          this.classList.add("selected");
+          this.setAttribute("aria-pressed", "true");
+          val = this.getAttribute("data-value");
         }
-        return false;
+        if (hidden) hidden.value = val;
+        var m = null;
+        if (val) {
+          for (var i = 0; i < vars.length; i++) {
+            var va = (vars[i].attributes && vars[i].attributes[attr]) || "";
+            if (va === "" || va.toLowerCase() === val.toLowerCase()) {
+              m = vars[i];
+              break;
+            }
+          }
+        }
+        if (!m) {
+          if (vid) vid.value = "";
+          setPrice(null);
+          setMsg("Pick a size");
+          if (atc) {
+            atc.disabled = true;
+            atc.textContent = "Select a size";
+          }
+          return;
+        }
+        var ok = m.is_purchasable && m.is_in_stock;
+        if (vid) vid.value = ok ? m.variation_id : "";
+        setMsg(
+          ok ? "Size " + this.getAttribute("data-label") : "Size " + this.getAttribute("data-label") + " is sold out",
+          ok ? "success" : "error"
+        );
+        if (atc) {
+          atc.disabled = !ok;
+          atc.textContent = ok ? "Add to cart" : "Sold out";
+        }
+        setPrice(m);
+      });
+    });
+  }
+  /* Submit: a variable product needs a size */
+  if (cartForm && sizeGroup) {
+    cartForm.addEventListener("submit", function (e) {
+      if (vid && !vid.value) {
+        e.preventDefault();
+        setMsg("Pick a size first", "error");
+        sizeGroup.style.animation = "none";
+        sizeGroup.offsetHeight;
+        sizeGroup.style.animation = "dkShake 0.4s ease";
       }
     });
   }
-  /* STICKY */
-  var sticky = document.getElementById("dkStickyAtc");
-  var gal = document.querySelector(".dk-single-gallery");
-  if (sticky && gal && window.innerWidth <= 768) {
-    window.addEventListener("scroll", function () {
-      sticky.style.display =
-        gal.getBoundingClientRect().bottom < 0 ? "flex" : "none";
+  /* "Size guide" link opens its section */
+  document.querySelectorAll("[data-dk-open]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var d = document.getElementById(this.getAttribute("data-dk-open"));
+      if (!d) return;
+      e.preventDefault();
+      d.open = true;
+      d.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
+  /* Phones: buy bar once the photo has scrolled away */
+  var sticky = document.getElementById("dkStickyAtc");
+  var gal = document.getElementById("dkGallery");
+  if (sticky && gal) {
+    var onScroll = function () {
+      var show = window.innerWidth <= 900 && gal.getBoundingClientRect().bottom < 0;
+      sticky.classList.toggle("show", show);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
   }
-
-
 
 /* ===================================================== 
    CART PAGE — live qty / remove / coupon toggle

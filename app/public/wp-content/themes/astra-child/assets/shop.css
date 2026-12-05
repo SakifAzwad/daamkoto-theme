@@ -294,7 +294,7 @@
   background: var(--dk-card);
 }
 
-.dk-sp .dk-sp-img img {
+.dk-sp-grid .dk-sp-img img {
   width: 100% !important;
   height: 100% !important; /* beats WooCommerce's .woocommerce img { height: auto } */
   max-width: none !important;
@@ -303,7 +303,7 @@
   transition: transform .6s ease;
 }
 
-.dk-sp .dk-sp-card:hover .dk-sp-img img { transform: scale(1.035); }
+.dk-sp-grid .dk-sp-card:hover .dk-sp-img img { transform: scale(1.035); }
 
 .dk-sp-badge {
   position: absolute;
@@ -326,7 +326,7 @@
   font-size: 12px;
 }
 
-.dk-sp .dk-sp-card.is-out .dk-sp-img img { filter: grayscale(1); opacity: .45; }
+.dk-sp-grid .dk-sp-card.is-out .dk-sp-img img { filter: grayscale(1); opacity: .45; }
 
 .dk-sp-out {
   position: absolute;
@@ -474,7 +474,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dk-sp-tag,
-  .dk-sp .dk-sp-img img { transition: none; }
+  .dk-sp-grid .dk-sp-img img { transition: none; }
   .dk-sp-tag,
   .dk-sp-tag:nth-child(n) { transform: none; }
 }
