@@ -51,7 +51,7 @@ comes first.
 - Order SMS to customer and owner (a Bangladeshi SMS gateway).
 - AJAX mini-cart + no-reload add-to-cart (master doc 7.4; variable products need a custom call), and with it a
   "quick add" with a size picker on product cards.
-- `style.css` cleanup (9,000 lines, 3,698 `!important`): split per page, delete the old `.dk-hero*` rules (unused since Day 3), only if time allows.
+- `style.css`: dead rules removed 6 Dec (9,059 → 5,858 lines, `docs/css-cleanup.md`). Still possible: split per page, merge the 51 repeated selectors, cut `!important` (each needs page-by-page checks).
 
 ## Decided against (don't reopen)
 

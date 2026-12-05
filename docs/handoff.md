@@ -30,7 +30,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 
 | File | What |
 |---|---|
-| `style.css` | The old 9,000-line stylesheet. Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
+| `style.css` | The old stylesheet, cleaned 6 Dec: 5,900 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
 | `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer |
 | `assets/shop.css` | Shop, category, tag, product search only (`.dk-sp-*`). Helpers `dk_sp_*` and `dk_size_range()` in `functions.php` |
 | `assets/home.css` | Homepage only: hero, category tiles, new arrivals, story band, messages, hanging tags |
