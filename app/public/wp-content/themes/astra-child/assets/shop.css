@@ -462,7 +462,8 @@
   .dk-sp-sort .dk-sp-label { display: none; }
   .dk-sp-sizes { flex: 1; min-width: 0; gap: 4px; }
   .dk-sp-sizes a { flex: 1; min-width: 0; height: 38px; padding: 0; }
-  .dk-sp-sort select { width: 124px; }
+  .dk-sp-sort { flex: none; }
+  .dk-sp-sort select { width: auto; max-width: 150px; }
   .dk-sp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px 14px;

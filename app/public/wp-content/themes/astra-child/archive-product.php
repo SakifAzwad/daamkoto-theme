@@ -25,6 +25,9 @@ foreach (array('orderby', 'filter_pa_size', 'min_price', 'max_price', 's', 'post
     }
 }
 $dk_has_filters = (bool) array_intersect_key($dk_keep, array_flip(array('filter_pa_size', 'min_price', 'max_price')));
+// Switching category keeps size and sort but drops the price band: prices differ per category,
+// and a carried-over band (e.g. Under ৳1,000 into Three-piece set) lands on an empty page.
+$dk_cat_keep = array_diff_key($dk_keep, array_flip(array('min_price', 'max_price')));
 
 // Title
 if (is_search()) {
@@ -91,18 +94,18 @@ if ($dk_parent) {
 
         <?php if ($dk_top) : ?>
         <nav class="dk-sp-cats" aria-label="Categories">
-            <a href="<?php echo esc_url(dk_sp_url(get_permalink(wc_get_page_id('shop')), $dk_keep)); ?>"<?php echo (!$dk_term && !is_search()) ? ' aria-current="page"' : ''; ?>>All</a>
+            <a href="<?php echo esc_url(dk_sp_url(get_permalink(wc_get_page_id('shop')), $dk_cat_keep)); ?>"<?php echo (!$dk_term && !is_search()) ? ' aria-current="page"' : ''; ?>>All</a>
             <?php foreach ($dk_top as $t) : ?>
-                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_keep)); ?>"<?php echo ($dk_parent && $dk_parent->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
+                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_cat_keep)); ?>"<?php echo ($dk_parent && $dk_parent->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
             <?php endforeach; ?>
         </nav>
         <?php endif; ?>
 
         <?php if ($dk_subs) : ?>
         <nav class="dk-sp-subcats" aria-label="<?php echo esc_attr(html_entity_decode($dk_parent->name, ENT_QUOTES, 'UTF-8')); ?>">
-            <a href="<?php echo esc_url(dk_sp_url(get_term_link($dk_parent), $dk_keep)); ?>"<?php echo ($dk_term->term_id === $dk_parent->term_id) ? ' aria-current="page"' : ''; ?>>All <?php echo esc_html(strtolower(html_entity_decode($dk_parent->name, ENT_QUOTES, 'UTF-8'))); ?></a>
+            <a href="<?php echo esc_url(dk_sp_url(get_term_link($dk_parent), $dk_cat_keep)); ?>"<?php echo ($dk_term->term_id === $dk_parent->term_id) ? ' aria-current="page"' : ''; ?>>All <?php echo esc_html(strtolower(html_entity_decode($dk_parent->name, ENT_QUOTES, 'UTF-8'))); ?></a>
             <?php foreach ($dk_subs as $t) : ?>
-                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_keep)); ?>"<?php echo ($dk_term->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
+                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_cat_keep)); ?>"<?php echo ($dk_term->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
             <?php endforeach; ?>
         </nav>
         <?php endif; ?>
@@ -114,7 +117,7 @@ if ($dk_parent) {
     $dk_sizes  = get_terms(array('taxonomy' => 'pa_size', 'hide_empty' => false)) ?: array(); // WooCommerce applies the custom order
     $dk_size   = isset($dk_keep['filter_pa_size']) ? $dk_keep['filter_pa_size'] : '';
     $dk_order  = isset($dk_keep['orderby']) ? $dk_keep['orderby'] : get_option('woocommerce_default_catalog_orderby', 'date');
-    $dk_sorts  = array('date' => 'Newest', 'price' => 'Price: low to high', 'price-desc' => 'Price: high to low');
+    $dk_sorts  = array('date' => 'Newest', 'price' => 'Lowest price', 'price-desc' => 'Highest price');
     ?>
     <div class="dk-sp-bar">
         <?php if ($dk_bands) : ?>

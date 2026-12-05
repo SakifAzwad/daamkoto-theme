@@ -78,6 +78,17 @@ SIZE  S M L XL XXL        SORT [Newest ▾]
 - **Footer logo** was 240px tall on WooCommerce pages (`.woocommerce img { height: auto }` beat our 84px): fixed
   with `!important`.
 
+## After the first run (v4)
+
+- The script ran cleanly on Sakif's machine (9 sketches, 12 categories, 4 products moved, 6 old categories
+  deleted, 14 demo products). Price filter + "Highest price" sort checked on desktop.
+- **Price band no longer follows you into another category** (Under ৳1,000 → Three-piece set gave an empty page).
+  Category tabs and pills keep size and sort, drop the price band.
+- **Phone:** the sort menu cut off "Price: high to low". Labels are now Newest / Lowest price / Highest price and
+  the menu sizes to its text.
+- The backup was taken after the script (`after-day04.sql`), not before: the 6 old categories can't be restored
+  from it (nothing else was lost).
+
 ## Checked
 
 `php -l` on every PHP file; the mockup re-rendered with the final `shop.css` at 1342 and 390 wide. **Not run
