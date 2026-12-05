@@ -67,9 +67,10 @@ body .dk-mobile-logo-img {
   display: block;
 }
 
-.dk-footer-logo {
-  height: 84px;
-  width: auto;
+body .dk-footer-logo {
+  height: 84px !important; /* WooCommerce pages set .woocommerce img { height: auto } (240px logo on /shop/) */
+  width: auto !important;
+  max-width: 100%;
   display: block;
   margin-bottom: 18px;
 }

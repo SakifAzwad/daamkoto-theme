@@ -10,9 +10,11 @@ get_header();
 // photo with a paper price tag that answers it. Price, name and link on the tag
 // follow the slide (assets/slider.js, "HERO SLIDER"). Styles: assets/home.css.
 $dk_hero = array();
-foreach (wc_get_products(array('limit' => 8, 'orderby' => 'date', 'order' => 'DESC', 'status' => 'publish')) as $p) {
+foreach (wc_get_products(array('limit' => 16, 'orderby' => 'date', 'order' => 'DESC', 'status' => 'publish')) as $p) {
     $img = get_the_post_thumbnail_url($p->get_id(), 'large');
-    if (!$img || $p->get_price() === '') continue;
+    if (!$img || $p->get_price() === '' || !$p->is_in_stock()) continue;
+    // Photos only: the tailor's-sketch placeholders (scripts/day04-shop-data.php) stay out of the hero.
+    if (get_post_meta($p->get_image_id(), '_dk_sketch', true)) continue;
     $dk_hero[] = array(
         'name'  => $p->get_name(),
         'price' => '৳' . number_format((float) $p->get_price(), 0),
@@ -30,7 +32,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
             <img src="<?php echo esc_url( dk_brand_url( 'wordmark-amber.png' ) ); ?>" width="1251" height="240" alt="দাম কতো?" />
         </h1>
         <p class="dk-hh-head">Handmade clothes,<br>honest prices.</p>
-        <p class="dk-hh-sub">Kurtis, three-pieces, co-ords and dupattas, cut and stitched in Chittagong and delivered anywhere in Bangladesh.</p>
+        <p class="dk-hh-sub">Three-pieces, kurtis, co-ords, sarees and homewear, made in Chittagong and delivered anywhere in Bangladesh.</p>
         <div class="dk-hh-actions">
             <a class="dk-hh-btn" href="<?php echo esc_url($dk_shop_url); ?>">Shop the collection</a>
             <a class="dk-hh-link" href="<?php echo esc_url($dk_shop_url); ?>?orderby=date">New arrivals</a>
@@ -100,6 +102,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     $categories = get_terms(array(
         'taxonomy'   => 'product_cat',
         'hide_empty' => false,
+        'parent'     => 0, // top-level only (Ethnic, Fusion, Saree, Homewear); WooCommerce's custom order
         'number'     => 6,
         'exclude'    => array(get_option('default_product_cat')),
     ));
@@ -167,30 +170,24 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     <div class="dk-product-info">
         <div class="dk-product-name"><?php echo esc_html($product->get_name()); ?></div>
         <div class="dk-price-row">
-            <?php if ($is_on_sale) : ?>
-                <span class="dk-product-price">৳<?php echo number_format($product->get_sale_price(), 0); ?></span>
-                <span class="dk-product-price-old">৳<?php echo number_format($product->get_regular_price(), 0); ?></span>
+            <?php
+            // Variable products keep their prices on the variations: get_sale_price() on the
+            // parent is '' (a fatal error in number_format() on PHP 8). Use the lowest price.
+            $dk_now = (float) $product->get_price();
+            $dk_reg = $product->is_type('variable') ? (float) $product->get_variation_regular_price('min') : (float) $product->get_regular_price();
+            ?>
+            <?php if ($is_on_sale && $dk_reg > $dk_now) : ?>
+                <span class="dk-product-price">৳<?php echo number_format($dk_now, 0); ?></span>
+                <span class="dk-product-price-old">৳<?php echo number_format($dk_reg, 0); ?></span>
             <?php else : ?>
-                <span class="dk-product-price">৳<?php echo number_format($product->get_price(), 0); ?></span>
+                <span class="dk-product-price">৳<?php echo number_format($dk_now, 0); ?></span>
             <?php endif; ?>
         </div>
         <?php
-        // One quiet line: "Sizes S–XXL" (first and last size, in the attribute's order).
-        if ($product->is_type('variable')) {
-            $attributes = $product->get_variation_attributes();
-            $sizes      = array();
-            if (isset($attributes['pa_size'])) {
-                // get_variation_attributes() ignores the custom term order (gives L, M, S…);
-                // wc_get_product_terms() follows Products → Attributes → Size. Keep only sizes with variations.
-                $ordered = wc_get_product_terms($product->get_id(), 'pa_size', array('fields' => 'slugs'));
-                $sizes   = array_values(array_intersect($ordered, $attributes['pa_size']));
-            }
-            if ($sizes) {
-                $first = strtoupper($sizes[0]);
-                $last  = strtoupper(end($sizes));
-                $range = ($first === $last) ? $first : $first . '–' . $last;
-                echo '<div class="dk-size-range">Sizes ' . esc_html($range) . '</div>';
-            }
+        // One quiet line: "Sizes S–XXL" (dk_size_range() in functions.php).
+        $range = dk_size_range($product);
+        if ($range) {
+            echo '<div class="dk-size-range">Sizes ' . esc_html($range) . '</div>';
         }
         ?>
     </div>

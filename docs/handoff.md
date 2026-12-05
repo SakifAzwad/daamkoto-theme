@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 3, 5 Dec 2026)
+# Handoff: starting a new chat (after Day 4, 6 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -13,8 +13,11 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Done:** Day 1 (move to the new PC, repo layout, audit), Day 2 (audit fixes, settings), Day 3 (homepage:
   hero "A" with the paper price tag, brand logo in header/footer/hero, business-card story band, stitched
   seam, customer-message bubbles, portrait category tiles, header with the bag in the logo row).
+- **Day 4** (shop): new category tree, `archive-product.php` + `assets/shop.css` (`.dk-sp-*`), the দাম কতো? price
+  tags, tailor's-sketch placeholders and **14 demo products tagged `dk-demo`** (remove before launch:
+  `wp eval-file ../../scripts/remove-demo.php`).
 - **Still to run from Day 2:** plugin + Astra updates (see `docs/day-02.md`, end).
-- **Next: Day 4, the Shop page** (`archive-product.php`). Then Product, Cart + Checkout (with shipping set
+- **Next: Day 5, the Product page** (`single-product.php`; its size buttons need `dk_size_range()`-style ordering). Then Cart + Checkout (with shipping set
   from the address), About + Contact, policies + thank-you, then the client sees the whole site, then bKash.
 
 ## Repo
@@ -29,6 +32,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 |---|---|
 | `style.css` | The old 9,000-line stylesheet. Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
 | `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer |
+| `assets/shop.css` | Shop, category, tag, product search only (`.dk-sp-*`). Helpers `dk_sp_*` and `dk_size_range()` in `functions.php` |
 | `assets/home.css` | Homepage only: hero, category tiles, new arrivals, story band, messages, hanging tags |
 | `assets/brand/` | `logo-cream-amber.png`, `wordmark-amber.png`, `machine-black.png`, `site-icon.png`; use `dk_brand_url('file.png')` |
 | `assets/slider.js` | All JS; edit in place, never append |
@@ -54,6 +58,9 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 - PHP is linted (`php -l`) and JS checked (`node --check`) before delivery.
 
 ## Rules that came from bugs (master doc Part 6)
+
+- Variable products: `get_sale_price()` / `get_regular_price()` on the parent are `''`; use `get_variation_price('min')` etc. `get_variation_attributes()` ignores the custom size order: use `dk_size_range()`.
+- Site Shell is `cmd.exe`: `wp eval "..."` with double quotes outside, single inside.
 
 - Never append to `slider.js`; one handler of each kind.
 - Never hardcode a footer in a template: `get_footer()` only.

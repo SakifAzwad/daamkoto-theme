@@ -1,0 +1,479 @@
+/* ============================================================
+   DAAM KOTO — SHOP / CATEGORY PAGES (assets/shop.css)
+   Loaded only on the shop and product-category pages, after
+   style.css and site.css. New .dk-sp-* classes, so the old
+   .dk-shop-* rules in style.css can't reach this layout.
+   The one bold idea: the price filter is the brand's question,
+   "দাম কতো?", answered by three paper price tags.
+============================================================ */
+
+.dk-sp {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  --dk-sp-pad: clamp(18px, 5vw, 66px);
+  background: var(--dk-black);
+  color: var(--dk-cream);
+  padding: 0 var(--dk-sp-pad) clamp(56px, 7vw, 96px);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+}
+
+.dk-sp a,
+.dk-sp a:visited {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none !important;
+}
+
+/* ── Page head: crumbs, title + count, categories ── */
+.dk-sp-head {
+  padding-top: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--dk-border);
+}
+
+.dk-sp-crumbs {
+  font-size: 13px;
+  color: var(--dk-text-dim);
+  margin-bottom: 14px;
+}
+
+.dk-sp-crumbs a:hover { color: var(--dk-cream); }
+.dk-sp-crumbs span[aria-hidden] { margin: 0 8px; }
+
+.dk-sp-titlerow {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.dk-sp-title {
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: clamp(32px, 4vw, 46px) !important;
+  line-height: 1.1 !important;
+  color: var(--dk-cream) !important;
+  margin: 0 !important;
+}
+
+.dk-sp-count {
+  margin: 0;
+  font-size: 15px;
+  color: var(--dk-text-soft);
+}
+
+.dk-sp-cats,
+.dk-sp-subcats {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.dk-sp-cats::-webkit-scrollbar,
+.dk-sp-subcats::-webkit-scrollbar { display: none; }
+
+.dk-sp-cats { margin-top: 26px; }
+
+.dk-sp-cats a {
+  display: inline-block;
+  padding: 10px 0 14px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--dk-text-soft);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.dk-sp-cats a:hover { color: var(--dk-cream); }
+
+.dk-sp-cats a[aria-current] {
+  color: var(--dk-cream);
+  border-bottom-color: var(--dk-amber);
+}
+
+.dk-sp-subcats {
+  gap: 10px;
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--dk-border);
+}
+
+.dk-sp-subcats a {
+  display: inline-block;
+  padding: 7px 14px;
+  font-size: 14px;
+  color: var(--dk-text-soft);
+  border: 1px solid var(--dk-border);
+  border-radius: 999px;
+}
+
+.dk-sp-subcats a:hover { color: var(--dk-cream); border-color: #3a3632; }
+
+.dk-sp-subcats a[aria-current] {
+  color: var(--dk-black);
+  background: var(--dk-cream);
+  border-color: var(--dk-cream);
+}
+
+/* ── Filter bar: দাম কতো? + price tags | size + sort ── */
+.dk-sp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  padding: 26px 0 30px;
+}
+
+.dk-sp-price {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dk-sp-q {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--dk-amber);
+  margin-right: 6px;
+}
+
+.dk-sp-tags {
+  display: flex;
+  gap: 14px;
+}
+
+/* A paper price tag, lying sideways: notched left end, punched hole. */
+.dk-sp-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 18px 11px 34px;
+  background: var(--dk-cream);
+  color: #1E1A16 !important;
+  -webkit-text-fill-color: #1E1A16 !important;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .5));
+  transform: rotate(-1.2deg);
+  transition: transform .2s ease, background-color .2s ease;
+  white-space: nowrap;
+}
+
+.dk-sp-tag:nth-child(2) { transform: rotate(0.8deg); }
+.dk-sp-tag:nth-child(3) { transform: rotate(-0.6deg); }
+
+.dk-sp-tag::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--dk-black);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6);
+}
+
+.dk-sp-tag b {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+.dk-sp-tag small {
+  font-size: 12px;
+  color: #6B6358;
+}
+
+.dk-sp-tag:hover,
+.dk-sp-tag:focus-visible { transform: rotate(0) translateY(-2px); }
+
+.dk-sp-tag[aria-current] {
+  background: var(--dk-amber);
+  transform: rotate(0);
+}
+
+.dk-sp-tag[aria-current] small { color: #3B2A10; }
+
+.dk-sp-tag:focus-visible { outline: 2px solid var(--dk-cream); outline-offset: 3px; }
+
+.dk-sp-tools {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.dk-sp-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dk-text-dim);
+  margin-right: 4px;
+}
+
+.dk-sp-sizes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dk-sp-sizes a {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--dk-text-soft);
+  border: 1px solid var(--dk-border);
+}
+
+.dk-sp-sizes a:hover { color: var(--dk-cream); border-color: #3a3632; }
+
+.dk-sp-sizes a[aria-current] {
+  color: var(--dk-amber);
+  border-color: var(--dk-amber);
+}
+
+.dk-sp-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dk-sp-sort select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--dk-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A39D92' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center !important;
+  color: var(--dk-cream) !important;
+  border: 1px solid var(--dk-border) !important;
+  border-radius: 0 !important;
+  height: 38px;
+  padding: 0 34px 0 12px !important;
+  font: 14px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+/* Active filters line (only when a filter is on) */
+.dk-sp-active {
+  margin: -10px 0 26px;
+  font-size: 14px;
+  color: var(--dk-text-soft);
+}
+
+.dk-sp-active a {
+  color: var(--dk-cream);
+  border-bottom: 1px solid var(--dk-amber);
+  margin-left: 10px;
+}
+
+/* ── Grid and cards (same language as the homepage's New arrivals) ── */
+.dk-sp-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 46px 26px;
+}
+
+.dk-sp-card { display: block; }
+
+.dk-sp-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--dk-card);
+}
+
+.dk-sp .dk-sp-img img {
+  width: 100% !important;
+  height: 100% !important; /* beats WooCommerce's .woocommerce img { height: auto } */
+  max-width: none !important;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.dk-sp .dk-sp-card:hover .dk-sp-img img { transform: scale(1.035); }
+
+.dk-sp-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(10, 10, 10, .82);
+  color: var(--dk-amber);
+}
+
+.dk-sp-badge.is-off {
+  background: var(--dk-amber);
+  color: var(--dk-black);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+
+.dk-sp .dk-sp-card.is-out .dk-sp-img img { filter: grayscale(1); opacity: .45; }
+
+.dk-sp-out {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dk-cream);
+  background: rgba(10, 10, 10, .72);
+}
+
+.dk-sp-name {
+  display: block;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--dk-cream);
+}
+
+.dk-sp-pricerow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.dk-sp-from {
+  font-size: 13px;
+  color: var(--dk-text-dim);
+  margin-right: -4px;
+}
+
+.dk-sp-now {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 20px;
+  color: var(--dk-cream);
+}
+
+.dk-sp-was {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 15px;
+  color: var(--dk-text-dim);
+  text-decoration: line-through;
+}
+
+.dk-sp-meta {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--dk-text-dim);
+}
+
+/* ── Empty state ── */
+.dk-sp-empty {
+  padding: 70px 0 40px;
+  max-width: 520px;
+}
+
+.dk-sp-empty h2 {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 400 !important;
+  font-size: 28px !important;
+  color: var(--dk-cream) !important;
+  margin: 0 0 10px !important;
+}
+
+.dk-sp-empty p { color: var(--dk-text-soft); margin: 0 0 22px; }
+
+.dk-sp-empty a {
+  display: inline-block;
+  margin: 0 18px 10px 0;
+  color: var(--dk-cream);
+  border-bottom: 1px solid var(--dk-amber);
+}
+
+/* ── Pagination ── */
+.dk-sp-pages {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 64px;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.dk-sp-pages a,
+.dk-sp-pages span {
+  color: var(--dk-text-soft);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.dk-sp-pages .current {
+  color: var(--dk-cream);
+  border-bottom-color: var(--dk-amber);
+}
+
+.dk-sp-pages a:hover { color: var(--dk-cream); }
+
+/* ── Tablet ── */
+@media (max-width: 1100px) {
+  .dk-sp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── Phone ── */
+@media (max-width: 760px) {
+  .dk-sp-cats { gap: 22px; margin-top: 18px; }
+  .dk-sp-bar {
+    display: block;
+    padding: 20px 0 22px;
+  }
+  .dk-sp-price { display: block; }
+  .dk-sp-q { display: block; margin-bottom: 12px; font-size: 24px; }
+  .dk-sp-tags {
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--dk-sp-pad));
+    padding: 4px var(--dk-sp-pad) 6px;
+  }
+  .dk-sp-tags::-webkit-scrollbar { display: none; }
+  .dk-sp-tag { flex: none; padding: 10px 14px 10px 30px; }
+  .dk-sp-tag b { font-size: 16px; }
+  .dk-sp-tools {
+    margin-top: 18px;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dk-sp-sizes .dk-sp-label,
+  .dk-sp-sort .dk-sp-label { display: none; }
+  .dk-sp-sizes { flex: 1; min-width: 0; gap: 4px; }
+  .dk-sp-sizes a { flex: 1; min-width: 0; height: 38px; padding: 0; }
+  .dk-sp-sort select { width: 124px; }
+  .dk-sp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 14px;
+  }
+  .dk-sp-name { font-size: 14px; margin-top: 12px; }
+  .dk-sp-now { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-sp-tag,
+  .dk-sp .dk-sp-img img { transition: none; }
+  .dk-sp-tag,
+  .dk-sp-tag:nth-child(n) { transform: none; }
+}

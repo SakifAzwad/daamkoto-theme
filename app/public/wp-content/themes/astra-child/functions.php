@@ -34,6 +34,17 @@ add_action('wp_enqueue_scripts', function() {
     );
 });
 
+// Shop, category, tag and product-search pages (assets/shop.css), Day 4.
+add_action('wp_enqueue_scripts', function() {
+    if (!dk_is_shop_page()) return;
+    wp_enqueue_style(
+        'dk-shop',
+        get_stylesheet_directory_uri() . '/assets/shop.css',
+        array('dk-site'),
+        filemtime(get_stylesheet_directory() . '/assets/shop.css')
+    );
+});
+
 // Homepage styles (assets/home.css), after the main stylesheet.
 add_action('wp_enqueue_scripts', function() {
     if (!is_front_page()) return;
@@ -51,9 +62,9 @@ add_filter('astra_the_title', function($title) {
     return $title;
 });
 
-// Remove Astra breadcrumbs on shop
+// Remove Astra breadcrumbs on the shop pages (archive-product.php prints its own)
 add_filter('astra_breadcrumbs_enabled', function($enabled) {
-    if (is_shop() || is_front_page()) return false;
+    if (is_shop() || is_product_taxonomy() || is_front_page()) return false;
     return $enabled;
 });
 
@@ -373,3 +384,170 @@ add_action('wp_enqueue_scripts', function() {
         'nonce'   => wp_create_nonce('dk_cart_nonce'),
     ));
 }, 20);
+
+
+/* ============================================================
+   SHOP PAGES (Day 4): helpers for archive-product.php and the
+   homepage's New arrivals. Styles in assets/shop.css.
+============================================================ */
+
+// True on the shop, product categories/tags and product search (all use archive-product.php).
+function dk_is_shop_page() {
+    return is_shop() || is_product_taxonomy() || (is_search() && get_query_var('post_type') === 'product');
+}
+
+// 12 products a page (4 rows of 3 on tablets, 3 rows of 4 on desktop).
+add_filter('loop_shop_per_page', function() {
+    return 12;
+}, 30);
+
+// "S–XXL": first and last size that has a variation, in the order set in
+// Products → Attributes → Size (get_variation_attributes() ignores that order).
+function dk_size_range($product) {
+    if (!$product || !$product->is_type('variable')) return '';
+    $attributes = $product->get_variation_attributes();
+    if (empty($attributes['pa_size'])) return '';
+    $ordered = wc_get_product_terms($product->get_id(), 'pa_size', array('fields' => 'slugs'));
+    $sizes   = array_values(array_intersect($ordered, $attributes['pa_size']));
+    if (!$sizes) return '';
+    $first = strtoupper($sizes[0]);
+    $last  = strtoupper(end($sizes));
+    return ($first === $last) ? $first : $first . '–' . $last;
+}
+
+// A link on the shop pages: $base plus the given query args.
+function dk_sp_url($base, $args) {
+    return add_query_arg(array_map('rawurlencode', array_filter($args, 'strlen')), $base);
+}
+
+// Published products in a category, its subcategories included (term->count only has direct ones).
+function dk_sp_cat_count($term_id) {
+    static $cache = array();
+    if (!isset($cache[$term_id])) {
+        $q = new WP_Query(array(
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'tax_query'      => array(array('taxonomy' => 'product_cat', 'terms' => $term_id, 'include_children' => true)),
+        ));
+        $cache[$term_id] = (int) $q->found_posts;
+    }
+    return $cache[$term_id];
+}
+
+// The three price tags under "দাম কতো?": label, count (in the current category and size,
+// whatever the price filter), link (toggles the band) and whether it is on. Empty bands hide.
+function dk_sp_price_bands($term, $keep) {
+    global $wpdb;
+    $bands = array(
+        array('label' => 'Under ৳1,000',  'min' => '',     'max' => '999'),
+        array('label' => '৳1,000–2,000',  'min' => '1000', 'max' => '2000'),
+        array('label' => 'Over ৳2,000',   'min' => '2001', 'max' => ''),
+    );
+
+    $tax = array();
+    if ($term) {
+        $tax[] = array('taxonomy' => $term->taxonomy, 'terms' => $term->term_id, 'include_children' => true);
+    }
+    if (!empty($keep['filter_pa_size'])) {
+        $tax[] = array('taxonomy' => 'pa_size', 'field' => 'slug', 'terms' => $keep['filter_pa_size']);
+    }
+    $ids = get_posts(array(
+        'post_type'   => 'product',
+        'post_status' => 'publish',
+        'numberposts' => -1,
+        'fields'      => 'ids',
+        'tax_query'   => $tax,
+        's'           => isset($keep['s']) ? $keep['s'] : '',
+    ));
+    $rows = array();
+    if ($ids) {
+        $in   = implode(',', array_map('intval', $ids));
+        $rows = $wpdb->get_results("SELECT min_price, max_price FROM {$wpdb->prefix}wc_product_meta_lookup WHERE product_id IN ($in)");
+    }
+
+    $base = $term ? get_term_link($term) : get_permalink(wc_get_page_id('shop'));
+    $out  = array();
+    foreach ($bands as $b) {
+        $lo = $b['min'] === '' ? 0 : (float) $b['min'];
+        $hi = $b['max'] === '' ? PHP_INT_MAX : (float) $b['max'];
+        $n  = 0;
+        foreach ($rows as $r) {
+            if ((float) $r->max_price >= $lo && (float) $r->min_price <= $hi) $n++;
+        }
+        $on = (isset($keep['min_price']) ? $keep['min_price'] : '') === $b['min']
+           && (isset($keep['max_price']) ? $keep['max_price'] : '') === $b['max']
+           && (isset($keep['min_price']) || isset($keep['max_price']));
+        if (!$n && !$on) continue;
+
+        $args = $keep;
+        unset($args['min_price'], $args['max_price']);
+        if (!$on) {
+            if ($b['min'] !== '') $args['min_price'] = $b['min'];
+            if ($b['max'] !== '') $args['max_price'] = $b['max'];
+        }
+        $out[] = array('label' => $b['label'], 'count' => $n, 'on' => $on, 'url' => dk_sp_url($base, $args));
+    }
+    return $out;
+}
+
+// One product card on the shop pages. Returns escaped HTML.
+function dk_sp_card($product) {
+    $name = $product->get_name();
+    $tk   = function ($n) { return '৳' . number_format((float) $n, 0); };
+
+    if ($product->is_type('variable')) {
+        $reg = (float) $product->get_variation_regular_price('min');
+        $now = (float) $product->get_variation_price('min');
+        $max = (float) $product->get_variation_price('max');
+    } else {
+        $reg = (float) $product->get_regular_price();
+        $now = (float) $product->get_price();
+        $max = $now;
+    }
+    $on_sale = $product->is_on_sale() && $reg > $now;
+    $created = $product->get_date_created();
+    $is_new  = $created && (time() - $created->getTimestamp()) < 30 * DAY_IN_SECONDS;
+    $is_out  = !$product->is_in_stock();
+
+    // The most specific category (a subcategory if it has one).
+    $cat  = '';
+    $cats = get_the_terms($product->get_id(), 'product_cat');
+    if ($cats && !is_wp_error($cats)) {
+        foreach ($cats as $c) {
+            if ((int) $c->term_id === (int) get_option('default_product_cat')) continue;
+            if (!$cat || $c->parent) $cat = html_entity_decode($c->name, ENT_QUOTES, 'UTF-8');
+        }
+    }
+    $meta = implode(' · ', array_filter(array($cat, dk_size_range($product))));
+
+    $img = $product->get_image_id()
+        ? wp_get_attachment_image($product->get_image_id(), 'woocommerce_single', false, array(
+            'alt'     => $name,
+            'loading' => 'lazy',
+            'sizes'   => '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw',
+        ))
+        : '';
+
+    if ($is_out) {
+        $badge = '<span class="dk-sp-out">Sold out</span>';
+    } elseif ($on_sale) {
+        $badge = '<span class="dk-sp-badge is-off">' . esc_html($tk($reg - $now)) . ' off</span>';
+    } elseif ($is_new) {
+        $badge = '<span class="dk-sp-badge">New</span>';
+    } else {
+        $badge = '';
+    }
+
+    $price = ($max > $now ? '<span class="dk-sp-from">From</span>' : '')
+        . '<span class="dk-sp-now">' . esc_html($tk($now)) . '</span>'
+        . ($on_sale ? '<span class="dk-sp-was">' . esc_html($tk($reg)) . '</span>' : '');
+
+    return '<li><a class="dk-sp-card' . ($is_out ? ' is-out' : '') . '" href="' . esc_url($product->get_permalink()) . '">'
+        . '<span class="dk-sp-img">' . $img . $badge . '</span>'
+        . '<span class="dk-sp-name">' . esc_html($name) . '</span>'
+        . '<span class="dk-sp-pricerow">' . $price . '</span>'
+        . ($meta ? '<span class="dk-sp-meta">' . esc_html($meta) . '</span>' : '')
+        . '</a></li>';
+}

@@ -1,278 +1,220 @@
 <?php
 /**
- * Daam Koto — Custom Shop / Archive Template
+ * Daam Koto — Shop, category, tag and product-search pages (Day 4).
+ *
+ * Head (crumbs, title + count, category tabs, subcategory pills) → filter bar
+ * (দাম কতো? price tags, size, sort) → grid → pagination. Styles: assets/shop.css
+ * (.dk-sp-*), loaded only here. Filters use WooCommerce's own query args
+ * (min_price / max_price, filter_pa_size, orderby), so the main query does the work.
  */
 
 get_header();
+
+global $wp_query;
+
+$dk_term   = (is_product_category() || is_product_tag()) ? get_queried_object() : null;
+$dk_is_cat = $dk_term && $dk_term->taxonomy === 'product_cat';
+$dk_base   = $dk_term ? get_term_link($dk_term) : get_permalink(wc_get_page_id('shop'));
+$dk_found  = (int) $wp_query->found_posts;
+
+// The filters a link keeps (sort, size, price). Search keeps its query too.
+$dk_keep = array();
+foreach (array('orderby', 'filter_pa_size', 'min_price', 'max_price', 's', 'post_type') as $k) {
+    if (isset($_GET[$k]) && $_GET[$k] !== '') {
+        $dk_keep[$k] = sanitize_text_field(wp_unslash($_GET[$k]));
+    }
+}
+$dk_has_filters = (bool) array_intersect_key($dk_keep, array_flip(array('filter_pa_size', 'min_price', 'max_price')));
+
+// Title
+if (is_search()) {
+    $dk_title = sprintf('Search: %s', get_search_query());
+} elseif ($dk_term) {
+    $dk_title = html_entity_decode($dk_term->name, ENT_QUOTES, 'UTF-8');
+} else {
+    $dk_title = 'All clothes';
+}
+
+// Category tabs: top-level categories that have products (counting their subcategories).
+$dk_top = array_filter(
+    get_terms(array(
+        'taxonomy'   => 'product_cat',
+        'parent'     => 0,
+        'hide_empty' => false,
+        'exclude'    => array((int) get_option('default_product_cat')),
+    )) ?: array(),
+    function ($t) use ($dk_term) {
+        return dk_sp_cat_count($t->term_id) > 0 || ($dk_term && $dk_term->term_id === $t->term_id);
+    }
+);
+
+// Which top-level tab is current, and which pills sit under it.
+$dk_parent = null;
+if ($dk_is_cat) {
+    $dk_parent = $dk_term->parent ? get_term($dk_term->parent, 'product_cat') : $dk_term;
+    while ($dk_parent && $dk_parent->parent) {
+        $dk_parent = get_term($dk_parent->parent, 'product_cat');
+    }
+}
+$dk_subs = array();
+if ($dk_parent) {
+    $dk_subs = array_filter(
+        get_terms(array('taxonomy' => 'product_cat', 'parent' => $dk_parent->term_id, 'hide_empty' => false)) ?: array(),
+        function ($t) use ($dk_term) {
+            return dk_sp_cat_count($t->term_id) > 0 || $dk_term->term_id === $t->term_id;
+        }
+    );
+}
 ?>
 
-<!-- SHOP HERO BANNER -->
-<div class="dk-shop-hero">
-    <div class="dk-shop-hero-overlay"></div>
-    <div class="dk-shop-hero-content">
-        <div class="dk-shop-hero-eyebrow">
-            <span class="dk-eyebrow-line"></span>
-            <span class="dk-eyebrow-text">Handcrafted since 2020</span>
-        </div>
-        <h1 class="dk-shop-hero-title">The Collection</h1>
-        <p class="dk-shop-hero-sub">Premium handcrafted pieces made for your everyday story.</p>
-        <nav class="dk-shop-breadcrumb">
-            <a href="<?php echo home_url(); ?>">Home</a>
-            <span class="dk-bread-sep">·</span>
-            <?php
-            if (is_product_category()) {
-                $cat = get_queried_object();
-                echo '<a href="' . get_permalink(wc_get_page_id('shop')) . '">Shop</a>';
-                echo '<span class="dk-bread-sep">·</span>';
-                echo '<span>' . esc_html($cat->name) . '</span>';
-            } else {
-                echo '<span>Shop</span>';
-            }
-            ?>
+<main class="dk-sp" id="dk-shop">
+
+    <header class="dk-sp-head">
+        <nav class="dk-sp-crumbs" aria-label="Breadcrumb">
+            <a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">·</span>
+            <?php if ($dk_term || is_search()) : ?>
+                <a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">Shop</a>
+                <?php if ($dk_is_cat && $dk_term->parent) :
+                    $p = get_term($dk_term->parent, 'product_cat'); ?>
+                    <span aria-hidden="true">·</span><a href="<?php echo esc_url(get_term_link($p)); ?>"><?php echo esc_html(html_entity_decode($p->name, ENT_QUOTES, 'UTF-8')); ?></a>
+                <?php endif; ?>
+                <span aria-hidden="true">·</span><span><?php echo esc_html($dk_title); ?></span>
+            <?php else : ?>
+                <span>Shop</span>
+            <?php endif; ?>
         </nav>
-    </div>
-</div>
 
-<!-- SHOP MAIN -->
-<div class="dk-shop-wrap">
+        <div class="dk-sp-titlerow">
+            <h1 class="dk-sp-title"><?php echo esc_html($dk_title); ?></h1>
+            <p class="dk-sp-count"><?php echo esc_html($dk_found === 1 ? '1 piece' : $dk_found . ' pieces'); ?></p>
+        </div>
 
-    <!-- SIDEBAR FILTERS -->
-    <aside class="dk-shop-sidebar">
-
-        <!-- Active filters -->
-        <?php if (is_active_sidebar('woocommerce_sidebar')) : ?>
-            <?php dynamic_sidebar('woocommerce_sidebar'); ?>
+        <?php if ($dk_top) : ?>
+        <nav class="dk-sp-cats" aria-label="Categories">
+            <a href="<?php echo esc_url(dk_sp_url(get_permalink(wc_get_page_id('shop')), $dk_keep)); ?>"<?php echo (!$dk_term && !is_search()) ? ' aria-current="page"' : ''; ?>>All</a>
+            <?php foreach ($dk_top as $t) : ?>
+                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_keep)); ?>"<?php echo ($dk_parent && $dk_parent->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
+            <?php endforeach; ?>
+        </nav>
         <?php endif; ?>
 
-        <!-- CATEGORIES FILTER -->
-        <div class="dk-filter-block">
-            <div class="dk-filter-title">Categories</div>
-            <ul class="dk-filter-cats">
-                <li>
-                    <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>"
-                       class="dk-filter-cat-link <?php echo !is_product_category() ? 'active' : ''; ?>">
-                        All Products
-                        <span class="dk-cat-count"><?php echo wp_count_posts('product')->publish; ?></span>
-                    </a>
-                </li>
-                <?php
-                $shop_cats = get_terms(array(
-                    'taxonomy'   => 'product_cat',
-                    'hide_empty' => false,
-                    'exclude'    => array(get_option('default_product_cat')),
-                    'orderby'    => 'name',
-                ));
-                foreach ($shop_cats as $cat) :
-                    $is_active = is_product_category($cat->slug);
-                    $cat_link  = get_term_link($cat);
-                ?>
-                <li>
-                    <a href="<?php echo esc_url($cat_link); ?>"
-                       class="dk-filter-cat-link <?php echo $is_active ? 'active' : ''; ?>">
-                        <?php echo esc_html($cat->name); ?>
-                        <span class="dk-cat-count"><?php echo $cat->count; ?></span>
-                    </a>
-                </li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
+        <?php if ($dk_subs) : ?>
+        <nav class="dk-sp-subcats" aria-label="<?php echo esc_attr(html_entity_decode($dk_parent->name, ENT_QUOTES, 'UTF-8')); ?>">
+            <a href="<?php echo esc_url(dk_sp_url(get_term_link($dk_parent), $dk_keep)); ?>"<?php echo ($dk_term->term_id === $dk_parent->term_id) ? ' aria-current="page"' : ''; ?>>All <?php echo esc_html(strtolower(html_entity_decode($dk_parent->name, ENT_QUOTES, 'UTF-8'))); ?></a>
+            <?php foreach ($dk_subs as $t) : ?>
+                <a href="<?php echo esc_url(dk_sp_url(get_term_link($t), $dk_keep)); ?>"<?php echo ($dk_term->term_id === $t->term_id) ? ' aria-current="page"' : ''; ?>><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
+            <?php endforeach; ?>
+        </nav>
+        <?php endif; ?>
+    </header>
 
-        <!-- PRICE FILTER -->
-        <div class="dk-filter-block">
-            <div class="dk-filter-title">Price Range</div>
-            <div class="dk-price-filter-wrap">
-                <?php the_widget('WC_Widget_Price_Filter'); ?>
-            </div>
-        </div>
-
-        <!-- SIZE FILTER -->
-        <div class="dk-filter-block">
-            <div class="dk-filter-title">Size</div>
-            <div class="dk-size-filter">
-                <?php
-                $sizes = array('S', 'M', 'L', 'XL', 'XXL');
-                $current_size = isset($_GET['filter_pa_size']) ? $_GET['filter_pa_size'] : '';
-                foreach ($sizes as $size) :
-                    $slug      = strtolower($size);
-                    $is_active = ($current_size === $slug);
-                    $url       = add_query_arg('filter_pa_size', $slug);
-                    if ($is_active) $url = remove_query_arg('filter_pa_size');
-                ?>
-                <a href="<?php echo esc_url($url); ?>"
-                   class="dk-size-filter-btn <?php echo $is_active ? 'active' : ''; ?>">
-                    <?php echo esc_html($size); ?>
+    <?php
+    // ── Filter bar ──
+    $dk_bands  = dk_sp_price_bands($dk_term, $dk_keep);
+    $dk_sizes  = get_terms(array('taxonomy' => 'pa_size', 'hide_empty' => false)) ?: array(); // WooCommerce applies the custom order
+    $dk_size   = isset($dk_keep['filter_pa_size']) ? $dk_keep['filter_pa_size'] : '';
+    $dk_order  = isset($dk_keep['orderby']) ? $dk_keep['orderby'] : get_option('woocommerce_default_catalog_orderby', 'date');
+    $dk_sorts  = array('date' => 'Newest', 'price' => 'Price: low to high', 'price-desc' => 'Price: high to low');
+    ?>
+    <div class="dk-sp-bar">
+        <?php if ($dk_bands) : ?>
+        <div class="dk-sp-price" role="group" aria-label="Price">
+            <span class="dk-sp-q" lang="bn" aria-hidden="true">দাম কতো?</span>
+            <div class="dk-sp-tags">
+                <?php foreach ($dk_bands as $b) : ?>
+                <a class="dk-sp-tag" href="<?php echo esc_url($b['url']); ?>"<?php echo $b['on'] ? ' aria-current="true"' : ''; ?>>
+                    <b><?php echo esc_html($b['label']); ?></b><small><?php echo (int) $b['count']; ?></small>
                 </a>
                 <?php endforeach; ?>
             </div>
         </div>
-
-        <!-- CLEAR FILTERS -->
-        <?php if (!empty($_GET)) : ?>
-        <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-clear-filters">
-            Clear all filters ×
-        </a>
         <?php endif; ?>
 
-    </aside>
-
-    <!-- PRODUCTS MAIN AREA -->
-    <div class="dk-shop-main">
-
-        <!-- TOOLBAR -->
-        <div class="dk-shop-toolbar">
-            <div class="dk-shop-result-count">
-                <?php
-                global $wp_query;
-                $total = $wp_query->found_posts;
-                echo '<span>' . $total . '</span> products found';
-                ?>
+        <div class="dk-sp-tools">
+            <?php if ($dk_sizes && !is_wp_error($dk_sizes)) : ?>
+            <div class="dk-sp-sizes" role="group" aria-label="Size">
+                <span class="dk-sp-label">Size</span>
+                <?php foreach ($dk_sizes as $s) :
+                    $on   = ($dk_size === $s->slug);
+                    $args = $dk_keep;
+                    if ($on) {
+                        unset($args['filter_pa_size']);
+                    } else {
+                        $args['filter_pa_size'] = $s->slug;
+                    } ?>
+                <a href="<?php echo esc_url(dk_sp_url($dk_base, $args)); ?>"<?php echo $on ? ' aria-current="true"' : ''; ?>><?php echo esc_html(strtoupper($s->name)); ?></a>
+                <?php endforeach; ?>
             </div>
-            <div class="dk-shop-sort">
-                <?php
-                $orderby_options = array(
-                    'menu_order' => 'Featured',
-                    'date'       => 'Newest',
-                    'price'      => 'Price: Low to High',
-                    'price-desc' => 'Price: High to Low',
-                    'popularity' => 'Best Selling',
-                    'rating'     => 'Top Rated',
-                );
-                $current_order = isset($_GET['orderby']) ? $_GET['orderby'] : 'menu_order';
-                ?>
-                <select class="dk-sort-select" onchange="window.location='<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>?orderby='+this.value">
-                    <?php foreach ($orderby_options as $val => $label) : ?>
-                    <option value="<?php echo $val; ?>" <?php selected($current_order, $val); ?>>
-                        <?php echo $label; ?>
-                    </option>
+            <?php endif; ?>
+
+            <form class="dk-sp-sort" method="get" action="<?php echo esc_url($dk_base); ?>">
+                <label class="dk-sp-label" for="dk-sp-sort">Sort</label>
+                <select id="dk-sp-sort" name="orderby" onchange="this.form.submit()">
+                    <?php foreach ($dk_sorts as $val => $label) : ?>
+                    <option value="<?php echo esc_attr($val); ?>" <?php selected($dk_order, $val); ?>><?php echo esc_html($label); ?></option>
                     <?php endforeach; ?>
                 </select>
-            </div>
+                <?php foreach ($dk_keep as $k => $v) :
+                    if ($k === 'orderby') continue; ?>
+                <input type="hidden" name="<?php echo esc_attr($k); ?>" value="<?php echo esc_attr($v); ?>">
+                <?php endforeach; ?>
+                <noscript><button type="submit">Sort</button></noscript>
+            </form>
         </div>
+    </div>
 
-        <!-- PRODUCTS GRID -->
-        <?php if (have_posts()) : ?>
-        <div class="dk-shop-grid">
-            <?php while (have_posts()) : the_post();
-                global $product;
-                $product     = wc_get_product(get_the_ID());
-                $img_url     = get_the_post_thumbnail_url(get_the_ID(), 'woocommerce_single');
-                $is_on_sale  = $product->is_on_sale();
-                $is_new      = (time() - get_the_date('U')) < (30 * 24 * 60 * 60 * 7);
-                $cats        = get_the_terms(get_the_ID(), 'product_cat');
-                $cat_name    = '';
-                if ($cats && !is_wp_error($cats)) {
-                    foreach ($cats as $c) {
-                        if ($c->slug !== 'uncategorized') {
-                            $cat_name = $c->name;
-                            break;
-                        }
-                    }
-                }
-            ?>
-            <a href="<?php echo esc_url($product->get_permalink()); ?>" class="dk-shop-card">
+    <?php if ($dk_has_filters) : ?>
+    <p class="dk-sp-active">
+        Filtered<?php
+        if (isset($dk_keep['filter_pa_size'])) echo ' · size ' . esc_html(strtoupper($dk_keep['filter_pa_size']));
+        foreach ($dk_bands as $b) if ($b['on']) echo ' · ' . esc_html($b['label']);
+        ?><a href="<?php echo esc_url(dk_sp_url($dk_base, array_diff_key($dk_keep, array_flip(array('filter_pa_size', 'min_price', 'max_price'))))); ?>">Clear filters</a>
+    </p>
+    <?php endif; ?>
 
-                <!-- IMAGE -->
-                <div class="dk-shop-card-img">
-                    <?php if ($is_on_sale) : ?>
-                        <span class="dk-shop-badge dk-badge-sale">Sale</span>
-                    <?php elseif ($is_new) : ?>
-                        <span class="dk-shop-badge dk-badge-new">New</span>
-                    <?php endif; ?>
+    <?php if (have_posts()) : ?>
+    <ul class="dk-sp-grid">
+        <?php while (have_posts()) : the_post();
+            $product = wc_get_product(get_the_ID());
+            if (!$product) continue;
+            echo dk_sp_card($product); // escaped inside
+        endwhile; ?>
+    </ul>
 
-                    <?php if ($img_url) : ?>
-                        <img src="<?php echo esc_url($img_url); ?>"
-                             alt="<?php echo esc_attr($product->get_name()); ?>"
-                             loading="lazy" />
-                    <?php else : ?>
-                        <div class="dk-shop-card-no-img"></div>
-                    <?php endif; ?>
+    <?php
+    $dk_links = paginate_links(array(
+        'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+        'format'    => '',
+        'current'   => max(1, get_query_var('paged')),
+        'total'     => $wp_query->max_num_pages,
+        'prev_text' => 'Previous',
+        'next_text' => 'Next',
+        'mid_size'  => 1,
+    ));
+    if ($dk_links) : ?>
+    <nav class="dk-sp-pages" aria-label="Pages"><?php echo $dk_links; ?></nav>
+    <?php endif; ?>
 
-                    <!-- HOVER OVERLAY -->
-                    <div class="dk-shop-card-overlay">
-                        <span class="dk-shop-card-overlay-btn">View Product</span>
-                    </div>
-                </div>
-
-                <!-- INFO -->
-                <div class="dk-shop-card-info">
-                    <?php if ($cat_name) : ?>
-                    <div class="dk-shop-card-cat"><?php echo esc_html(strtoupper(html_entity_decode($cat_name, ENT_QUOTES, 'UTF-8'))); ?></div>
-                    <?php endif; ?>
-                    <div class="dk-shop-card-name"><?php echo esc_html($product->get_name()); ?></div>
-                    <div class="dk-shop-card-price">
-                        <?php if ($is_on_sale) : ?>
-                            <span class="dk-price-current">৳<?php echo number_format($product->get_sale_price(), 0); ?></span>
-                            <span class="dk-price-old">৳<?php echo number_format($product->get_regular_price(), 0); ?></span>
-                        <?php else : ?>
-                            <span class="dk-price-current">৳<?php echo number_format($product->get_price(), 0); ?></span>
-                        <?php endif; ?>
-                    </div>
-                </div>
-
-            </a>
-            <?php endwhile; ?>
-        </div>
-
-        <!-- PAGINATION -->
-        <div class="dk-shop-pagination">
-            <?php
-            echo paginate_links(array(
-                'total'    => $wp_query->max_num_pages,
-                'current'  => max(1, get_query_var('paged')),
-                'format'   => '?paged=%#%',
-                'prev_text'=> '← Prev',
-                'next_text'=> 'Next →',
-            ));
-            ?>
-        </div>
-
+    <?php else : ?>
+    <div class="dk-sp-empty">
+        <?php if ($dk_has_filters) : ?>
+            <h2>Nothing matches these filters</h2>
+            <p>Try another size or price, or clear the filters.</p>
+            <a href="<?php echo esc_url(dk_sp_url($dk_base, array_diff_key($dk_keep, array_flip(array('filter_pa_size', 'min_price', 'max_price'))))); ?>">Clear filters</a>
         <?php else : ?>
-        <div class="dk-shop-empty">
-            <div class="dk-shop-empty-icon">✦</div>
-            <p>No products found in this category.</p>
-            <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-btn-primary">View All Products</a>
-        </div>
+            <h2>Nothing here yet</h2>
+            <p>New pieces arrive every week. Meanwhile:</p>
+            <?php foreach ($dk_top as $t) :
+                if ($dk_term && $t->term_id === $dk_term->term_id) continue; ?>
+            <a href="<?php echo esc_url(get_term_link($t)); ?>"><?php echo esc_html(html_entity_decode($t->name, ENT_QUOTES, 'UTF-8')); ?></a>
+            <?php endforeach; ?>
+            <a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">All clothes</a>
         <?php endif; ?>
+    </div>
+    <?php endif; ?>
 
-    </div>
-</div>
-
-<!-- TRUST BANNER -->
-<div class="dk-shop-trust">
-    <div class="dk-trust-item">
-        <div class="dk-trust-icon">✦</div>
-        <div class="dk-trust-text">
-            <div class="dk-trust-label">Nationwide Delivery</div>
-            <div class="dk-trust-sub">৳70 Chittagong city · ৳150 outside</div>
-        </div>
-    </div>
-    <div class="dk-trust-divider"></div>
-    <div class="dk-trust-item">
-        <div class="dk-trust-icon">✦</div>
-        <div class="dk-trust-text">
-            <div class="dk-trust-label">Secure Payment</div>
-            <div class="dk-trust-sub">bKash, Nagad & Cash on Delivery</div>
-        </div>
-    </div>
-    <div class="dk-trust-divider"></div>
-    <div class="dk-trust-item">
-        <div class="dk-trust-icon">✦</div>
-        <div class="dk-trust-text">
-            <div class="dk-trust-label">Easy Returns</div>
-            <div class="dk-trust-sub">3-day return policy on all orders</div>
-        </div>
-    </div>
-    <div class="dk-trust-divider"></div>
-    <div class="dk-trust-item">
-        <div class="dk-trust-icon">✦</div>
-        <div class="dk-trust-text">
-            <div class="dk-trust-label">Handcrafted Quality</div>
-            <div class="dk-trust-sub">Made with care in Chittagong</div>
-        </div>
-    </div>
-</div>
+</main>
 
 <?php
 wp_reset_postdata();
 get_footer();
-?>
