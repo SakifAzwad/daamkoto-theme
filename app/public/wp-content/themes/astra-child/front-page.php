@@ -26,7 +26,9 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
 ?>
 <section class="dk-hh" id="dkHero">
     <div class="dk-hh-text">
-        <h1 class="dk-hh-bn" lang="bn">দাম কতো?</h1>
+        <h1 class="dk-hh-bn" lang="bn">
+            <img src="<?php echo esc_url( dk_brand_url( 'wordmark-amber.png' ) ); ?>" width="1251" height="240" alt="দাম কতো?" />
+        </h1>
         <p class="dk-hh-head">Handmade clothes,<br>honest prices.</p>
         <p class="dk-hh-sub">Kurtis, three-pieces, co-ords and dupattas, cut and stitched in Chittagong and delivered anywhere in Bangladesh.</p>
         <div class="dk-hh-actions">
@@ -143,12 +145,15 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
             foreach ($new_products as $product) :
                 $is_on_sale = $product->is_on_sale();
                 $img_url    = get_the_post_thumbnail_url($product->get_id(), 'woocommerce_single');
+                // "New" only for products added in the last 30 days.
+                $created    = $product->get_date_created();
+                $is_new     = $created && (time() - $created->getTimestamp()) < 30 * DAY_IN_SECONDS;
         ?>
         <a href="<?php echo esc_url($product->get_permalink()); ?>" class="dk-product-card">
     <div class="dk-product-img">
         <?php if ($is_on_sale) : ?>
             <span class="dk-p-badge dk-badge-sale">Sale</span>
-        <?php else : ?>
+        <?php elseif ($is_new) : ?>
             <span class="dk-p-badge dk-badge-new">New</span>
         <?php endif; ?>
         <?php if ($img_url) : ?>
@@ -170,14 +175,15 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
             <?php endif; ?>
         </div>
         <?php
+        // One quiet line: "Sizes S–XXL" (first and last size, in the attribute's order).
         if ($product->is_type('variable')) {
             $attributes = $product->get_variation_attributes();
-            if (isset($attributes['attribute_pa_size'])) {
-                echo '<div class="dk-size-row">';
-                foreach ($attributes['attribute_pa_size'] as $size) {
-                    echo '<span class="dk-size-tag">' . strtoupper(esc_html($size)) . '</span>';
-                }
-                echo '</div>';
+            $sizes      = isset($attributes['pa_size']) ? array_values($attributes['pa_size']) : array();
+            if ($sizes) {
+                $first = strtoupper($sizes[0]);
+                $last  = strtoupper(end($sizes));
+                $range = ($first === $last) ? $first : $first . '–' . $last;
+                echo '<div class="dk-size-range">Sizes ' . esc_html($range) . '</div>';
             }
         }
         ?>
@@ -189,28 +195,24 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     </div>
 </section>
 
-<!-- STORY STRIP -->
-<div class="dk-story-strip">
-    <div>
-        <div class="dk-story-sup">Our story</div>
-        <div class="dk-story-title">Handcrafted for your story.<br>Proudly made in Chittagong.</div>
-        <div class="dk-story-sub">Every piece made with love and care since 2020.</div>
-    </div>
-    <div class="dk-stats">
-        <div class="dk-stat">
-            <div class="dk-stat-num">2020</div>
-            <div class="dk-stat-label">Started in Chittagong</div>
+<!-- STORY: the shop's own business card (amber, stitched border, black
+     sewing machine), as printed and handed out since 2020. -->
+<section class="dk-card-band">
+    <div class="dk-card-band-inner">
+        <img class="dk-card-band-machine" src="<?php echo esc_url( dk_brand_url( 'machine-black.png' ) ); ?>"
+             width="667" height="400" alt="" loading="lazy" />
+        <div class="dk-card-band-text">
+            <div class="dk-card-band-sup">Our story</div>
+            <div class="dk-card-band-title">Handcrafted for your story.<br>Proudly made in Chittagong.</div>
+            <div class="dk-card-band-sub">Every piece cut and stitched with care since 2020.</div>
         </div>
-        <div class="dk-stat">
-            <div class="dk-stat-num">64</div>
-            <div class="dk-stat-label">Districts we deliver to</div>
-        </div>
-        <div class="dk-stat">
-            <div class="dk-stat-num">COD</div>
-            <div class="dk-stat-label">Pay when it arrives</div>
+        <div class="dk-card-band-stats">
+            <div><span class="dk-card-band-num">2020</span><span class="dk-card-band-label">Started in Chittagong</span></div>
+            <div><span class="dk-card-band-num">64</span><span class="dk-card-band-label">Districts we deliver to</span></div>
+            <div><span class="dk-card-band-num">COD</span><span class="dk-card-band-label">Pay when it arrives</span></div>
         </div>
     </div>
-</div>
+</section>
 
 <!-- CUSTOMER MESSAGES
      PLACEHOLDER (Dec 2026): invented messages for the client demo only.

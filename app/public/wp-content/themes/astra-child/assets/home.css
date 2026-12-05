@@ -36,6 +36,12 @@
   margin: 0 !important;
 }
 
+.dk-hh-bn img {
+  display: block;
+  width: clamp(280px, 34vw, 520px);
+  height: auto !important;
+}
+
 .dk-hh-head {
   font-family: 'Playfair Display', var(--dk-bn), serif;
   font-style: normal;
@@ -279,8 +285,8 @@
   .dk-hh-sub   { order: 4; padding: 0 20px; margin-top: 28px; }
   .dk-hh-actions { order: 5; padding: 0 20px; }
   .dk-hh-note  { order: 6; padding: 0 20px 40px; }
-  .dk-hh-bn {
-    font-size: clamp(56px, 16vw, 80px) !important;
+  .dk-hh-bn img {
+    width: min(80vw, 340px);
   }
   .dk-hh-head {
     font-size: 28px;
@@ -410,6 +416,153 @@
 }
 
 /* ============================================================
+   NEW ARRIVALS: no box; photo, name, price, one sizes line
+============================================================ */
+body.home .dk-product-card {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body.home .dk-product-card:hover {
+  transform: none !important;
+}
+
+body.home .dk-product-info {
+  border-top: 0 !important;
+  padding: 14px 0 0 !important;
+}
+
+body.home .dk-product-name {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: var(--dk-cream) !important;
+  margin-bottom: 4px !important;
+}
+
+body.home .dk-product-price {
+  font-size: 19px !important;
+}
+
+.dk-size-range {
+  margin-top: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--dk-text-dim);
+}
+
+body.home .dk-badge-new {
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* ============================================================
+   STORY: the business card
+   Amber, a stitched (dashed) border inset like the printed card,
+   the black sewing machine, then the story and three facts.
+============================================================ */
+.dk-card-band {
+  background: var(--dk-amber);
+  padding: 22px;
+}
+
+.dk-card-band-inner {
+  border: 2px dashed rgba(10, 10, 10, 0.75);
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.dk-card-band-machine {
+  width: clamp(110px, 12vw, 170px);
+  height: auto !important;
+  display: block;
+}
+
+.dk-card-band-sup {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2b1d08;
+  margin-bottom: 10px;
+}
+
+.dk-card-band-title {
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.25;
+  color: var(--dk-black);
+}
+
+.dk-card-band-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #2b1d08;
+  margin-top: 10px;
+}
+
+.dk-card-band-stats {
+  display: flex;
+  gap: clamp(24px, 3.5vw, 48px);
+}
+
+.dk-card-band-stats > div {
+  text-align: center;
+}
+
+.dk-card-band-num {
+  display: block;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--dk-black);
+}
+
+.dk-card-band-label {
+  display: block;
+  margin-top: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b1d08;
+}
+
+@media (max-width: 1024px) {
+  .dk-card-band-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .dk-card-band-stats {
+    grid-column: 1 / -1;
+    justify-content: space-around;
+    border-top: 2px dashed rgba(10, 10, 10, 0.35);
+    padding-top: 22px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dk-card-band {
+    padding: 14px;
+  }
+  .dk-card-band-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .dk-card-band-machine {
+    margin: 0 auto;
+    width: 120px;
+  }
+  .dk-card-band-stats {
+    gap: 12px;
+  }
+  .dk-card-band-num {
+    font-size: 28px;
+  }
+}
+
+/* ============================================================
    CUSTOMER MESSAGES (replaces the review cards)
    A short chat per customer: her message on the left, the shop's
    reply in amber on the right. Real messages drop straight in.
@@ -473,7 +626,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 48px);
   position: relative;
-  border-top: 1px solid #5a4a30;
+  border-top: 0;
   padding-top: 46px !important;
 }
 
@@ -534,18 +687,20 @@
   padding-top: 12px;
 }
 
-/* Strings, one per tag, from the line down to the hole: three 1px
-   background stripes centred on the three grid columns (the tags are
-   clipped, so they can't draw their own string). */
+/* The line is a stitched seam (amber dashes); strings, one per tag, run
+   from it down to the hole: 1px background stripes centred on the three
+   grid columns (the tags are clipped, so they can't draw their own). */
 .dk-tags-sec .dk-tags {
   --dk-string: #8a7a60;
   background-image:
+    repeating-linear-gradient(90deg, var(--dk-amber) 0 10px, transparent 10px 18px),
     linear-gradient(var(--dk-string), var(--dk-string)),
     linear-gradient(var(--dk-string), var(--dk-string)),
     linear-gradient(var(--dk-string), var(--dk-string));
   background-repeat: no-repeat;
-  background-size: 1px 52px, 1px 52px, 1px 52px;
+  background-size: 100% 2px, 1px 52px, 1px 52px, 1px 52px;
   background-position:
+    0 0,
     calc((100% - 2 * clamp(20px, 3vw, 48px)) / 6) 0,
     50% 0,
     calc(100% - (100% - 2 * clamp(20px, 3vw, 48px)) / 6) 0;

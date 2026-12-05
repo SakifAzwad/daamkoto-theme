@@ -66,6 +66,11 @@ add_filter('astra_footer_credits', function() {
 remove_action('wp_head', 'wp_generator');
 
 // Add the Logo Bar at the very top of the site (above Astra's navbar)
+// URL of a brand file in assets/brand/ (logo, wordmark, sewing machine, site icon).
+function dk_brand_url( $file ) {
+    return get_stylesheet_directory_uri() . '/assets/brand/' . $file;
+}
+
 add_action( 'astra_header_before', 'dk_add_logo_bar' );
 function dk_add_logo_bar() {
     // Desktop header, top to bottom: announcement bar, logo row (logo centred,
@@ -80,15 +85,15 @@ function dk_add_logo_bar() {
     <div class="dk-logo-bar">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="dk-logo-link">
             <?php
+            // A logo set in Appearance → Customize → Site Identity wins; otherwise the
+            // brand logo shipped with the theme (sewing machine + দাম কতো?).
             $custom_logo_id = get_theme_mod( 'custom_logo' );
             if ( $custom_logo_id ) {
                 echo wp_get_attachment_image( $custom_logo_id, 'full', false, array( 'class' => 'dk-logo-img' ) );
             } else {
                 ?>
-                <div class="dk-logo-text-wrap">
-                    <div class="dk-logo-main">Daam Koto?</div>
-                    <div class="dk-logo-bn">দাম কত?</div>
-                </div>
+                <img class="dk-logo-img" src="<?php echo esc_url( dk_brand_url( 'logo-cream-amber.png' ) ); ?>"
+                     width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
             <?php } ?>
         </a>
         <div class="dk-logo-cart"><?php echo dk_cart_icon(); ?></div>
@@ -118,9 +123,9 @@ function dk_mobile_header() {
     if (is_admin()) return;
     ?>
     <div class="dk-mobile-header">
-    <a href="<?php echo home_url(); ?>" class="dk-mobile-logo">
-        <span class="dk-mobile-logo-en">Daam Koto?</span>
-        <span class="dk-mobile-logo-bn">দাম কতো?</span>
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="dk-mobile-logo">
+        <img class="dk-mobile-logo-img" src="<?php echo esc_url( dk_brand_url( 'logo-cream-amber.png' ) ); ?>"
+             width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
     </a>
     <div class="dk-mobile-header-right">
         <?php echo dk_cart_icon(); ?>

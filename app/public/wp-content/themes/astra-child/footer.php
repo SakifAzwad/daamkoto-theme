@@ -8,8 +8,8 @@
 <footer class="dk-footer">
     <div class="dk-footer-top">
         <div>
-            <div class="dk-footer-logo-en">Daam Koto?</div>
-            <div class="dk-footer-logo-bn">দাম কতো?</div>
+            <img class="dk-footer-logo" src="<?php echo esc_url( dk_brand_url( 'logo-cream-amber.png' ) ); ?>"
+                 width="297" height="240" alt="Daam Koto? (দাম কতো?)" loading="lazy" />
             <div class="dk-footer-desc">Handcrafted for your story.<br><span>দাম কতো?</span> — Because price matters.<br>Based in Chittagong, Bangladesh.</div>
             <div class="dk-footer-socials">
                 <a href="https://www.facebook.com/daamkoto001/" target="_blank" rel="noopener" class="dk-footer-social" aria-label="Facebook">

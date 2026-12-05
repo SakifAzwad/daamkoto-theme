@@ -54,6 +54,26 @@ body .dk-announcement-bar {
   }
 }
 
+/* ── LOGO: the brand's sewing machine + দাম কতো? lettering ── */
+body .dk-logo-img {
+  height: 64px !important;
+  width: auto !important;
+  display: block;
+}
+
+body .dk-mobile-logo-img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.dk-footer-logo {
+  height: 84px;
+  width: auto;
+  display: block;
+  margin-bottom: 18px;
+}
+
 /* ── EYEBROW LABELS: same amber, readable size ── */
 body .dk-section-eyebrow {
   font-size: 12px !important;

@@ -81,6 +81,37 @@ announcement bar, the logo and the bag.
 the site: bag at the far right of the logo row, nothing in the menu after "About us", and the menu still
 centred.
 
+## The logo and the sewing machine (5 Dec)
+
+The client's logo arrived: a vintage sewing machine over the lettering দাম কতো?, in six colours (black, white,
+orange, red, teal, blue), each with a small signature in the corner. Her business card is amber with a black
+logo and a **stitched (dashed) border**.
+
+- **Files:** the signature is cropped out of all six (`docs/brand/logo-*.png`, plus `logo-cream.png`). The theme
+  ships recoloured cuts in `assets/brand/`: `logo-cream-amber.png` (cream machine, amber lettering, for black
+  backgrounds), `wordmark-amber.png` (the lettering alone), `machine-black.png`, and `site-icon.png` (black
+  machine on amber, 512×512).
+- **Header:** the logo image replaces the text "DAAM KOTO? / দাম কত?" (desktop 64px tall, mobile header 40px).
+  A logo set in Appearance → Customize → Site Identity still overrides it. This also settles the spelling:
+  the logo says **দাম কতো?**.
+- **Footer:** the same logo replaces the two text lines.
+- **Hero headline:** the logo's own lettering (amber image, `alt="দাম কতো?"`) instead of Tiro Bangla, so the
+  brand's words always look the same.
+- **The sewing theme, kept to three places:** (1) the amber story band is now **her business card**: amber,
+  an inset dashed "stitched" border, the black sewing machine, then the story and the three facts; (2) the line
+  the packaging tags hang from is a stitched amber seam; (3) the price tags' dashed rule (already there).
+- **New arrivals:** no card box (photo, name, price, then "Sizes S–XXL"); "New" only on products added in the
+  last 30 days. Note: the old size chips read `attribute_pa_size`, a key WooCommerce never returns
+  (`get_variation_attributes()` uses `pa_size`), so they never showed on the real site; the new line uses
+  `pa_size`.
+
+### Site icon (browser tab, phone home screen)
+
+```
+wp media import wp-content/themes/astra-child/assets/brand/site-icon.png --title="Daam Koto site icon" --porcelain
+wp option update site_icon <the ID printed above>
+```
+
 ## Site-wide
 
 - **Text contrast:** `--dk-text-dim` #666 → **#8A847A** (≈5:1 on black), new `--dk-text-soft` **#A39D92**
@@ -96,5 +127,4 @@ slide bar changes photo, tag price, name and link.
 
 ## Open
 
-- Brand spelling: header fallback `দাম কত?` vs `দাম কতো?` everywhere else (client).
 - Confirm with the client: "64 districts", the 3-day exchange, the placeholder messages' tone.

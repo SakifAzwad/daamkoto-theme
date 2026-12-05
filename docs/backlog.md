@@ -15,11 +15,10 @@ delivered (last: Day 3, 3 Dec 2026).
 | What | Why it matters |
 |---|---|
 | **bKash PGW API credentials** (App Key, App Secret, Username, Password; sandbox first). She has a merchant account and a trade licence (confirmed 3 Dec); online-payment (PGW) access is a separate request to bKash, so she should ask now | bKash's approval can take days to weeks |
-| Real product photos, product descriptions, logo PNG (transparent) | Everything is placeholder |
+| Real product photos, product descriptions | Everything is placeholder (logo received 5 Dec) |
 | About copy and real numbers (or drop the stats) | The current stats are invented |
 | Real customer reviews she has permission to use, or none | The homepage ones are invented |
 | WhatsApp number, email, studio address, hours, map location | Contact page and footer |
-| Which brand spelling: `দাম কতো?` or `দাম কত?` | Used in the logo, header, footer |
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
 
@@ -32,7 +31,7 @@ comes first.
 |---|---|---|
 | 1 ✅ | Move to the new PC, site-folder repo, snapshot script, audit | — |
 | 2 ✅ | Fixes from the audit (code + settings), ৳999+ promise removed. **Plugin + Astra updates still to run** | — |
-| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad; polish: portrait category tiles, slimmer header with the bag in the logo row, announcement bar on every page, footer badges | — |
+| 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad; polish: portrait category tiles, slimmer header with the bag in the logo row, announcement bar on every page, footer badges; brand logo in header/footer/hero, business-card story band, stitched seam | — |
 | 4 | **Shop** | — |
 | 5 | **Product page** | — |
 | 6 | **Cart + Checkout,** with shipping: ৳70 inside Chittagong city / ৳150 elsewhere set from the address (a city/area choice, since WooCommerce's `BD-10` is the whole district), phone required, Bangladesh checkout fields | — |
