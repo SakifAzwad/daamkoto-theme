@@ -178,7 +178,13 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         // One quiet line: "Sizes S–XXL" (first and last size, in the attribute's order).
         if ($product->is_type('variable')) {
             $attributes = $product->get_variation_attributes();
-            $sizes      = isset($attributes['pa_size']) ? array_values($attributes['pa_size']) : array();
+            $sizes      = array();
+            if (isset($attributes['pa_size'])) {
+                // get_variation_attributes() ignores the custom term order (gives L, M, S…);
+                // wc_get_product_terms() follows Products → Attributes → Size. Keep only sizes with variations.
+                $ordered = wc_get_product_terms($product->get_id(), 'pa_size', array('fields' => 'slugs'));
+                $sizes   = array_values(array_intersect($ordered, $attributes['pa_size']));
+            }
             if ($sizes) {
                 $first = strtoupper($sizes[0]);
                 $last  = strtoupper(end($sizes));
@@ -228,17 +234,17 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     <div class="dk-msgs">
         <figure class="dk-msg">
             <blockquote class="dk-msg-in">Apu kurti ta haate pelam. Fabric ta onek soft, size o perfect hoise 😍</blockquote>
-            <p class="dk-msg-out">ধন্যবাদ আপু! আবার আসবেন 🧡</p>
+            <p class="dk-msg-out">ধন্যবাদ আপু! আবার আসবেন</p>
             <figcaption class="dk-msg-from">Riya, Chittagong</figcaption>
         </figure>
         <figure class="dk-msg">
             <blockquote class="dk-msg-in">Dhaka te 3 diner moddhe peye gelam. Packaging dekhe mone holo gift khulchi!</blockquote>
-            <p class="dk-msg-out">Thank you apu! 🧡</p>
+            <p class="dk-msg-out">Thank you apu!</p>
             <figcaption class="dk-msg-from">Nusrat, Dhaka</figcaption>
         </figure>
         <figure class="dk-msg">
             <blockquote class="dk-msg-in">The embroidery is even prettier in person. Ordering one more for my sister.</blockquote>
-            <p class="dk-msg-out">We'll pack it with love 🧡</p>
+            <p class="dk-msg-out">We'll pack it with love</p>
             <figcaption class="dk-msg-from">Sumaiya, Sylhet</figcaption>
         </figure>
     </div>

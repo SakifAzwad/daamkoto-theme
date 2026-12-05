@@ -109,3 +109,23 @@ body .dk-pay-tag.bk {
   color: #fff !important;
   font-weight: 600 !important;
 }
+
+/* ── SCROLL TO TOP: Astra's button (#ast-scroll-top) in the brand amber, not Astra blue ── */
+body #ast-scroll-top {
+  background-color: var(--dk-amber) !important;
+  color: var(--dk-black) !important;
+  border-radius: 2px !important;
+}
+
+body #ast-scroll-top:hover {
+  background-color: #e6a640 !important;
+}
+
+body #ast-scroll-top:focus-visible {
+  outline: 2px solid var(--dk-cream) !important;
+  outline-offset: 2px;
+}
+
+body #ast-scroll-top svg {
+  fill: var(--dk-black) !important;
+}

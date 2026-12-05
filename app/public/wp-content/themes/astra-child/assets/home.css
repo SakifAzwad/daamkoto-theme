@@ -609,7 +609,8 @@ body.home .dk-badge-new {
 }
 
 .dk-msg-from {
-  margin-top: 6px;
+  margin-top: auto; /* names share one baseline across the three columns */
+  padding-top: 6px;
   font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   color: var(--dk-text-dim);

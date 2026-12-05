@@ -26,10 +26,9 @@
         <div>
             <div class="dk-footer-col-title">Shop</div>
             <ul class="dk-footer-links">
-                <li><a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">New arrivals</a></li>
-                <li><a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">Women</a></li>
-                <li><a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">Sale</a></li>
-                <li><a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>">All products</a></li>
+                <li><a href="<?php echo esc_url(add_query_arg('orderby', 'date', get_permalink(wc_get_page_id('shop')))); ?>">New arrivals</a></li>
+                <li><a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">Sale</a></li>
+                <li><a href="<?php echo esc_url(get_permalink(wc_get_page_id('shop'))); ?>">All products</a></li>
             </ul>
         </div>
         <div>
@@ -37,7 +36,6 @@
             <ul class="dk-footer-links">
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('delivery-policy'))); ?>">Delivery policy</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('return-exchange-policy'))); ?>">Return policy</a></li>
-                <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Size guide</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Contact us</a></li>
             </ul>
         </div>
@@ -47,7 +45,6 @@
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('about-us'))); ?>">Our story</a></li>
                 <li><a href="<?php echo esc_url(get_privacy_policy_url()); ?>">Privacy policy</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('terms-conditions'))); ?>">Terms &amp; conditions</a></li>
-                <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Track order</a></li>
             </ul>
         </div>
     </div>
