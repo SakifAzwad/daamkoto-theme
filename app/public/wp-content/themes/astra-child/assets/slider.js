@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* =====================================================
      PRODUCT PAGE (single-product.php, Day 5). One handler of each kind.
      Ids: dkMainImgEl, dkMainImgContainer, dkZoomHint, dkQtyInput, dkVarMsg,
-     dkAtcBtn, dkVariationId, dkPriceNow/From/Save/Was/Off, dkGallery, dkStickyAtc.
+     dkAtcBtn, dkVariationId, dkPriceNow/From/Save/Was/Off, dkBuy, dkStickyAtc.
   ===================================================== */
   /* Photos: thumbnails swap the main photo */
   var mainImg = document.getElementById("dkMainImgEl");
@@ -278,12 +278,12 @@ document.addEventListener("DOMContentLoaded", function () {
       d.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
-  /* Phones: buy bar once the photo has scrolled away */
+  /* Phones: buy bar once the size buttons and Add to cart have scrolled out of view */
   var sticky = document.getElementById("dkStickyAtc");
-  var gal = document.getElementById("dkGallery");
-  if (sticky && gal) {
+  var buyBox = document.getElementById("dkBuy");
+  if (sticky && buyBox) {
     var onScroll = function () {
-      var show = window.innerWidth <= 900 && gal.getBoundingClientRect().bottom < 0;
+      var show = window.innerWidth <= 900 && buyBox.getBoundingClientRect().bottom < 0;
       sticky.classList.toggle("show", show);
     };
     window.addEventListener("scroll", onScroll, { passive: true });

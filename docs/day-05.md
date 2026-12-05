@@ -63,6 +63,22 @@ Phones: photo full width; sticky bar (name, price, Select size) once the photo s
   (no tabs left). One handler of each kind.
 - `functions.php`: enqueue for product.css; shop.css also on `is_product()`.
 
+## Review on the site (v2)
+
+| Fault | Cause | Fix |
+|---|---|---|
+| Size buttons turned blue on hover | Astra's `button:hover/:focus` colour; ours only changed the border | All button states set in product.css (sizes, qty, thumbnails) |
+| "Payment" line missing | `get_available_payment_gateways()`: with an empty cart COD says it's unavailable | Lists gateways switched on (`enabled === 'yes'`) |
+| Qty "1" sat high | Astra's input padding/height | Input padding 0, line-height = box |
+| Left border on the size table | Astra's `table` border | `border: 0` on the table |
+| Uneven spacing around "·" (crumbs, category line; shop crumbs too) | Whitespace in the HTML | Flex rows |
+| Details repeated the description | Demo products have the same short and long text | Details hidden when it only repeats the short description |
+| Phone: buy bar over the size buttons, see-through, under the scroll-to-top button | Showed once the photo left the screen | Shows once the buy box has scrolled past; solid; scroll-to-top raised above it on product pages |
+| Phone (logged in): title visible above the header | Under 600px the admin bar scrolls away but the header kept `top: 46px` | `top: 0` under 600px (site.css) |
+
+Checked by loading product.css after Astra-like styles (blue button hover, padded inputs, bordered tables):
+no blue, no table border, the quantity centred.
+
 ## Placeholders (client)
 
 - **Size guide measurements** (same table on every product): invented. Need hers, per category if they differ.

@@ -130,3 +130,9 @@ body #ast-scroll-top:focus-visible {
 body #ast-scroll-top svg {
   fill: var(--dk-black) !important;
 }
+
+/* ── ADMIN BAR ON PHONES (logged-in only): under 600px WordPress lets the admin bar scroll
+   away, so the sticky mobile header must stick at 0, not 46px (content showed through the gap). ── */
+@media screen and (max-width: 600px) {
+  .admin-bar .dk-mobile-header { top: 0 !important; }
+}

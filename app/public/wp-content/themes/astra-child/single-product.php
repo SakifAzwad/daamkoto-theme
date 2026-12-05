@@ -83,10 +83,12 @@ while (have_posts()) : the_post();
     }
     $has_sizes = (bool) $sizes;
 
-    // ── Payment: whatever is switched on (today: Cash on delivery; bKash from Day 9)
+    // ── Payment: the methods switched on in WooCommerce → Settings → Payments (today: Cash on
+    // delivery; bKash from Day 9). Not get_available_payment_gateways(): with an empty cart COD
+    // reports itself unavailable and the line vanished.
     $pay = array();
-    foreach (WC()->payment_gateways() ? WC()->payment_gateways()->get_available_payment_gateways() : array() as $g) {
-        $pay[] = wp_strip_all_tags($g->get_title());
+    foreach (WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : array() as $g) {
+        if ($g->enabled === 'yes') $pay[] = wp_strip_all_tags($g->get_title());
     }
     $page_url = function ($slug) {
         $p = get_page_by_path($slug);
@@ -109,7 +111,11 @@ while (have_posts()) : the_post();
             $related[$rp->get_id()] = $rp;
         }
     }
+    // Details = the long description; hidden when it only repeats the short one.
     $details = trim(get_the_content());
+    if ($details && trim(wp_strip_all_tags($details)) === trim(wp_strip_all_tags($product->get_short_description()))) {
+        $details = '';
+    }
 ?>
 
 <main class="dk-pp">
@@ -232,7 +238,7 @@ while (have_posts()) : the_post();
             <!-- Delivery, payment, exchange (placeholders to confirm with the client: days, exchange terms) -->
             <dl class="dk-pp-facts">
                 <dt>Delivery</dt>
-                <dd><b>৳70</b> inside Chittagong city (1–3 days), <b>৳150</b> elsewhere (3–7 days)</dd>
+                <dd><b>৳70</b> inside Chittagong city <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span></dd>
                 <?php if ($pay) : ?>
                 <dt>Payment</dt>
                 <dd><?php echo esc_html(implode(' or ', $pay)); ?></dd>

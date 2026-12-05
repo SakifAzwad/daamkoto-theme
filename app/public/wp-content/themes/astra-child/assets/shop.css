@@ -32,6 +32,9 @@
 }
 
 .dk-sp-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   font-size: 13px;
   color: var(--dk-text-dim);
   margin-bottom: 14px;

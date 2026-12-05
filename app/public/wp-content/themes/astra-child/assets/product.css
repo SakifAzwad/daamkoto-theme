@@ -26,6 +26,9 @@
 }
 
 .dk-pp-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   padding: 22px 0 26px;
   font-size: 13px;
   color: var(--dk-text-dim);
@@ -91,6 +94,10 @@
   opacity: .6;
 }
 
+.dk-pp .dk-pp-thumb,
+.dk-pp .dk-pp-thumb:hover,
+.dk-pp .dk-pp-thumb:focus { background-color: var(--dk-card) !important; box-shadow: none !important; }
+
 .dk-pp-thumb.active,
 .dk-pp-thumb:hover { opacity: 1; border-color: var(--dk-amber); }
 
@@ -106,6 +113,9 @@
 .admin-bar .dk-pp-info { top: 56px; }
 
 .dk-pp-cat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -243,18 +253,31 @@
   transition: border-color .15s, background-color .15s, color .15s;
 }
 
-.dk-pp-size:hover { border-color: var(--dk-cream); }
-
-.dk-pp-size.selected {
-  background: var(--dk-cream);
-  border-color: var(--dk-cream);
-  color: var(--dk-black);
+/* Astra paints every button:hover/:focus blue: set all three states here. */
+.dk-pp .dk-pp-size,
+.dk-pp .dk-pp-size:hover,
+.dk-pp .dk-pp-size:focus {
+  background-color: transparent !important;
+  color: var(--dk-cream) !important;
+  box-shadow: none !important;
 }
 
-.dk-pp-size.is-out {
-  color: var(--dk-text-dim);
+.dk-pp .dk-pp-size:hover { border-color: var(--dk-cream); }
+
+.dk-pp .dk-pp-size.selected,
+.dk-pp .dk-pp-size.selected:hover,
+.dk-pp .dk-pp-size.selected:focus {
+  background-color: var(--dk-cream) !important;
+  border-color: var(--dk-cream);
+  color: var(--dk-black) !important;
+}
+
+.dk-pp .dk-pp-size.is-out,
+.dk-pp .dk-pp-size.is-out:hover,
+.dk-pp .dk-pp-size.is-out:focus {
+  color: var(--dk-text-dim) !important;
   border-color: var(--dk-border);
-  background: linear-gradient(to top right, transparent calc(50% - 1px), #3a3632 calc(50% - 1px), #3a3632 calc(50% + 1px), transparent calc(50% + 1px));
+  background-image: linear-gradient(to top right, transparent calc(50% - 1px), #3a3632 calc(50% - 1px), #3a3632 calc(50% + 1px), transparent calc(50% + 1px)) !important;
   cursor: not-allowed;
 }
 
@@ -277,26 +300,38 @@
 
 .dk-pp-qty {
   display: flex;
+  align-items: stretch;
   border: 1px solid #3a3632;
   flex: none;
 }
 
-.dk-pp-qty button {
+.dk-pp .dk-pp-qty button,
+.dk-pp .dk-pp-qty button:hover,
+.dk-pp .dk-pp-qty button:focus {
   width: 42px;
-  background: transparent;
-  border: 0;
-  color: var(--dk-cream);
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
   font-size: 18px;
+  line-height: 1;
   cursor: pointer;
 }
 
-.dk-pp-qty button:hover { color: var(--dk-amber); }
+.dk-pp .dk-pp-qty button:hover { color: var(--dk-amber) !important; }
 
-.dk-pp-qty input {
+.dk-pp .dk-pp-qty input {
   width: 44px;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
   text-align: center;
+  line-height: 50px;
   background: transparent !important;
   border: 0 !important;
+  box-shadow: none !important;
   color: var(--dk-cream) !important;
   font: 500 15px 'DM Sans', sans-serif;
   -moz-appearance: textfield;
@@ -356,6 +391,10 @@
 
 .dk-pp-facts dd { margin: 0; color: var(--dk-text-soft); }
 .dk-pp-facts dd b { color: var(--dk-cream); font-weight: 500; }
+.dk-pp-facts .nowrap { white-space: nowrap; }
+
+/* The buy box isn't hidden under the sticky phone header when the bar's button jumps to it. */
+#dkBuy { scroll-margin-top: 90px; }
 
 /* ── Details / size guide / delivery / reviews ── */
 .dk-pp-more {
@@ -404,6 +443,7 @@
 .dk-pp-panel a { color: var(--dk-cream); border-bottom: 1px solid var(--dk-amber); }
 
 .dk-pp-table {
+  border: 0 !important;
   width: 100%;
   border-collapse: collapse;
   font-size: 14px;
@@ -476,10 +516,12 @@
     align-items: center;
     gap: 14px;
     padding: 10px 18px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(10, 10, 10, .96);
+    background: var(--dk-black);
     border-top: 1px solid var(--dk-border);
   }
   .dk-pp-bar.show { display: flex; }
+  /* Astra's scroll-to-top button sits above the bar instead of on its button */
+  .single-product #ast-scroll-top { bottom: 84px !important; }
   .dk-pp-bar-name { flex: 1; min-width: 0; font-size: 13px; color: var(--dk-text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dk-pp-bar-name b { display: block; font: 400 18px 'Playfair Display', var(--dk-bn), serif; color: var(--dk-cream); }
   .dk-pp-bar-btn {
