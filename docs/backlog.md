@@ -22,6 +22,7 @@ delivered (last: Day 5, 6 Dec 2026).
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Midi dress: Fusion or a Dress category? Dupattas: sold or not? | Category tree (Day 4) |
 | Size guide measurements (per category if they differ); delivery days; exchange terms | Product page shows placeholders (Day 5) |
+| Reviews: wanted? Guests can't review while WooCommerce allows verified owners only | Reviews hidden until a product has one (Day 5) |
 | Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
 
 ## Days

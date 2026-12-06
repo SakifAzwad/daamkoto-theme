@@ -79,11 +79,25 @@ Phones: photo full width; sticky bar (name, price, Select size) once the photo s
 Checked by loading product.css after Astra-like styles (blue button hover, padded inputs, bordered tables):
 no blue, no table border, the quantity centred.
 
+## Second review (v3)
+
+From an outside review, kept or not:
+
+| Suggestion | Done |
+|---|---|
+| Tall empty space under the photo | The photo is now sticky (desktop), not the info column: the info column is taller than the screen, so making it sticky did nothing. |
+| Add bKash to the Payment line | **No.** bKash isn't switched on (same false claim as Nagad). The line follows the enabled gateways and names bKash after Day 9. What it exposed: the **footer badge said bKash**. The footer badges now follow the enabled gateways too. |
+| Delivery/exchange said twice | "Delivery & exchange" section removed; the Delivery and Exchange lines link to their policy pages. |
+| "Only logged in customers who have purchased…" | Reviews section hidden while a product has 0 reviews. Guests (all customers) can't review with WooCommerce's verified-owners setting: question for the client. |
+| "Three-piece se…" cut off | Not reproduced (no truncation rule on the card meta). |
+| AI sparkle on the photos | Placeholder photos; goes with her real ones. |
+
 ## Placeholders (client)
 
 - **Size guide measurements** (same table on every product): invented. Need hers, per category if they differ.
 - Delivery days (1–3 / 3–7) and "Exchange within 3 days, unworn with the tags on": confirm against her policies.
 - Product descriptions (Details): hers.
+- Reviews: does she want them? If yes, turn off "verified owners only" (guests can't review otherwise) and add spam protection.
 
 ## Checked
 

@@ -3,8 +3,8 @@
  * Daam Koto — Single product (Day 5).
  *
  * Crumbs → gallery | info (category, title, the paper price tag, short description,
- * sizes, qty + add to cart, delivery/payment/exchange, Details / Size guide /
- * Delivery & exchange / Reviews) → More like this. Phones: sticky buy bar.
+ * sizes, qty + add to cart, delivery/payment/exchange with policy links, Details /
+ * Size guide / Reviews (only when there are some)) → More like this. Phones: sticky buy bar.
  * Styles: assets/product.css (.dk-pp-*); the related cards reuse shop.css (.dk-sp-*).
  * JS: assets/slider.js, "PRODUCT PAGE" (ids dkMainImgEl, dkQtyInput, dkAtcBtn, …).
  *
@@ -238,13 +238,15 @@ while (have_posts()) : the_post();
             <!-- Delivery, payment, exchange (placeholders to confirm with the client: days, exchange terms) -->
             <dl class="dk-pp-facts">
                 <dt>Delivery</dt>
-                <dd><b>৳70</b> inside Chittagong city <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span></dd>
+                <dd><b>৳70</b> inside Chittagong city <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span><?php
+                    if ($u = $page_url('delivery-policy')) echo ' · <a href="' . esc_url($u) . '">Delivery policy</a>'; ?></dd>
                 <?php if ($pay) : ?>
                 <dt>Payment</dt>
                 <dd><?php echo esc_html(implode(' or ', $pay)); ?></dd>
                 <?php endif; ?>
                 <dt>Exchange</dt>
-                <dd>Within 3 days, unworn with the tags on</dd>
+                <dd>Within 3 days, unworn with the tags on<?php
+                    if ($u = $page_url('return-exchange-policy')) echo ' · <a href="' . esc_url($u) . '">Exchange policy</a>'; ?></dd>
             </dl>
 
             <div class="dk-pp-more">
@@ -275,30 +277,10 @@ while (have_posts()) : the_post();
                 </details>
                 <?php endif; ?>
 
-                <details>
-                    <summary><span>Delivery &amp; exchange</span></summary>
-                    <div class="dk-pp-panel">
-                        <p>Inside Chittagong city: ৳70, usually 1–3 days. Anywhere else in Bangladesh: ৳150, usually 3–7 days. You pay when it arrives.</p>
-                        <p>Wrong size? Exchange it within 3 days of delivery, unworn and with the tags on.</p>
-                        <?php
-                        $links = array_filter(array(
-                            'Delivery policy' => $page_url('delivery-policy'),
-                            'Return &amp; exchange policy' => $page_url('return-exchange-policy'),
-                        ));
-                        if ($links) {
-                            echo '<p>';
-                            $parts = array();
-                            foreach ($links as $label => $url) {
-                                $parts[] = '<a href="' . esc_url($url) . '">' . $label . '</a>';
-                            }
-                            echo implode(' · ', $parts); // labels are fixed strings above
-                            echo '</p>';
-                        }
-                        ?>
-                    </div>
-                </details>
-
-                <?php if (comments_open() || $product->get_review_count()) : ?>
+                <?php
+                // Reviews only once a product has some. Guests can't review (WooCommerce: verified
+                // owners only, and customers check out without accounts): client to decide.
+                if ($product->get_review_count()) : ?>
                 <details>
                     <summary><span>Reviews <small><?php echo (int) $product->get_review_count(); ?></small></span></summary>
                     <div class="dk-pp-panel dk-pp-reviews"><?php comments_template(); ?></div>

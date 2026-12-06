@@ -47,6 +47,12 @@
 
 .dk-pp-gallery { min-width: 0; }
 
+/* The photo stays in view while the (taller) info column scrolls past it (desktop). */
+@media (min-width: 901px) {
+  .dk-pp-gallery { position: sticky; top: 24px; }
+  .admin-bar .dk-pp-gallery { top: 56px; }
+}
+
 .dk-pp-photo {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -103,14 +109,7 @@
 
 .dk-pp .dk-pp-thumb img { width: 100% !important; height: 100% !important; object-fit: cover; display: block; }
 
-/* Info column stays in view while the photo scrolls (desktop). */
-.dk-pp-info {
-  position: sticky;
-  top: 24px;
-  min-width: 0;
-}
-
-.admin-bar .dk-pp-info { top: 56px; }
+.dk-pp-info { min-width: 0; }
 
 .dk-pp-cat {
   display: flex;
@@ -391,6 +390,7 @@
 
 .dk-pp-facts dd { margin: 0; color: var(--dk-text-soft); }
 .dk-pp-facts dd b { color: var(--dk-cream); font-weight: 500; }
+.dk-pp-facts dd a { color: var(--dk-cream); border-bottom: 1px solid var(--dk-amber); white-space: nowrap; }
 .dk-pp-facts .nowrap { white-space: nowrap; }
 
 /* The buy box isn't hidden under the sticky phone header when the bar's button jumps to it. */
@@ -500,7 +500,6 @@
   .dk-pp-main { grid-template-columns: 1fr; gap: 26px; }
   .dk-pp-gallery { margin: 0 calc(-1 * var(--dk-pp-pad)); }
   .dk-pp-thumbs { padding: 0 var(--dk-pp-pad); }
-  .dk-pp-info { position: static; }
   .dk-pp-photo { cursor: default; }
   .dk-pp-hint { display: none; }
   .dk-pp-crumbs { padding: 16px 0 18px; }

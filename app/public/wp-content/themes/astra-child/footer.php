@@ -51,8 +51,18 @@
     <div class="dk-footer-bottom">
         <div class="dk-footer-copy">© <?php echo date('Y'); ?> Daam Koto. All rights reserved. Made with care in Chittagong.</div>
         <div class="dk-pay-row">
-            <div class="dk-pay-tag bk">bKash</div>
-            <div class="dk-pay-tag">Cash on delivery</div>
+            <?php
+            // The payment methods switched on in WooCommerce → Settings → Payments, so the footer
+            // never claims one that isn't live (bKash appears by itself once it's enabled, Day 9).
+            if (function_exists('WC') && WC()->payment_gateways()) {
+                foreach (WC()->payment_gateways()->payment_gateways() as $dk_g) {
+                    if ($dk_g->enabled !== 'yes') continue;
+                    $dk_title = wp_strip_all_tags($dk_g->get_title());
+                    $dk_bk    = stripos($dk_g->id . ' ' . $dk_title, 'bkash') !== false;
+                    echo '<div class="dk-pay-tag' . ($dk_bk ? ' bk' : '') . '">' . esc_html($dk_title) . '</div>';
+                }
+            }
+            ?>
         </div>
     </div>
 </footer>
