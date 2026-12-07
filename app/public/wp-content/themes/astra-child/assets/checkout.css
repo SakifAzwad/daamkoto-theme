@@ -69,6 +69,7 @@
 .dk-co .woocommerce-info::before { display: none !important; }
 
 .dk-co .woocommerce-form-coupon-toggle .woocommerce-info {
+  display: block !important; /* site.css makes notices flex rows; this one is a plain line */
   background: none !important;
   border: 0 !important;
   padding: 0 !important;

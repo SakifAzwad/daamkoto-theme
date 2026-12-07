@@ -137,9 +137,62 @@ body #ast-scroll-top svg {
   .admin-bar .dk-mobile-header { top: 0 !important; }
 }
 
-/* ── WOOCOMMERCE NOTICES (Day 6): WooCommerce prints "added to your cart", promo and checkout
-   errors as block-style banners (blue tick, blue button) on every page. One look everywhere:
-   dark card, amber edge (pink for errors), the action as a text link. ── */
+/* ── WOOCOMMERCE NOTICES (Day 6): "added to your cart", promo codes, checkout errors. WooCommerce
+   prints them two ways: the classic .woocommerce-message / -info / -error (the cart page, checked
+   in the console) and block-style banners. One look for both, everywhere: dark card, amber edge
+   (pink for errors), no icon, the action as a text link. ── */
+body .woocommerce-message,
+body .woocommerce-info,
+body .woocommerce-error {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  margin: 0 0 18px !important;
+  padding: 14px 18px !important;
+  list-style: none !important;
+  background: var(--dk-card) !important;
+  border: 1px solid var(--dk-border) !important;
+  border-left: 3px solid var(--dk-amber) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  font: 15px/1.5 'DM Sans', var(--dk-bn), sans-serif !important;
+}
+
+body .woocommerce-error { border-left-color: var(--dk-bkash) !important; flex-direction: column; }
+body .woocommerce-error li { margin: 0 !important; padding: 0 !important; }
+
+body .woocommerce-message::before,
+body .woocommerce-info::before,
+body .woocommerce-error::before { display: none !important; content: none !important; }
+
+body .woocommerce-message .button,
+body .woocommerce-message .wc-forward,
+body .woocommerce-info .button,
+body .woocommerce-error .button {
+  order: 2;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dk-amber) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  -webkit-text-fill-color: var(--dk-cream) !important;
+  font: 500 14px 'DM Sans', sans-serif !important;
+  text-decoration: none !important;
+  line-height: 1.4 !important;
+}
+
+body .woocommerce-message a:not(.button),
+body .woocommerce-info a:not(.button),
+body .woocommerce-error a:not(.button) { color: var(--dk-cream) !important; -webkit-text-fill-color: var(--dk-cream) !important; border-bottom: 1px solid var(--dk-amber); text-decoration: none !important; }
+
+/* Block-style banners */
 body .wc-block-components-notice-banner {
   display: flex !important;
   align-items: flex-start;

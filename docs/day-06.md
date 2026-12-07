@@ -81,6 +81,14 @@ Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side border
   markup. **site.css** now styles `.wc-block-components-notice-banner` everywhere: dark card, amber edge (pink for
   errors), the action as a text link. Checked against WooCommerce's own banner colours and a blue Astra button.
 
+## v6
+
+- v5 didn't change the cart notice: the console showed the cart prints the **classic** `<div class="woocommerce-message">`
+  (blue tick = its `::before` icon, blue `.button.wc-forward`), not the block banner. site.css now styles the classic
+  `.woocommerce-message / -info / -error` too, the same way. The checkout's "Have a promo code?" line (a
+  `.woocommerce-info`) stays a plain line. Checked against WooCommerce-style notice CSS (top border, blue icon, blue
+  floated button).
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).
