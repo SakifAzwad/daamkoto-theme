@@ -404,8 +404,28 @@
 
 .dk-co #place_order:hover { background: #e6a640 !important; }
 
-/* WooCommerce greys the form while it recalculates */
+/* WooCommerce greys the form while it recalculates. It blocks the order table and the payment
+   box separately, so each overlay would show its own machine (site.css "LOADERS"): instead,
+   one machine over the whole "Your order" box. Browsers without :has() keep the two. */
 .dk-co .blockUI.blockOverlay { background: rgba(10, 10, 10, .6) !important; }
+
+@supports selector(:has(*)) {
+  .dk-co form.checkout #order_review { position: relative; }
+  .dk-co #order_review .blockUI.blockOverlay::before { display: none !important; }
+  .dk-co #order_review:has(.blockUI.blockOverlay)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1001; /* above WooCommerce's overlays (1000) */
+    width: 170px;
+    height: 102px;
+    max-width: 70%;
+    margin: -51px 0 0 -85px;
+    background: url("brand/machine-loader.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+}
 
 /* ── Phone ── */
 @media (max-width: 900px) {

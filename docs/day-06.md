@@ -119,6 +119,13 @@ Checked: both loaders rendered in Chrome at several sizes; the page loader's rul
 internal link and a form; not for #, new tab, script-handled clicks; cleared on Back). Not verifiable headless: the
 old page painting the stitch mid-navigation. On the site: DevTools → Network → Slow 3G, click a link.
 
+## v9
+
+- **Two machines on the checkout:** WooCommerce blocks the order table and the payment box separately (two overlays).
+  checkout.css hides the overlays' own machines and shows **one, centred over "Your order"**
+  (`#order_review:has(.blockOverlay)::after`); browsers without `:has()` keep the two. Checked with WooCommerce's
+  two overlays in the mock.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).
