@@ -74,6 +74,13 @@ Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side border
   !important }`, 14px paragraphs) reached into `[dk_cart]` through Astra's content wrapper. New
   **`page-cart.php`** prints the page content without that wrapper, like `page-checkout.php`.
 
+## v5
+
+- WooCommerce prints notices ("… added to your cart", promo codes, checkout errors) as block-style banners with a
+  blue tick and a blue button, on every page; product.css/checkout.css only covered the old `.woocommerce-message`
+  markup. **site.css** now styles `.wc-block-components-notice-banner` everywhere: dark card, amber edge (pink for
+  errors), the action as a text link. Checked against WooCommerce's own banner colours and a blue Astra button.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).

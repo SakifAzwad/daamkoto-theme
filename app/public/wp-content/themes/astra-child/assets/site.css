@@ -136,3 +136,67 @@ body #ast-scroll-top svg {
 @media screen and (max-width: 600px) {
   .admin-bar .dk-mobile-header { top: 0 !important; }
 }
+
+/* ── WOOCOMMERCE NOTICES (Day 6): WooCommerce prints "added to your cart", promo and checkout
+   errors as block-style banners (blue tick, blue button) on every page. One look everywhere:
+   dark card, amber edge (pink for errors), the action as a text link. ── */
+body .wc-block-components-notice-banner {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 18px !important;
+  padding: 14px 18px !important;
+  background: var(--dk-card) !important;
+  border: 1px solid var(--dk-border) !important;
+  border-left: 3px solid var(--dk-amber) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  font: 15px/1.5 'DM Sans', var(--dk-bn), sans-serif !important;
+}
+
+body .wc-block-components-notice-banner.is-error { border-left-color: var(--dk-bkash) !important; }
+
+body .wc-block-components-notice-banner > svg {
+  flex: none;
+  width: 20px !important;
+  height: 20px !important;
+  margin-top: 1px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--dk-amber) !important;
+  fill: var(--dk-black) !important;
+}
+
+body .wc-block-components-notice-banner.is-error > svg { background: var(--dk-bkash) !important; fill: #fff !important; }
+
+body .wc-block-components-notice-banner__content {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 18px;
+  color: var(--dk-cream) !important;
+}
+
+body .wc-block-components-notice-banner__content ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+
+body .wc-block-components-notice-banner .wc-forward,
+body .wc-block-components-notice-banner .button,
+body .wc-block-components-notice-banner a {
+  order: 2;
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--dk-amber) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  -webkit-text-fill-color: var(--dk-cream) !important;
+  font: 500 14px 'DM Sans', sans-serif !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+}
