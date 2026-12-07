@@ -18,12 +18,12 @@ delivered (last: Day 6, 7 Dec 2026).
 | Real product photos, product descriptions | Everything is placeholder (logo received 5 Dec) |
 | About copy and real numbers (or drop the stats) | The current stats are invented |
 | Real customer reviews she has permission to use, or none | The homepage ones are invented |
-| WhatsApp number, email, studio address, hours, map location | Contact page and footer |
+| WhatsApp number, email, studio address, hours, map location | Contact page, footer, thank-you page (`DK_SHOP_PHONE` placeholder 01700000000 in functions.php) |
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Midi dress: Fusion or a Dress category? Dupattas: sold or not? | Category tree (Day 4) |
 | Size guide measurements (per category if they differ); delivery days; exchange terms | Product page shows placeholders (Day 5) |
 | Reviews: wanted? Guests can't review while WooCommerce allows verified owners only | Reviews hidden until a product has one (Day 5) |
-| Delivery ৳70 for the whole Chittagong district (not just the city)? Email optional OK (no order emails for customers without one)? | Day 6 |
+| Delivery ৳70 for the whole Chittagong district (not just the city)? | Day 6 |
 | Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
 
 ## Days
@@ -38,9 +38,9 @@ comes first.
 | 3 ✅ | **Homepage hero** (direction A: amber Bengali question, clear headline, photo panel with a paper price tag), readable grey text site-wide, Bengali font; rest of the homepage: true ticker/stats, customer-message bubbles, three hanging tags, no Nagad; polish: portrait category tiles, slimmer header with the bag in the logo row, announcement bar on every page, footer badges; brand logo in header/footer/hero, business-card story band, stitched seam | — |
 | 4 ✅ | **Shop**: client's category tree (Ethnic / Fusion / Saree / Homewear), দাম কতো? price tags, cards like New arrivals, tailor's-sketch placeholders, 14 demo products (`dk-demo`); homepage fixes (sizes, scroll-to-top, footer links, messages, 4 category tiles) | — |
 | 5 ✅ | **Product page**: price as the paper tag, sizes in order with sold-out marked, live payment line, Details/Size guide/Delivery/Reviews sections, More like this from the same category, notices | — |
-| 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email optional, BD phone check), delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,259 lines | — |
+| 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email required, BD phone check), thank-you page, delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,206 lines | — |
 | 7 | **About + Contact** | — |
-| 8 | **Policy pages (one shared template) + thank-you page** | — |
+| 8 | **Policy pages (one shared template)** (thank-you page done in Day 6 v11) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 9 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |
 | 10 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text (Customizer), Shop Manager login, WP Mail SMTP, My Account, 404, search | — |

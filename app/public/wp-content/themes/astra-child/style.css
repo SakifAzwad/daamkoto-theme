@@ -1026,58 +1026,6 @@ body.page [class*="contact"] .entry-content {
 }
 
 /* ============================================================
-   ORDER CONFIRMATION PAGE
-============================================================ */
-.woocommerce-order-received .woocommerce {
-  padding: 48px 60px !important;
-}
-
-.woocommerce-order-received h2 {
-  font-family: 'Playfair Display', var(--dk-bn), serif !important;
-  font-size: 24px !important;
-  color: var(--dk-cream) !important;
-  margin-bottom: 16px !important;
-}
-
-.woocommerce-order-received p {
-  color: var(--dk-text) !important;
-  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
-}
-
-.woocommerce-notice--success,
-.woocommerce-message {
-  background: var(--dk-card) !important;
-  border-top: 3px solid var(--dk-amber) !important;
-  color: var(--dk-cream) !important;
-  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
-  border-radius: 0 !important;
-}
-
-.woocommerce-thankyou-order-details {
-  background: var(--dk-card) !important;
-  border: 1px solid var(--dk-border) !important;
-  padding: 24px !important;
-  list-style: none !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 16px !important;
-  margin-bottom: 32px !important;
-}
-
-.woocommerce-thankyou-order-details li {
-  text-align: center !important;
-  padding: 0 !important;
-}
-
-.woocommerce-thankyou-order-details li strong {
-  display: block !important;
-  font-family: 'Playfair Display', var(--dk-bn), serif !important;
-  font-size: 20px !important;
-  color: var(--dk-amber) !important;
-  margin-top: 4px !important;
-}
-
-/* ============================================================
    MY ACCOUNT PAGE
 ============================================================ */
 .woocommerce-account .woocommerce {

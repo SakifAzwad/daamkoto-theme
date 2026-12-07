@@ -6,8 +6,9 @@
  * only adds the crumbs and the title around it, inside .dk-co (assets/checkout.css).
  * WooCommerce's own checkout markup is kept: fields come from dk_checkout_fields()
  * in functions.php, delivery from the two shipping zones (district decides).
- * The order-received (thank-you) endpoint uses this page too: it gets the same
- * wrapper with its own title until Day 8 designs it.
+ * The order-received (thank-you) endpoint uses this page too: same wrapper and crumbs,
+ * but its heading ("Thank you, {name}" + the order tag) comes from functions.php
+ * (woocommerce_before_thankyou), after WooCommerce has checked the order key.
  */
 get_header();
 
@@ -23,7 +24,7 @@ $dk_thanks = function_exists('is_wc_endpoint_url') && is_wc_endpoint_url('order-
                 <a href="<?php echo esc_url(wc_get_cart_url()); ?>">Cart</a><span aria-hidden="true">·</span><span>Checkout</span>
             <?php endif; ?>
         </nav>
-        <h1 class="dk-co-title"><?php echo $dk_thanks ? 'Thank you' : 'Checkout'; ?></h1>
+        <?php if (!$dk_thanks) : ?><h1 class="dk-co-title">Checkout</h1><?php endif; ?>
     </header>
 
     <?php

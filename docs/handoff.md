@@ -26,7 +26,7 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Loaders (Day 6):** the logo machine running in WooCommerce's overlay (`assets/brand/machine-loader.svg`, built by
   `scripts/tools/machine-loader.py`), a stitch across the top between pages (slider.js "PAGE LOADER").
 - **Next: Day 7, About + Contact.** Then Cart + Checkout (with shipping set
-  from the address), About + Contact, policies + thank-you, then the client sees the whole site, then bKash.
+  from the address), About + Contact, policies, then the client sees the whole site, then bKash.
 
 ## Repo
 
@@ -41,6 +41,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `style.css` | The old stylesheet, cleaned 6 Dec: 5,900 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
 | `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer |
 | `assets/cart.css` / `assets/checkout.css` | Cart (`.dk-ca-*`) / classic checkout and thank-you wrapper (`.dk-co`) |
+| `assets/thankyou.css` | Thank-you page (`.dk-ty-*`); markup from functions.php THANK-YOU PAGE |
 | `assets/product.css` | Single products only (`.dk-pp-*`); related cards use shop.css |
 | `assets/shop.css` | Shop, category, tag, product search only (`.dk-sp-*`). Helpers `dk_sp_*` and `dk_size_range()` in `functions.php` |
 | `assets/home.css` | Homepage only: hero, category tiles, new arrivals, story band, messages, hanging tags |

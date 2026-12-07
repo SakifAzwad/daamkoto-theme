@@ -550,9 +550,12 @@ add_action('wp_enqueue_scripts', function() {
     if (is_checkout()) { // the thank-you page too: page-checkout.php wraps both
         wp_enqueue_style('dk-checkout', get_stylesheet_directory_uri() . '/assets/checkout.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/checkout.css'));
     }
+    if (is_wc_endpoint_url('order-received')) {
+        wp_enqueue_style('dk-thankyou', get_stylesheet_directory_uri() . '/assets/thankyou.css', array('dk-checkout'), filemtime(get_stylesheet_directory() . '/assets/thankyou.css'));
+    }
 });
 
-// Fields: Full name, Phone, Email (optional), District, Address (with the area); Note for delivery.
+// Fields: Full name, Phone, Email, District, Address (with the area); Note for delivery.
 add_filter('woocommerce_checkout_fields', 'dk_checkout_fields', 20);
 function dk_checkout_fields($fields) {
     $b = &$fields['billing'];
@@ -568,7 +571,7 @@ function dk_checkout_fields($fields) {
         'placeholder' => '01XXXXXXXXX', 'description' => '',
     ));
     $b['billing_email'] = array_merge($b['billing_email'], array(
-        'label' => 'Email', 'required' => false, 'class' => array('form-row-last'), 'priority' => 30,
+        'label' => 'Email', 'required' => true, 'class' => array('form-row-last'), 'priority' => 30,
         'description' => 'For the order confirmation',
     ));
     $b['billing_state'] = array_merge($b['billing_state'], array(
@@ -702,3 +705,155 @@ add_action('wp_head', function() {
     if (!function_exists('is_checkout') || !is_checkout() || is_wc_endpoint_url('order-received')) return;
     echo '<link rel="preload" href="' . esc_url(get_stylesheet_directory_uri() . '/assets/brand/machine-loader.svg') . '" as="image" type="image/svg+xml">' . "\n";
 }, 5);
+
+
+/* ============================================================
+   THANK-YOU PAGE (order received), Day 6 v11. Styles: assets/thankyou.css
+   WooCommerce's own checkout/thankyou.php is kept (no template override). Around it:
+   - woocommerce_before_thankyou prints the top: "Thank you, {name}", the email line, the order tag;
+   - WooCommerce's "Thank you. Your order has been received." line and the overview strip are hidden
+     (thankyou.css), the order table + addresses and the COD instructions are unhooked;
+   - woocommerce_thankyou prints "What happens next", the address card and "Your order".
+   Both hooks only run when WooCommerce has checked the order key, so nobody sees an order by guessing.
+============================================================ */
+
+// Placeholder until the client gives her number (backlog). Used for "Call or WhatsApp us".
+if (!defined('DK_SHOP_PHONE')) define('DK_SHOP_PHONE', '01700000000');
+
+function dk_ty_money($order, $amount) {
+    return wc_price($amount, array('currency' => $order->get_currency()));
+}
+
+add_filter('woocommerce_thankyou_order_received_text', function($text, $order) {
+    return $order ? '' : $text; // our heading says it; without an order WooCommerce's line stays
+}, 10, 2);
+
+add_action('woocommerce_before_thankyou', function($order_id) {
+    remove_action('woocommerce_thankyou', 'woocommerce_order_details_table', 10);
+    $gateways = WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : array();
+    if (isset($gateways['cod'])) { // its instructions repeat "What happens next"
+        remove_action('woocommerce_thankyou_cod', array($gateways['cod'], 'thankyou_page'));
+    }
+
+    $order = wc_get_order($order_id);
+    if (!$order) return;
+    $name  = trim($order->get_billing_first_name());
+    $first = $name !== '' ? strtok($name, ' ') : '';
+    $email = $order->get_billing_email();
+    ?>
+    <div class="dk-ty-top">
+        <div>
+            <?php if ($order->has_status('failed')) : ?>
+                <h1 class="dk-co-title">The payment didn't go through</h1>
+            <?php else : ?>
+                <h1 class="dk-co-title">Thank you<?php echo $first !== '' ? ', ' . esc_html($first) : ''; ?></h1>
+                <p class="dk-ty-sub">Your order is in.<?php if ($email) : ?> A copy is on its way to <span class="dk-ty-email"><?php echo esc_html($email); ?></span>.<?php endif; ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="dk-ty-tag"><span>Order</span><strong>#<?php echo esc_html($order->get_order_number()); ?></strong></div>
+    </div>
+    <?php
+}, 5);
+
+add_action('woocommerce_thankyou', 'dk_thankyou_body', 10);
+function dk_thankyou_body($order_id) {
+    $order = wc_get_order($order_id);
+    if (!$order || $order->has_status('failed')) return;
+
+    $state    = $order->get_billing_state();
+    $states   = WC()->countries->get_states($order->get_billing_country() ?: 'BD');
+    $district = ($state && isset($states[$state])) ? $states[$state] : $state;
+    $local    = ($state === 'BD-10'); // Chittagong district zone
+
+    $total = dk_ty_money($order, $order->get_total());
+    if ($order->get_payment_method() === 'cod' && !$order->is_paid()) {
+        $pay = array('Pay ' . $total . ' in cash on arrival', 'Keep the exact amount ready if you can.');
+    } elseif ($order->is_paid()) {
+        $pay = array('Paid with ' . esc_html($order->get_payment_method_title()), 'Nothing to pay on arrival.');
+    } else {
+        $pay = array('Payment: ' . esc_html($order->get_payment_method_title()), '');
+    }
+
+    $steps = array(
+        array('We get your order ready', 'Packed and handed to delivery.'),
+        $local ? array('Delivery in 1–3 days', 'Chittagong district. 3–7 days elsewhere in Bangladesh.')
+               : array('Delivery in 3–7 days', $district ? 'To ' . esc_html($district) . '.' : 'Anywhere in Bangladesh.'),
+        $pay,
+    );
+
+    $phone   = preg_replace('/\D/', '', DK_SHOP_PHONE);
+    $intl    = '88' . $phone;
+    $address = array_filter(array($order->get_billing_address_1(), $district));
+    ?>
+    <div class="dk-ty">
+        <div class="dk-ty-main">
+            <h2 class="dk-ty-h">What happens next</h2>
+            <ol class="dk-ty-steps">
+                <?php foreach ($steps as $i => $st) : ?>
+                    <li><span class="dk-ty-num"><?php echo (int) $i + 1; ?></span>
+                        <span><?php echo wp_kses_post($st[0]); ?><?php if ($st[1] !== '') : ?><small><?php echo wp_kses_post($st[1]); ?></small><?php endif; ?></span></li>
+                <?php endforeach; ?>
+            </ol>
+
+            <div class="dk-ty-card dk-ty-addr">
+                <span class="dk-ty-label">Delivering to</span>
+                <?php echo esc_html($order->get_billing_first_name()); ?>
+                <?php if ($order->get_billing_phone()) : ?><span class="dk-ty-soft"><?php echo esc_html($order->get_billing_phone()); ?></span><?php endif; ?>
+                <?php if ($address) : ?><span class="dk-ty-soft"><?php echo esc_html(implode(', ', $address)); ?></span><?php endif; ?>
+                <?php if ($order->get_customer_note()) : ?><span class="dk-ty-note">Note: <?php echo esc_html($order->get_customer_note()); ?></span><?php endif; ?>
+            </div>
+
+            <div class="dk-ty-actions">
+                <a class="dk-ty-btn" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Continue shopping</a>
+                <span class="dk-ty-help">Questions? <a href="tel:+<?php echo esc_attr($intl); ?>">Call</a> or <a href="https://wa.me/<?php echo esc_attr($intl); ?>" target="_blank" rel="noopener">WhatsApp</a> us</span>
+            </div>
+        </div>
+
+        <aside class="dk-ty-card dk-ty-order" aria-label="Your order">
+            <h2 class="dk-ty-h">Your order</h2>
+            <ul class="dk-ty-items">
+                <?php foreach ($order->get_items() as $item) :
+                    $product = $item->get_product();
+                    $parent  = ($product && $product->is_type('variation')) ? wc_get_product($product->get_parent_id()) : $product;
+                    $meta    = array();
+                    if ($product && $product->is_type('variation')) {
+                        foreach ($product->get_variation_attributes() as $key => $val) {
+                            if ($val === '') continue;
+                            $meta[] = wc_attribute_label(str_replace('attribute_', '', $key)) . ' ' . strtoupper($val);
+                        }
+                    }
+                    $meta[] = 'Qty ' . (int) $item->get_quantity();
+                    $link   = ($parent && $parent->is_visible()) ? $parent->get_permalink() : '';
+                    ?>
+                    <li>
+                        <span class="dk-ty-thumb"><?php echo $product ? $product->get_image('thumbnail') : wc_placeholder_img('thumbnail'); ?></span>
+                        <span class="dk-ty-line">
+                            <?php if ($link) : ?><a href="<?php echo esc_url($link); ?>"><?php endif; ?><?php echo esc_html($parent ? $parent->get_name() : $item->get_name()); ?><?php if ($link) : ?></a><?php endif; ?>
+                            <small><?php echo esc_html(implode(' · ', $meta)); ?></small>
+                        </span>
+                        <span class="dk-ty-price"><?php echo wp_kses_post($order->get_formatted_line_subtotal($item)); ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="dk-ty-row"><span>Subtotal</span><span><?php echo wp_kses_post(dk_ty_money($order, $order->get_subtotal())); ?></span></div>
+            <?php if ($order->get_total_discount() > 0) : ?>
+                <div class="dk-ty-row"><span>Promo<?php echo $order->get_coupon_codes() ? ' <em>' . esc_html(implode(', ', $order->get_coupon_codes())) . '</em>' : ''; ?></span><span>−<?php echo wp_kses_post(dk_ty_money($order, $order->get_total_discount())); ?></span></div>
+            <?php endif; ?>
+            <?php foreach ($order->get_fees() as $fee) : ?>
+                <div class="dk-ty-row"><span><?php echo esc_html($fee->get_name()); ?></span><span><?php echo wp_kses_post(dk_ty_money($order, $fee->get_total())); ?></span></div>
+            <?php endforeach; ?>
+            <?php if ($order->get_shipping_method()) : ?>
+                <div class="dk-ty-row"><span>Delivery</span><span><?php echo (float) $order->get_shipping_total() > 0 ? wp_kses_post(dk_ty_money($order, $order->get_shipping_total())) : 'Free'; ?> <small><?php echo esc_html($order->get_shipping_method()); ?></small></span></div>
+            <?php endif; ?>
+            <?php if ($order->get_payment_method_title()) : ?>
+                <div class="dk-ty-row"><span>Payment</span><span><?php echo esc_html($order->get_payment_method_title()); ?></span></div>
+            <?php endif; ?>
+            <div class="dk-ty-row dk-ty-total"><span>Total</span><span><?php echo wp_kses_post($total); ?></span></div>
+            <?php if ($order->get_date_created()) : ?>
+                <p class="dk-ty-date"><?php echo esc_html(wc_format_datetime($order->get_date_created(), 'j F Y')); ?></p>
+            <?php endif; ?>
+        </aside>
+    </div>
+    <?php
+}

@@ -133,7 +133,29 @@ old page painting the stitch mid-navigation. On the site: DevTools → Network �
   "delivered within 1–3 days inside **Dhaka** and 3–7 days outside Dhaka". They also go into the order emails.
   Corrected with WP-CLI (`woocommerce_cod_settings` → instructions).
 
+## Thank-you page (v11)
+
+Mockup approved, then built. Sakif's calls: **email is now required** (field still says "For the order
+confirmation"), dummy shop phone for now, step 1 "We get your order ready".
+
+- No template override: WooCommerce 11.3.1's own `checkout/thankyou.php` is kept. `functions.php` (THANK-YOU PAGE):
+  - `woocommerce_before_thankyou` prints the top: **"Thank you, {first name}"**, "Your order is in. A copy is on its
+    way to {email}.", the order number on the **paper price tag**. Failed payment: "The payment didn't go through".
+    It also unhooks WooCommerce's order table + address boxes and the COD instructions.
+  - WooCommerce's "Thank you. Your order has been received." line is emptied and, with the overview strip,
+    hidden (`.dk-ty-top ~ …`); with no valid order WooCommerce's line stays.
+  - `woocommerce_thankyou` → `dk_thankyou_body()`: **What happens next** (ready → delivery 1–3 days in Chittagong
+    district, or 3–7 days "To {district}" → "Pay ৳X in cash on arrival", or "Paid with …" once bKash exists), the
+    **Delivering to** card (name, phone, address + district, note), **Continue shopping**, "Questions? Call or
+    WhatsApp us", and **Your order** in the checkout box's look (photo, name, "Size L · Qty 1", subtotal, promo,
+    delivery + zone, payment, total under the seam, date).
+  - `DK_SHOP_PHONE` = `01700000000`, a **placeholder** until the client's number.
+- `page-checkout.php`: on the thank-you page only the crumbs; the heading comes from the hook (after WooCommerce's
+  order-key check).
+- `assets/thankyou.css` (`.dk-ty-*`), loaded on the order-received page after checkout.css.
+- `style.css`: the old ORDER CONFIRMATION rules deleted (white heading boxes, amber Playfair overview values).
+- Checked headless with stubbed orders: Chittagong (৳70, 1–3 days) at 1280px, Dhaka (৳150, "To Dhaka.") at 390px.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).
-- Email optional: customers without an email get no order emails (the shop still does). OK?
