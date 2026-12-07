@@ -695,3 +695,10 @@ add_action('woocommerce_review_order_before_submit', function() {
     if ($privacy > 0) $links[] = '<a href="' . esc_url(get_permalink($privacy)) . '" target="_blank">Privacy policy</a>';
     if ($links) echo '<p class="dk-co-agree">By placing the order you agree to our ' . implode(' and ', $links) . '.</p>';
 });
+
+// The loader (assets/brand/machine-loader.svg) shows in WooCommerce's overlay while the checkout
+// recalculates. Preloaded there, so the first overlay isn't blank while the file arrives.
+add_action('wp_head', function() {
+    if (!function_exists('is_checkout') || !is_checkout() || is_wc_endpoint_url('order-received')) return;
+    echo '<link rel="preload" href="' . esc_url(get_stylesheet_directory_uri() . '/assets/brand/machine-loader.svg') . '" as="image" type="image/svg+xml">' . "\n";
+}, 5);

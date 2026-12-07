@@ -253,3 +253,79 @@ body .wc-block-components-notice-banner a {
   text-decoration: none !important;
   opacity: 1 !important;
 }
+
+/* ── LOADERS (Day 6)
+   Waiting inside a page (WooCommerce's overlay: the checkout recalculating, promo codes): the
+   logo's sewing machine, running: assets/brand/machine-loader.svg (the handwheel turns, the needle
+   stitches; built by scripts/tools/machine-loader.py; preloaded on the checkout, functions.php).
+   Page to page: a stitch runs across the top, pulled by a needle (slider.js "PAGE LOADER"); shown
+   only if the next page takes longer than 0.25 s, never covers the page. ── */
+
+body .blockUI.blockOverlay {
+  background: rgba(10, 10, 10, .7) !important;
+  opacity: 1 !important;
+}
+
+body .blockUI.blockOverlay::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 170px !important;
+  height: 102px !important;
+  max-width: 70%;
+  margin: -51px 0 0 -85px !important;
+  background: url("brand/machine-loader.svg") center / contain no-repeat !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* The needle on the page stitch: clamp, needle with its eye, amber thread (drawn here, no file) */
+.dk-stitchbar {
+  --dk-needle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 48'%3E%3Crect x='4' y='0' width='8' height='7' rx='1' fill='%23F5F0E8'/%3E%3Cpath d='M7 7h2v31l-1 8-1-8z' fill='%23F5F0E8'/%3E%3Cellipse cx='8' cy='31' rx='0.6' ry='2' fill='%230A0A0A'/%3E%3Cpath d='M12 3c3 4 3 12-3.5 28' fill='none' stroke='%23D4891A' stroke-width='1.2'/%3E%3C/svg%3E");
+  position: fixed;
+  top: 2px; /* room for the needle lying along it */
+  left: 0;
+  z-index: 100000; /* above the admin bar */
+  width: 0;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(90deg, var(--dk-amber) 0 8px, transparent 8px 12px);
+}
+
+.dk-stitchbar.on {
+  opacity: 1;
+  animation: dk-stitch-run 6s cubic-bezier(.1, .7, .2, 1) forwards;
+}
+
+.dk-stitchbar::after {
+  content: "";
+  position: absolute;
+  right: -19px; /* the needle's eye end meets the end of the stitch */
+  top: -13px;
+  width: 11px;
+  height: 33px;
+  background: var(--dk-needle) center / contain no-repeat;
+  transform: rotate(-90deg);
+  animation: dk-pull .35s ease-in-out infinite alternate;
+}
+
+@keyframes dk-stitch-run {
+  from { width: 0; }
+  to   { width: calc(100% - 40px); }
+}
+
+@keyframes dk-pull {
+  from { transform: rotate(-90deg) translateY(0); }
+  to   { transform: rotate(-90deg) translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-stitchbar::after { animation: none; }
+  .dk-stitchbar.on { animation: none; width: 60%; }
+}

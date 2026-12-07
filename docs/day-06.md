@@ -97,6 +97,28 @@ Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side border
   plus the standard `:autofill` and the long transition so Chrome's fill never shows. **Rule:** any later field rule
   with `box-shadow: … !important` must stay below the autofill selectors' specificity.
 
+## Loaders (v8)
+
+Sakif asked for a sewing machine instead of WooCommerce's spinner, and a loader between pages. Previewed live (an HTML
+page), iterated (a needle-and-stitch version; the logo machine with the crank turning, "the wheel should move"; the
+handwheel turning; the table toned down), then built.
+
+- **Waiting inside a page** (WooCommerce's overlay: the checkout recalculating, promo codes): the **logo's sewing
+  machine, running**. `assets/brand/machine-loader.svg` (15 KB, SMIL so it animates as a CSS background): the machine
+  traced from `machine-black.png` (potrace), the **handwheel redrawn a little more open (37 vs 21 px wide) so its
+  spokes visibly turn**, the needle bar going up and down, amber stitches running out along the table; the table in
+  dark warm browns so the cream machine and the stitches stand out. Built by `scripts/tools/machine-loader.py`.
+  Preloaded on the checkout (`wp_head`), so the first overlay isn't blank.
+- **Page to page:** a **stitch runs across the top of the screen, pulled by a needle** (slider.js "PAGE LOADER",
+  site.css "LOADERS"). Only if the next page takes longer than 0.25 s; never covers the page or blocks a click;
+  cleared on Back (`pageshow`); not for other sites, new tabs, downloads, #links, mailto/tel, clicks a script already
+  handled, or the AJAX checkout. Chosen over the full-screen machine for every click: page changes are constant on
+  mobile data, a full-screen loader each time makes the site feel slower; the machine stays special.
+
+Checked: both loaders rendered in Chrome at several sizes; the page loader's rules on a local server (fires for an
+internal link and a form; not for #, new tab, script-handled clicks; cleared on Back). Not verifiable headless: the
+old page painting the stitch mid-navigation. On the site: DevTools → Network → Slow 3G, click a link.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).

@@ -23,6 +23,8 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   `page-checkout.php` (`assets/checkout.css`, `.dk-co`), fields in `dk_checkout_fields()`; delivery by
   district (two shipping zones). bKash on Day 9: bKash's own API or a Bangladesh Bank–licensed aggregator,
   with classic-checkout support. `docs/day-06.md`.
+- **Loaders (Day 6):** the logo machine running in WooCommerce's overlay (`assets/brand/machine-loader.svg`, built by
+  `scripts/tools/machine-loader.py`), a stitch across the top between pages (slider.js "PAGE LOADER").
 - **Next: Day 7, About + Contact.** Then Cart + Checkout (with shipping set
   from the address), About + Contact, policies + thank-you, then the client sees the whole site, then bKash.
 

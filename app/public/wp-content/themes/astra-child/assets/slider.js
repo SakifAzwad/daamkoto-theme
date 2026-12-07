@@ -291,6 +291,52 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 /* =====================================================
+   PAGE LOADER (Day 6): a stitch runs across the top of the screen, pulled by a needle,
+   while the next page loads (styles: site.css "LOADERS"). Shown only if the page takes
+   longer than 0.25 s; never covers the page or blocks a click; cleared on Back (pageshow).
+   Not for: other sites, new tabs, downloads, #links, mailto/tel, clicks a script already
+   handled, or WooCommerce's AJAX checkout (it has its own overlay, the machine).
+===================================================== */
+(function initPageLoader() {
+  var bar = document.createElement("div");
+  bar.className = "dk-stitchbar";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var timer = null;
+  var start = function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      bar.classList.remove("on");
+      void bar.offsetWidth; // restart the run
+      bar.classList.add("on");
+    }, 250);
+  };
+  var stop = function () {
+    clearTimeout(timer);
+    bar.classList.remove("on");
+  };
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || /^(mailto|tel|javascript|whatsapp):/i.test(href)) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // only the #hash changes
+    start();
+  });
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (e.defaultPrevented || !f || (f.matches && f.matches("form.checkout"))) return;
+    if ((f.getAttribute("target") || "_self") !== "_self") return;
+    start();
+  });
+  window.addEventListener("pageshow", stop);
+})();
+
+/* =====================================================
    CART PAGE ([dk_cart], Day 6): live qty / remove, promo toggle.
    Ids: dkCartItems, dkCartSubtotal, dkCartTotal, dkCartCount, dkCouponToggle, dkCouponForm.
    Server: dk_update_cart (functions.php) returns the totals already formatted.
