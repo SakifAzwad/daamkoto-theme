@@ -588,15 +588,41 @@ function dk_checkout_fields($fields) {
     return $fields;
 }
 
-// The same labels when WooCommerce builds the address fields itself (district dropdown refresh).
+// WooCommerce's address script (address-i18n.js) re-sorts and relabels the address fields from
+// its country defaults (address 50, city 70, state 80, phone 100, "Street address"), whatever the
+// checkout filter says. So the order, labels and placeholders are set there too.
+function dk_address_field_setup() {
+    return array(
+        'first_name' => array('priority' => 10, 'label' => 'Full name'),
+        'phone'      => array('priority' => 20, 'label' => 'Phone', 'placeholder' => '01XXXXXXXXX'),
+        'country'    => array('priority' => 35),
+        'state'      => array('priority' => 40, 'label' => 'District'),
+        'city'       => array('priority' => 50, 'label' => 'Area / thana', 'placeholder' => 'e.g. Panchlaish'),
+        'address_1'  => array('priority' => 60, 'label' => 'Address', 'placeholder' => 'House, road, landmark'),
+    );
+}
+add_filter('woocommerce_default_address_fields', function($fields) {
+    foreach (dk_address_field_setup() as $key => $set) {
+        if (isset($fields[$key])) $fields[$key] = array_merge($fields[$key], $set);
+    }
+    return $fields;
+}, 20);
 add_filter('woocommerce_get_country_locale', function($locale) {
-    $locale['BD'] = array_merge(isset($locale['BD']) ? $locale['BD'] : array(), array(
-        'state'    => array('label' => 'District', 'required' => true),
-        'city'     => array('label' => 'Area / thana'),
-        'postcode' => array('required' => false, 'hidden' => true),
-    ));
+    $bd = isset($locale['BD']) ? $locale['BD'] : array();
+    foreach (dk_address_field_setup() as $key => $set) {
+        $bd[$key] = array_merge(isset($bd[$key]) ? $bd[$key] : array(), $set);
+    }
+    $bd['state']['required']    = true;
+    $bd['postcode']['required'] = false;
+    $bd['postcode']['hidden']   = true;
+    $locale['BD'] = $bd;
     return $locale;
-});
+}, 20);
+
+// WooCommerce's taka symbol is "&#2547;&nbsp;": the space is part of the symbol. "৳850", like the shop.
+add_filter('woocommerce_currency_symbol', function($symbol, $currency) {
+    return $currency === 'BDT' ? '&#2547;' : $symbol;
+}, 10, 2);
 
 // Phone: a Bangladeshi mobile number. Accepts Bengali digits, spaces, dashes, +88; saves 01XXXXXXXXX.
 function dk_bd_phone($raw) {

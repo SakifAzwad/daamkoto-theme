@@ -107,6 +107,19 @@
 .dk-co .col2-set .col-1,
 .dk-co .col2-set .col-2 { float: none !important; width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
 
+/* Astra sizes the classic checkout itself (#customer_details ~55%, #order_review ~40%, floats,
+   side borders). The grid above does the layout, so those go. */
+.dk-co form.checkout #customer_details,
+.dk-co form.checkout #order_review,
+.dk-co form.checkout #order_review_heading {
+  width: auto !important;
+  max-width: none !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  clear: none !important;
+}
+
 /* ── Section headings ── */
 .dk-co h3,
 .dk-co #order_review_heading {
@@ -205,10 +218,12 @@
 .dk-co .woocommerce-additional-fields h3 { display: none; }
 
 /* ── Your order ── */
-.dk-co #order_review {
-  padding: 24px 24px 22px;
-  background: var(--dk-dark);
-  border: 1px solid var(--dk-border);
+.dk-co form.checkout #order_review {
+  padding: 24px 24px 22px !important;
+  background: var(--dk-dark) !important;
+  border: 1px solid var(--dk-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .dk-co #order_review table.shop_table {
@@ -239,8 +254,10 @@
   padding: 0 !important;
   border: 0 !important;
   background: none !important;
-  font-size: 15px;
+  font-size: 15px !important;
   font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--dk-text-soft);
   text-align: left;
 }
@@ -327,6 +344,7 @@
   display: block !important;
   margin: 0 !important;
   padding: 15px 14px 15px 44px !important;
+  font-weight: 500 !important;
   font-size: 15px !important;
   color: var(--dk-cream) !important;
   cursor: pointer;
@@ -342,6 +360,10 @@
 
 .dk-co #payment .payment_box::before { display: none !important; }
 .dk-co #payment .payment_box p { margin: 0; }
+
+/* One payment method: WooCommerce's JS hides its radio (inline display:none), so no gap for it. */
+.dk-co #payment ul.payment_methods li input[style*="none"] + label { padding-left: 16px !important; }
+.dk-co #payment ul.payment_methods li:has(input[style*="none"]) .payment_box { padding-left: 16px !important; }
 
 .dk-co #payment div.place-order {
   margin: 18px 0 0 !important;

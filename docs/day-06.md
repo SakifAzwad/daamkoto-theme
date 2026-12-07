@@ -54,6 +54,19 @@ reply: + updates the line, subtotal, total, "3 pieces" and the header badge; Rem
 totals; the promo toggle opens. Not run here: WordPress (the settings script and the checkout itself are first
 run on Sakif's machine).
 
+## First run on the site (v2)
+
+| Fault | Cause (from the console / WP-CLI) | Fix |
+|---|---|---|
+| "Your order" 284px wide with white side borders | Astra sizes the classic checkout itself (`#order_review` ~40%, floats, `border-width: 0 2px 2px`) and beat checkout.css | Astra's widths, floats and borders overridden on `#customer_details`, `#order_review`, `#order_review_heading` |
+| Fields out of order, "Street address" back | `address-i18n.js` re-sorts by the **country defaults** (address 50, city 70, state 80, phone 100) and relabels from them; the checkout filter isn't enough | Order, labels and placeholders also set in `woocommerce_default_address_fields` and the BD locale (`dk_address_field_setup()`) |
+| "৳ 850" with a space | WooCommerce's BDT symbol is `&#2547;&nbsp;` (the space is in the symbol; `currency_pos` was already `left`) | `woocommerce_currency_symbol` → `&#2547;` |
+| SUBTOTAL / DELIVERY in small capitals | Astra's `table.shop_table th` | `text-transform: none`, `letter-spacing: 0` |
+| Payment text indented with no radio | With one gateway, WooCommerce's JS hides the radio | No radio gap when it's hidden |
+
+Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side borders, uppercase th, hidden radio) at
+1342px (two columns) and 756px (stacked). The field order needs the real page (WooCommerce's JS).
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).
