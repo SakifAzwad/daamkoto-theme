@@ -290,80 +290,70 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("resize", onScroll);
   }
 
-/* ===================================================== 
-   CART PAGE — live qty / remove / coupon toggle
-   (append inside DOMContentLoaded in slider.js)
+/* =====================================================
+   CART PAGE ([dk_cart], Day 6): live qty / remove, promo toggle.
+   Ids: dkCartItems, dkCartSubtotal, dkCartTotal, dkCartCount, dkCouponToggle, dkCouponForm.
+   Server: dk_update_cart (functions.php) returns the totals already formatted.
 ===================================================== */
-(function initCartPage(){
-  var cartItems = document.getElementById('dkCartItems');
-  if (!cartItems || typeof dkCart === 'undefined') return;
-
-  function updateItem(key, qty, card){
-    var fd = new FormData();
-    fd.append('action', 'dk_update_cart');
-    fd.append('nonce', dkCart.nonce);
-    fd.append('key', key);
-    fd.append('qty', qty);
-
-    fetch(dkCart.ajaxUrl, { method:'POST', body:fd, credentials:'same-origin' })
-      .then(function(r){ return r.json(); })
-      .then(function(res){
-        if (!res.success) return;
-        var d = res.data;
-
-        // update nav cart count badges
-        document.querySelectorAll('.dk-cart-count').forEach(function(b){
-          b.textContent = d.count;
-          if (d.count > 0) b.classList.add('has-items'); else b.classList.remove('has-items');
-        });
-
-        // update totals
-        var sub = document.getElementById('dkCartSubtotal');
-        var tot = document.getElementById('dkCartTotal');
-        if (sub) sub.innerHTML = d.subtotal;
-        if (tot) tot.innerHTML = d.total;
-
-        if (d.removed) {
-          card.classList.add('dk-removing');
-          setTimeout(function(){
-            card.remove();
-            if (d.cart_empty) window.location.reload();
-          }, 300);
-        } else {
-          var priceEl = card.querySelector('.dk-cart-card-price');
-          if (priceEl && d.item_sub) priceEl.innerHTML = d.item_sub;
-        }
-      })
-      .catch(function(){ window.location.reload(); });
+(function initCartPage() {
+  var list = document.getElementById("dkCartItems");
+  if (list && typeof dkCart !== "undefined") {
+    var update = function (li, qty) {
+      var fd = new FormData();
+      fd.append("action", "dk_update_cart");
+      fd.append("nonce", dkCart.nonce);
+      fd.append("key", li.getAttribute("data-key"));
+      fd.append("qty", qty);
+      li.style.opacity = "0.5";
+      fetch(dkCart.ajaxUrl, { method: "POST", body: fd, credentials: "same-origin" })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.success) { window.location.reload(); return; }
+          var d = res.data;
+          document.querySelectorAll(".dk-cart-count").forEach(function (b) {
+            b.textContent = d.count;
+            b.classList.toggle("has-items", d.count > 0);
+          });
+          var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+          set("dkCartSubtotal", d.subtotal);
+          set("dkCartTotal", d.total);
+          set("dkCartCount", d.count_text);
+          if (d.cart_empty) { window.location.reload(); return; }
+          if (d.removed) {
+            li.classList.add("is-removing");
+            setTimeout(function () { li.remove(); }, 300);
+          } else {
+            li.style.opacity = "";
+            var line = li.querySelector('[data-role="line"]');
+            if (line && d.line) line.textContent = d.line;
+          }
+        })
+        .catch(function () { window.location.reload(); });
+    };
+    list.querySelectorAll(".dk-ca-item").forEach(function (li) {
+      var input = li.querySelector("input");
+      var minus = li.querySelector(".dk-ca-minus");
+      var plus = li.querySelector(".dk-ca-plus");
+      var rm = li.querySelector(".dk-ca-remove");
+      if (minus) minus.addEventListener("click", function () {
+        var v = parseInt(input.value, 10) || 1;
+        if (v > 1) { input.value = v - 1; update(li, v - 1); }
+      });
+      if (plus) plus.addEventListener("click", function () {
+        var v = (parseInt(input.value, 10) || 1) + 1;
+        input.value = v;
+        update(li, v);
+      });
+      if (rm) rm.addEventListener("click", function () { update(li, 0); });
+    });
   }
-
-  cartItems.querySelectorAll('.dk-cart-card').forEach(function(card){
-    var key   = card.getAttribute('data-key');
-    var input = card.querySelector('.dk-cart-qty-input');
-    var minus = card.querySelector('.dk-cart-minus');
-    var plus  = card.querySelector('.dk-cart-plus');
-    var rm    = card.querySelector('.dk-cart-remove');
-
-    if (minus) minus.addEventListener('click', function(){
-      var v = parseInt(input.value) || 1;
-      if (v > 1){ v--; input.value = v; updateItem(key, v, card); }
-    });
-    if (plus) plus.addEventListener('click', function(){
-      var v = parseInt(input.value) || 1;
-      v++; input.value = v; updateItem(key, v, card);
-    });
-    if (rm) rm.addEventListener('click', function(){
-      updateItem(key, 0, card);
-    });
-  });
-
-  // Coupon toggle
-  var ctoggle = document.getElementById('dkCouponToggle');
-  var cbody   = document.getElementById('dkCouponBody');
-  if (ctoggle && cbody){
-    ctoggle.addEventListener('click', function(){
-      ctoggle.classList.toggle('open');
-      cbody.classList.toggle('open');
+  var toggle = document.getElementById("dkCouponToggle");
+  var form = document.getElementById("dkCouponForm");
+  if (toggle && form) {
+    toggle.addEventListener("click", function () {
+      var open = form.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { var i = form.querySelector("input"); if (i) i.focus(); }
     });
   }
 })();

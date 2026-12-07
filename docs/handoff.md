@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 5, 6 Dec 2026)
+# Handoff: starting a new chat (after Day 6, 7 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -19,7 +19,11 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Still to run from Day 2:** plugin + Astra updates (see `docs/day-02.md`, end).
 - **Day 5** (product page): `single-product.php` + `assets/product.css` (`.dk-pp-*`), price as the paper tag, JS in
   slider.js "PRODUCT PAGE". `docs/day-05.md`.
-- **Next: Day 6, Cart + Checkout.** Then Cart + Checkout (with shipping set
+- **Day 6** (cart + checkout): `[dk_cart]` rewritten (`assets/cart.css`, `.dk-ca-*`); **classic** checkout in
+  `page-checkout.php` (`assets/checkout.css`, `.dk-co`), fields in `dk_checkout_fields()`; delivery by
+  district (two shipping zones). bKash on Day 9: bKash's own API or a Bangladesh Bank–licensed aggregator,
+  with classic-checkout support. `docs/day-06.md`.
+- **Next: Day 7, About + Contact.** Then Cart + Checkout (with shipping set
   from the address), About + Contact, policies + thank-you, then the client sees the whole site, then bKash.
 
 ## Repo
@@ -34,6 +38,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 |---|---|
 | `style.css` | The old stylesheet, cleaned 6 Dec: 5,900 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
 | `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer |
+| `assets/cart.css` / `assets/checkout.css` | Cart (`.dk-ca-*`) / classic checkout and thank-you wrapper (`.dk-co`) |
 | `assets/product.css` | Single products only (`.dk-pp-*`); related cards use shop.css |
 | `assets/shop.css` | Shop, category, tag, product search only (`.dk-sp-*`). Helpers `dk_sp_*` and `dk_size_range()` in `functions.php` |
 | `assets/home.css` | Homepage only: hero, category tiles, new arrivals, story band, messages, hanging tags |

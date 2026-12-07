@@ -238,7 +238,7 @@ while (have_posts()) : the_post();
             <!-- Delivery, payment, exchange (placeholders to confirm with the client: days, exchange terms) -->
             <dl class="dk-pp-facts">
                 <dt>Delivery</dt>
-                <dd><b>৳70</b> inside Chittagong city <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span><?php
+                <dd><b>৳70</b> in Chittagong district <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span><?php
                     if ($u = $page_url('delivery-policy')) echo ' · <a href="' . esc_url($u) . '">Delivery policy</a>'; ?></dd>
                 <?php if ($pay) : ?>
                 <dt>Payment</dt>

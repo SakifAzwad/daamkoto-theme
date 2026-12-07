@@ -267,7 +267,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         <li class="dk-tags-item">
             <span class="dk-tags-bn" lang="bn">ডেলিভারি</span>
             <span class="dk-tags-title">Delivered to your door</span>
-            <span class="dk-tags-desc">1–3 days inside Chittagong city, 3–7 days anywhere in Bangladesh.</span>
+            <span class="dk-tags-desc">1–3 days in Chittagong district, 3–7 days anywhere in Bangladesh.</span>
         </li>
     </ul>
 </section>

@@ -101,7 +101,7 @@ function dk_add_logo_bar() {
     ?>
     <!-- ANNOUNCEMENT BAR (every page) -->
     <div class="dk-announcement-bar">
-        Delivery across Bangladesh: ৳70 inside Chittagong city, ৳150 elsewhere
+        Delivery across Bangladesh: ৳70 in Chittagong district, ৳150 elsewhere
     </div>
 
     <!-- LOGO BAR -->
@@ -192,162 +192,134 @@ function dk_cart_icon() {
 
 
 /* ============================================================
-   DAAM KOTO — CUSTOM CART  [shortcode: dk_cart]
-   Put [dk_cart] as the ONLY content of the Cart page.
+   DAAM KOTO — CART  [shortcode: dk_cart]  (Day 6)
+   The Cart page holds ONLY the [dk_cart] shortcode. Styles: assets/cart.css
+   (.dk-ca-*). JS: slider.js "CART PAGE" (live qty/remove via dk_update_cart).
+   Delivery is set by the district at checkout (two shipping zones), so the
+   cart states it instead of asking: "৳70 in Chittagong district, ৳150
+   elsewhere", and the total reads "৳X + delivery".
 ============================================================ */
 add_shortcode('dk_cart', 'dk_custom_cart');
+
+// Cart total without delivery (delivery isn't known until the district is entered).
+function dk_cart_total_before_delivery() {
+    $c = WC()->cart;
+    return max(0, (float) $c->get_total('edit') - (float) $c->get_shipping_total() - (float) $c->get_shipping_tax());
+}
+
+// "৳2,840" — same format as the shop and product pages.
+function dk_tk($n) {
+    return '৳' . number_format((float) $n, 0);
+}
+
+// The payment methods switched on (WooCommerce → Settings → Payments).
+function dk_enabled_payment_titles() {
+    $out = array();
+    if (function_exists('WC') && WC()->payment_gateways()) {
+        foreach (WC()->payment_gateways()->payment_gateways() as $g) {
+            if ($g->enabled === 'yes') $out[] = wp_strip_all_tags($g->get_title());
+        }
+    }
+    return $out;
+}
+
 function dk_custom_cart() {
     if (!function_exists('WC') || is_null(WC()->cart)) return '';
-    ob_start();
     $cart  = WC()->cart;
+    $cart->calculate_totals();
     $items = $cart->get_cart();
+    $count = $cart->get_cart_contents_count();
+    $shop  = get_permalink(wc_get_page_id('shop'));
+    ob_start();
     ?>
-    <div class="dk-cart-page">
-
-        <!-- HERO -->
-        <div class="dk-cart-hero">
-            <div class="dk-cart-hero-inner">
-                <div class="dk-cart-breadcrumb">
-                    <a href="<?php echo home_url(); ?>">Home</a>
-                    <span>·</span>
-                    <span>Cart</span>
-                </div>
-                <h1 class="dk-cart-hero-title">Your <em>Cart</em></h1>
-                <p class="dk-cart-hero-sub"><?php echo $cart->get_cart_contents_count(); ?> item<?php echo $cart->get_cart_contents_count() === 1 ? '' : 's'; ?> in your bag</p>
+    <div class="dk-ca">
+        <header class="dk-ca-head">
+            <nav class="dk-ca-crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">·</span><span>Cart</span></nav>
+            <div class="dk-ca-titlerow">
+                <h1 class="dk-ca-title">Your cart</h1>
+                <?php if ($count) : ?><p class="dk-ca-count" id="dkCartCount"><?php echo esc_html($count === 1 ? '1 piece' : $count . ' pieces'); ?></p><?php endif; ?>
             </div>
-        </div>
+        </header>
+
+        <?php wc_print_notices(); /* promo code applied / errors */ ?>
 
         <?php if (empty($items)) : ?>
-        <!-- EMPTY -->
-        <div class="dk-cart-empty">
-            <div class="dk-cart-empty-icon">
-                <svg viewBox="0 0 24 24" fill="none" width="48" height="48"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4H6z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.2"/><path d="M16 10a4 4 0 01-8 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </div>
-            <div class="dk-cart-empty-title">Your cart is empty</div>
-            <p class="dk-cart-empty-text">Looks like you haven't added anything yet. Explore the collection and find something you love.</p>
-            <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-cart-empty-btn">Browse the Collection</a>
+        <div class="dk-ca-empty">
+            <p>Your cart is empty. New pieces arrive every week.</p>
+            <a href="<?php echo esc_url($shop); ?>">Shop the collection</a>
         </div>
 
         <?php else : ?>
-        <!-- CART GRID -->
-        <div class="dk-cart-layout">
-
-            <!-- LEFT: ITEMS -->
-            <div class="dk-cart-items" id="dkCartItems">
+        <div class="dk-ca-main">
+            <div>
+                <ul class="dk-ca-items" id="dkCartItems">
                 <?php foreach ($items as $key => $item) :
                     $product = $item['data'];
                     if (!$product || !$product->exists() || $item['quantity'] <= 0) continue;
-
-                    $permalink = $product->is_visible() ? $product->get_permalink($item) : '';
-                    $thumb     = $product->get_image('woocommerce_thumbnail');
-
-                    // Always show the clean PARENT name, never "Name - XXL"
-                    $parent_id = $product->is_type('variation') ? $product->get_parent_id() : $item['product_id'];
-                    $parent    = wc_get_product($parent_id);
-                    $name      = $parent ? $parent->get_name() : $product->get_name();
-
-                    $subtotal  = WC()->cart->get_product_subtotal($product, $item['quantity']);
-
-                    // Build size meta uniformly (e.g. "Size: XXL")
-                    $meta = '';
+                    $link   = $product->is_visible() ? $product->get_permalink($item) : '';
+                    $parent = wc_get_product($product->is_type('variation') ? $product->get_parent_id() : $item['product_id']);
+                    $name   = $parent ? $parent->get_name() : $product->get_name(); // never "Name - XXL"
+                    $meta   = array();
                     if (!empty($item['variation']) && is_array($item['variation'])) {
-                        $parts = array();
-                        foreach ($item['variation'] as $attr_key => $attr_val) {
-                            if ($attr_val === '') continue;
-                            $taxonomy = str_replace('attribute_', '', $attr_key);
-                            $label    = wc_attribute_label($taxonomy);
-                            if (taxonomy_exists($taxonomy)) {
-                                $term = get_term_by('slug', $attr_val, $taxonomy);
-                                if ($term && !is_wp_error($term)) $attr_val = $term->name;
+                        foreach ($item['variation'] as $attr_key => $val) {
+                            if ($val === '') continue;
+                            $tax = str_replace('attribute_', '', $attr_key);
+                            if (taxonomy_exists($tax)) {
+                                $t = get_term_by('slug', $val, $tax);
+                                if ($t && !is_wp_error($t)) $val = $t->name;
                             }
-                            $parts[] = esc_html($label) . ': ' . esc_html($attr_val);
+                            $meta[] = wc_attribute_label($tax) . ' ' . strtoupper($val);
                         }
-                        $meta = implode(' · ', $parts);
                     }
                 ?>
-                <div class="dk-cart-card" data-key="<?php echo esc_attr($key); ?>">
-                    <div class="dk-cart-card-img">
-                        <?php if ($permalink) : ?><a href="<?php echo esc_url($permalink); ?>"><?php echo $thumb; ?></a><?php else : echo $thumb; endif; ?>
-                    </div>
-                    <div class="dk-cart-card-body">
-                        <div class="dk-cart-card-top">
-                            <div>
-                                <?php if ($permalink) : ?>
-                                <a href="<?php echo esc_url($permalink); ?>" class="dk-cart-card-name"><?php echo esc_html($name); ?></a>
-                                <?php else : ?>
-                                <span class="dk-cart-card-name"><?php echo esc_html($name); ?></span>
-                                <?php endif; ?>
-                                <?php if ($meta) : ?>
-                                <div class="dk-cart-card-meta"><?php echo wp_kses_post($meta); ?></div>
-                                <?php endif; ?>
+                    <li class="dk-ca-item" data-key="<?php echo esc_attr($key); ?>">
+                        <a class="dk-ca-thumb" href="<?php echo esc_url($link ?: '#'); ?>" tabindex="-1" aria-hidden="true"><?php echo $product->get_image('woocommerce_thumbnail'); ?></a>
+                        <a class="dk-ca-name" href="<?php echo esc_url($link ?: '#'); ?>"><?php echo esc_html($name); ?></a>
+                        <span class="dk-ca-meta"><?php echo esc_html(implode(' · ', $meta)); ?></span>
+                        <span class="dk-ca-price" data-role="line"><?php echo esc_html(dk_tk($item['line_subtotal'])); ?></span>
+                        <div class="dk-ca-controls">
+                            <div class="dk-ca-qty">
+                                <button type="button" class="dk-ca-minus" aria-label="One less">&minus;</button>
+                                <input type="number" value="<?php echo esc_attr($item['quantity']); ?>" min="1" readonly aria-label="Quantity" />
+                                <button type="button" class="dk-ca-plus" aria-label="One more">+</button>
                             </div>
-                            <button class="dk-cart-remove" data-key="<?php echo esc_attr($key); ?>" aria-label="Remove">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                            </button>
+                            <button type="button" class="dk-ca-remove">Remove</button>
                         </div>
-                        <div class="dk-cart-card-bottom">
-                            <div class="dk-cart-qty" data-key="<?php echo esc_attr($key); ?>">
-                                <button class="dk-cart-qty-btn dk-cart-minus" data-key="<?php echo esc_attr($key); ?>">&minus;</button>
-                                <input type="number" class="dk-cart-qty-input" value="<?php echo esc_attr($item['quantity']); ?>" min="0" data-key="<?php echo esc_attr($key); ?>" readonly />
-                                <button class="dk-cart-qty-btn dk-cart-plus" data-key="<?php echo esc_attr($key); ?>">+</button>
-                            </div>
-                            <div class="dk-cart-card-price"><?php echo $subtotal; ?></div>
-                        </div>
-                    </div>
-                </div>
+                    </li>
+                <?php endforeach; ?>
+                </ul>
+                <a class="dk-ca-continue" href="<?php echo esc_url($shop); ?>">Continue shopping</a>
+            </div>
+
+            <aside class="dk-ca-summary" aria-label="Order summary">
+                <h2 class="dk-ca-h2">Order summary</h2>
+                <div class="dk-ca-row"><span>Subtotal</span><b id="dkCartSubtotal"><?php echo esc_html(dk_tk($cart->get_subtotal())); ?></b></div>
+
+                <?php foreach ($cart->get_coupons() as $code => $coupon) : ?>
+                <div class="dk-ca-row dk-ca-applied"><span>Promo <?php echo esc_html(strtoupper($code)); ?> <a href="<?php echo esc_url(wp_nonce_url(add_query_arg('remove_coupon', rawurlencode($code), wc_get_cart_url()), 'woocommerce-cart')); ?>">Remove</a></span><b>−<?php echo esc_html(dk_tk($cart->get_coupon_discount_amount($code, $cart->display_cart_ex_tax))); ?></b></div>
                 <?php endforeach; ?>
 
-                <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-cart-continue">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    Continue shopping
-                </a>
-            </div>
+                <div class="dk-ca-row"><span>Delivery</span><b>Set at checkout</b></div>
+                <p class="dk-ca-note">৳70 in Chittagong district, ৳150 anywhere else in Bangladesh, from the district you enter.</p>
 
-            <!-- RIGHT: SUMMARY -->
-            <div class="dk-cart-summary">
-                <div class="dk-cart-summary-card">
-                    <div class="dk-cart-summary-title">Order Summary</div>
+                <button type="button" class="dk-ca-coupon-toggle" id="dkCouponToggle" aria-expanded="false" aria-controls="dkCouponForm">Have a promo code?</button>
+                <form class="dk-ca-coupon-form" id="dkCouponForm" method="post" action="<?php echo esc_url(wc_get_cart_url()); ?>">
+                    <input type="text" name="coupon_code" placeholder="Promo code" aria-label="Promo code" />
+                    <button type="submit" name="apply_coupon" value="1">Apply</button>
+                    <?php wp_nonce_field('woocommerce-cart', 'woocommerce-cart-nonce'); ?>
+                </form>
 
-                    <div class="dk-cart-summary-row">
-                        <span>Subtotal</span>
-                        <span id="dkCartSubtotal"><?php echo wc_price($cart->get_subtotal()); ?></span>
-                    </div>
+                <div class="dk-ca-total"><span>Total</span><b><span id="dkCartTotal"><?php echo esc_html(dk_tk(dk_cart_total_before_delivery())); ?></span><small> + delivery</small></b></div>
 
-                    <!-- Coupon toggle -->
-                    <div class="dk-cart-coupon">
-                        <button class="dk-cart-coupon-toggle" id="dkCouponToggle" type="button">
-                            <span>Have a promo code?</span>
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
-                        <div class="dk-cart-coupon-body" id="dkCouponBody">
-                            <form class="dk-coupon-form" method="post">
-                                <input type="text" name="coupon_code" class="dk-coupon-input" placeholder="Enter code" id="dkCouponInput" />
-                                <button type="submit" class="dk-coupon-apply" name="apply_coupon" value="1">Apply</button>
-                            </form>
-                        </div>
-                    </div>
+                <a class="dk-ca-checkout" href="<?php echo esc_url(wc_get_checkout_url()); ?>">Checkout</a>
 
-                    <div class="dk-cart-summary-divider"></div>
-
-                    <div class="dk-cart-summary-row dk-cart-summary-total">
-                        <span>Total</span>
-                        <span id="dkCartTotal"><?php echo wc_price($cart->get_total('')); ?></span>
-                    </div>
-                    <div class="dk-cart-summary-note">Shipping calculated at checkout</div>
-
-                    <a href="<?php echo wc_get_checkout_url(); ?>" class="dk-cart-checkout-btn">
-                        Proceed to Checkout
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-
-                    <div class="dk-cart-trust">
-                        <div class="dk-cart-trust-item"><span>✦</span> Delivery ৳70 inside Chittagong city, ৳150 elsewhere</div>
-                        <div class="dk-cart-trust-item"><span>✦</span> bKash, Nagad & Cash on Delivery</div>
-                        <div class="dk-cart-trust-item"><span>✦</span> Easy 3-day exchange policy</div>
-                    </div>
-                </div>
-            </div>
-
+                <dl class="dk-ca-facts">
+                    <?php if ($pay = dk_enabled_payment_titles()) : ?><dt>Payment</dt><dd><?php echo esc_html(implode(' or ', $pay)); ?></dd><?php endif; ?>
+                    <dt>Exchange</dt><dd>Within 3 days<?php
+                        $ret = get_page_by_path('return-exchange-policy');
+                        if ($ret && $ret->post_status === 'publish') echo ' · <a href="' . esc_url(get_permalink($ret)) . '">Exchange policy</a>'; ?></dd>
+                </dl>
+            </aside>
         </div>
         <?php endif; ?>
     </div>
@@ -356,15 +328,15 @@ function dk_custom_cart() {
 }
 
 /* ============================================================
-   CART AJAX — update qty / remove without full reload
+   CART AJAX — qty / remove without a reload (slider.js "CART PAGE")
 ============================================================ */
 add_action('wp_ajax_dk_update_cart', 'dk_update_cart_ajax');
 add_action('wp_ajax_nopriv_dk_update_cart', 'dk_update_cart_ajax');
 function dk_update_cart_ajax() {
     check_ajax_referer('dk_cart_nonce', 'nonce');
-    $key = isset($_POST['key']) ? sanitize_text_field($_POST['key']) : '';
+    $key = isset($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
     $qty = isset($_POST['qty']) ? intval($_POST['qty']) : 1;
-    if (!$key) wp_send_json_error();
+    if (!$key || !WC()->cart->get_cart_item($key)) wp_send_json_error();
 
     if ($qty <= 0) {
         WC()->cart->remove_cart_item($key);
@@ -373,18 +345,15 @@ function dk_update_cart_ajax() {
     }
     WC()->cart->calculate_totals();
 
-    $item     = WC()->cart->get_cart_item($key);
-    $subtotal = '';
-    if ($item) {
-        $subtotal = WC()->cart->get_product_subtotal($item['data'], $item['quantity']);
-    }
-
+    $item  = WC()->cart->get_cart_item($key);
+    $count = WC()->cart->get_cart_contents_count();
     wp_send_json_success(array(
-        'count'      => WC()->cart->get_cart_contents_count(),
-        'subtotal'   => wc_price(WC()->cart->get_subtotal()),
-        'total'      => wc_price(WC()->cart->get_total('')),
-        'item_sub'   => $subtotal,
-        'removed'    => ($qty <= 0),
+        'count'      => $count,
+        'count_text' => $count === 1 ? '1 piece' : $count . ' pieces',
+        'subtotal'   => dk_tk(WC()->cart->get_subtotal()),
+        'total'      => dk_tk(dk_cart_total_before_delivery()),
+        'line'       => $item ? dk_tk($item['line_subtotal']) : '',
+        'removed'    => !$item,
         'cart_empty' => WC()->cart->is_empty(),
     ));
 }
@@ -563,3 +532,140 @@ function dk_sp_card($product) {
         . ($meta ? '<span class="dk-sp-meta">' . esc_html($meta) . '</span>' : '')
         . '</a></li>';
 }
+
+
+/* ============================================================
+   CART + CHECKOUT (Day 6)
+   Classic checkout: the Checkout page holds [woocommerce_checkout];
+   page-checkout.php wraps it in .dk-co (assets/checkout.css).
+   Delivery: two shipping zones (scripts/day06-checkout-settings.php):
+   Chittagong district (BD-10) ৳70, rest of Bangladesh ৳150. The district
+   field decides it; WooCommerce recalculates when it changes.
+============================================================ */
+
+add_action('wp_enqueue_scripts', function() {
+    if (is_cart()) {
+        wp_enqueue_style('dk-cart', get_stylesheet_directory_uri() . '/assets/cart.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/cart.css'));
+    }
+    if (is_checkout()) { // the thank-you page too: page-checkout.php wraps both
+        wp_enqueue_style('dk-checkout', get_stylesheet_directory_uri() . '/assets/checkout.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/checkout.css'));
+    }
+});
+
+// Fields: Full name, Phone, Email (optional), District, Area / thana, Address; Note for delivery.
+add_filter('woocommerce_checkout_fields', 'dk_checkout_fields', 20);
+function dk_checkout_fields($fields) {
+    $b = &$fields['billing'];
+    unset($b['billing_last_name'], $b['billing_company'], $b['billing_address_2'], $b['billing_postcode']);
+
+    $b['billing_country']['priority'] = 1; // Bangladesh only: hidden by checkout.css
+
+    $b['billing_first_name'] = array_merge($b['billing_first_name'], array(
+        'label' => 'Full name', 'class' => array('form-row-wide'), 'priority' => 10, 'autocomplete' => 'name',
+    ));
+    $b['billing_phone'] = array_merge($b['billing_phone'], array(
+        'label' => 'Phone', 'required' => true, 'class' => array('form-row-first'), 'priority' => 20,
+        'placeholder' => '01XXXXXXXXX', 'description' => 'We call to confirm the order',
+    ));
+    $b['billing_email'] = array_merge($b['billing_email'], array(
+        'label' => 'Email', 'required' => false, 'class' => array('form-row-last'), 'priority' => 30,
+        'description' => 'For the order confirmation',
+    ));
+    $b['billing_state'] = array_merge($b['billing_state'], array(
+        'label' => 'District', 'class' => array('form-row-first', 'address-field', 'update_totals_on_change'), 'priority' => 40,
+    ));
+    $b['billing_city'] = array_merge($b['billing_city'], array(
+        'label' => 'Area / thana', 'class' => array('form-row-last'), 'priority' => 50, 'placeholder' => 'e.g. Panchlaish',
+    ));
+    $b['billing_address_1'] = array_merge($b['billing_address_1'], array(
+        'label' => 'Address', 'class' => array('form-row-wide'), 'priority' => 60, 'placeholder' => 'House, road, landmark',
+    ));
+
+    if (isset($fields['order']['order_comments'])) {
+        $fields['order']['order_comments']['label']       = 'Note for delivery';
+        $fields['order']['order_comments']['placeholder'] = 'e.g. call before coming';
+    }
+    return $fields;
+}
+
+// The same labels when WooCommerce builds the address fields itself (district dropdown refresh).
+add_filter('woocommerce_get_country_locale', function($locale) {
+    $locale['BD'] = array_merge(isset($locale['BD']) ? $locale['BD'] : array(), array(
+        'state'    => array('label' => 'District', 'required' => true),
+        'city'     => array('label' => 'Area / thana'),
+        'postcode' => array('required' => false, 'hidden' => true),
+    ));
+    return $locale;
+});
+
+// Phone: a Bangladeshi mobile number. Accepts Bengali digits, spaces, dashes, +88; saves 01XXXXXXXXX.
+function dk_bd_phone($raw) {
+    $raw = strtr((string) $raw, array('০'=>'0','১'=>'1','২'=>'2','৩'=>'3','৪'=>'4','৫'=>'5','৬'=>'6','৭'=>'7','৮'=>'8','৯'=>'9'));
+    $d   = preg_replace('/\D+/', '', $raw);
+    if (strpos($d, '880') === 0) $d = substr($d, 2);
+    return $d;
+}
+add_filter('woocommerce_checkout_posted_data', function($data) {
+    if (isset($data['billing_phone'])) $data['billing_phone'] = dk_bd_phone($data['billing_phone']);
+    return $data;
+});
+add_action('woocommerce_after_checkout_validation', function($data, $errors) {
+    if (!empty($data['billing_phone']) && !preg_match('/^01[3-9]\d{8}$/', $data['billing_phone'])) {
+        $errors->add('billing_phone_validation', 'Enter a Bangladeshi mobile number, like 01712345678.', array('id' => 'billing_phone'));
+    }
+}, 10, 2);
+
+// Words: "Delivery details", "Delivery", "promo code".
+add_filter('gettext', function($t, $text, $domain) {
+    if ($domain !== 'woocommerce') return $t;
+    switch ($text) {
+        case 'Billing details':
+        case 'Billing &amp; Shipping':           return 'Delivery details';
+        case 'Have a coupon?':                    return 'Have a promo code?';
+        case 'Click here to enter your code':     return 'Enter it here';
+        case 'If you have a coupon code, please apply it below.': return '';
+        case 'Coupon code':                       return 'Promo code';
+        case 'Apply coupon':                      return 'Apply';
+    }
+    return $t;
+}, 10, 3);
+add_filter('woocommerce_shipping_package_name', function() { return 'Delivery'; });
+
+// A single delivery rate prints as "Chittagong district ৳70" (no colon, no radio).
+add_filter('woocommerce_cart_shipping_method_full_label', function($label, $method) {
+    return '<span class="dk-co-rate">' . esc_html($method->get_label()) . '</span> ' . wc_price($method->cost + $method->get_shipping_tax());
+}, 10, 2);
+
+// Order lines on the checkout: photo, the parent name, "Size L · Qty 1".
+add_filter('woocommerce_cart_item_name', function($name, $item, $key) {
+    if (!is_checkout() || is_wc_endpoint_url()) return $name;
+    $product = $item['data'];
+    $parent  = wc_get_product($product->is_type('variation') ? $product->get_parent_id() : $item['product_id']);
+    $meta    = array();
+    if (!empty($item['variation'])) {
+        foreach ($item['variation'] as $attr_key => $val) {
+            if ($val === '') continue;
+            $tax = str_replace('attribute_', '', $attr_key);
+            $meta[] = wc_attribute_label($tax) . ' ' . strtoupper($val);
+        }
+    }
+    $meta[] = 'Qty ' . (int) $item['quantity'];
+    return '<span class="dk-co-thumb">' . $product->get_image('thumbnail') . '</span>'
+        . '<span class="dk-co-line">' . esc_html($parent ? $parent->get_name() : $product->get_name())
+        . '<small>' . esc_html(implode(' · ', $meta)) . '</small></span>';
+}, 10, 3);
+
+// Terms: one line instead of a required checkbox + the long privacy paragraph.
+add_filter('woocommerce_checkout_show_terms', '__return_false');
+add_action('init', function() {
+    remove_action('woocommerce_checkout_terms_and_conditions', 'wc_checkout_privacy_policy_text', 20);
+    remove_action('woocommerce_checkout_terms_and_conditions', 'wc_terms_and_conditions_page_content', 30);
+});
+add_action('woocommerce_review_order_before_submit', function() {
+    $terms   = wc_get_page_id('terms');
+    $privacy = (int) get_option('wp_page_for_privacy_policy');
+    $links   = array();
+    if ($terms > 0)   $links[] = '<a href="' . esc_url(get_permalink($terms)) . '" target="_blank">Terms &amp; conditions</a>';
+    if ($privacy > 0) $links[] = '<a href="' . esc_url(get_permalink($privacy)) . '" target="_blank">Privacy policy</a>';
+    if ($links) echo '<p class="dk-co-agree">By placing the order you agree to our ' . implode(' and ', $links) . '.</p>';
+});

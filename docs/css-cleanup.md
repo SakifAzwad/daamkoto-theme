@@ -24,3 +24,10 @@ old logo text, About heritage section): `dk-about-cta`, `dk-about-heritage`, `dk
 
 Re-run: `node scripts/tools/css-clean.js <theme dir> <out.css> <report.json>` (needs `npm i postcss
 postcss-selector-parser`). It reads, never writes, `style.css`.
+
+
+## Second pass (Day 6, 7 Dec 2026)
+
+5,855 → 3,259 lines. The checkout sections went by hand (the checkout is now classic, styled by
+`assets/checkout.css`); the rest by `scripts/tools/css-clean.js`: 277 rules for classes the Day 4–6 rewrites
+stopped outputting (old shop cards, product page, cart). Pure deletions.
