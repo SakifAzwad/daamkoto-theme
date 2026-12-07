@@ -67,6 +67,13 @@ run on Sakif's machine).
 Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side borders, uppercase th, hidden radio) at
 1342px (two columns) and 756px (stacked). The field order needs the real page (WooCommerce's JS).
 
+## v4
+
+- Cart sat flush against the screen edges with amber links: style.css's policy-page rules
+  (`.entry-content > * { padding: 0 !important }`, `.page-template-default .entry-content a { color: amber
+  !important }`, 14px paragraphs) reached into `[dk_cart]` through Astra's content wrapper. New
+  **`page-cart.php`** prints the page content without that wrapper, like `page-checkout.php`.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).

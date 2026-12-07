@@ -552,11 +552,11 @@ add_action('wp_enqueue_scripts', function() {
     }
 });
 
-// Fields: Full name, Phone, Email (optional), District, Area / thana, Address; Note for delivery.
+// Fields: Full name, Phone, Email (optional), District, Address (with the area); Note for delivery.
 add_filter('woocommerce_checkout_fields', 'dk_checkout_fields', 20);
 function dk_checkout_fields($fields) {
     $b = &$fields['billing'];
-    unset($b['billing_last_name'], $b['billing_company'], $b['billing_address_2'], $b['billing_postcode']);
+    unset($b['billing_last_name'], $b['billing_company'], $b['billing_address_2'], $b['billing_postcode'], $b['billing_city']);
 
     $b['billing_country']['priority'] = 1; // Bangladesh only: hidden by checkout.css
 
@@ -572,13 +572,11 @@ function dk_checkout_fields($fields) {
         'description' => 'For the order confirmation',
     ));
     $b['billing_state'] = array_merge($b['billing_state'], array(
-        'label' => 'District', 'class' => array('form-row-first', 'address-field', 'update_totals_on_change'), 'priority' => 40,
-    ));
-    $b['billing_city'] = array_merge($b['billing_city'], array(
-        'label' => 'Area / thana', 'class' => array('form-row-last'), 'priority' => 50, 'placeholder' => 'e.g. Panchlaish',
+        'label' => 'District', 'class' => array('form-row-wide', 'address-field', 'update_totals_on_change'), 'priority' => 40,
     ));
     $b['billing_address_1'] = array_merge($b['billing_address_1'], array(
-        'label' => 'Address', 'class' => array('form-row-wide'), 'priority' => 60, 'placeholder' => 'House, road, landmark',
+        'label' => 'Address', 'class' => array('form-row-wide', 'address-field'), 'priority' => 60,
+        'placeholder' => 'House, road, area (e.g. Panchlaish)',
     ));
 
     if (isset($fields['order']['order_comments'])) {
@@ -593,12 +591,14 @@ function dk_checkout_fields($fields) {
 // checkout filter says. So the order, labels and placeholders are set there too.
 function dk_address_field_setup() {
     return array(
-        'first_name' => array('priority' => 10, 'label' => 'Full name'),
-        'phone'      => array('priority' => 20, 'label' => 'Phone', 'placeholder' => '01XXXXXXXXX'),
+        // 'class' too: the script also resets each field's width from these.
+        'first_name' => array('priority' => 10, 'label' => 'Full name', 'class' => array('form-row-wide')),
+        'phone'      => array('priority' => 20, 'label' => 'Phone', 'placeholder' => '01XXXXXXXXX', 'class' => array('form-row-first')),
         'country'    => array('priority' => 35),
-        'state'      => array('priority' => 40, 'label' => 'District'),
-        'city'       => array('priority' => 50, 'label' => 'Area / thana', 'placeholder' => 'e.g. Panchlaish'),
-        'address_1'  => array('priority' => 60, 'label' => 'Address', 'placeholder' => 'House, road, landmark'),
+        'state'      => array('priority' => 40, 'label' => 'District', 'class' => array('form-row-wide', 'address-field', 'update_totals_on_change')),
+        'address_1'  => array('priority' => 60, 'label' => 'Address', 'placeholder' => 'House, road, area (e.g. Panchlaish)', 'class' => array('form-row-wide', 'address-field')),
+        // No separate area field: the area goes in Address (one field fewer; the courier still gets it).
+        'city'       => array('required' => false, 'hidden' => true),
     );
 }
 add_filter('woocommerce_default_address_fields', function($fields) {

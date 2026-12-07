@@ -19,7 +19,7 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Still to run from Day 2:** plugin + Astra updates (see `docs/day-02.md`, end).
 - **Day 5** (product page): `single-product.php` + `assets/product.css` (`.dk-pp-*`), price as the paper tag, JS in
   slider.js "PRODUCT PAGE". `docs/day-05.md`.
-- **Day 6** (cart + checkout): `[dk_cart]` rewritten (`assets/cart.css`, `.dk-ca-*`); **classic** checkout in
+- **Day 6** (cart + checkout): `[dk_cart]` rewritten (`assets/cart.css`, `.dk-ca-*`, printed by `page-cart.php`); **classic** checkout in
   `page-checkout.php` (`assets/checkout.css`, `.dk-co`), fields in `dk_checkout_fields()`; delivery by
   district (two shipping zones). bKash on Day 9: bKash's own API or a Bangladesh Bank–licensed aggregator,
   with classic-checkout support. `docs/day-06.md`.

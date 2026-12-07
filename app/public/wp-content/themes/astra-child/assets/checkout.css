@@ -4,7 +4,7 @@
    .dk-co wrapper. WooCommerce's own markup, restyled: no template
    overrides, so WooCommerce updates can't leave stale copies behind.
    Fields are set in functions.php (dk_checkout_fields): full name, phone,
-   email (optional), district, area, address, note. Delivery comes from the
+   email (optional), district, address (with the area), note. Delivery comes from the
    district (two shipping zones), so it prints as one line, not a choice.
 ============================================================ */
 
@@ -298,6 +298,9 @@
 .dk-co #order_review tr.order-total th { color: var(--dk-cream) !important; }
 .dk-co #order_review tr.order-total td { font-family: 'Playfair Display', var(--dk-bn), serif; font-size: 30px !important; color: var(--dk-amber) !important; }
 .dk-co #order_review tr.order-total td strong { font-weight: 400; }
+/* Astra colours the amount inside the total: keep it amber */
+.dk-co #order_review tr.order-total td .amount,
+.dk-co #order_review tr.order-total td bdi { color: var(--dk-amber) !important; -webkit-text-fill-color: var(--dk-amber) !important; }
 
 /* ── Payment ── */
 .dk-co #payment {
