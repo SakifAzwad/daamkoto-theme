@@ -202,13 +202,20 @@
 .dk-co .form-row .description,
 .dk-co .dk-co-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--dk-text-dim); }
 
-/* Autofill keeps the dark field (Bug 7) */
-.dk-co input:-webkit-autofill,
-.dk-co input:-webkit-autofill:hover,
-.dk-co input:-webkit-autofill:focus {
+/* Autofill keeps the dark field (Bug 7). Chrome's pale blue can't be set directly, so it's covered
+   with an inset shadow. These selectors must outrank the field rule above, whose
+   "box-shadow: none !important" otherwise removes the cover (Day 6 v7). */
+.dk-co .form-row input.input-text:-webkit-autofill,
+.dk-co .form-row input.input-text:-webkit-autofill:hover,
+.dk-co .form-row input.input-text:-webkit-autofill:focus,
+.dk-co .form-row input.input-text:autofill,
+.dk-co .form-row textarea:-webkit-autofill,
+.dk-co .form-row select:-webkit-autofill {
   -webkit-box-shadow: 0 0 0 1000px var(--dk-card) inset !important;
+  box-shadow: 0 0 0 1000px var(--dk-card) inset !important;
   -webkit-text-fill-color: var(--dk-cream) !important;
   caret-color: var(--dk-cream);
+  transition: background-color 600000s 0s, color 600000s 0s; /* Chrome's own fill never shows */
 }
 
 /* One country only: WooCommerce prints "Bangladesh" as text. Nothing to choose, so hidden. */

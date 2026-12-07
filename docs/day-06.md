@@ -89,6 +89,14 @@ Checked: checkout.css loaded after Astra-like rules (55%/40% floats, side border
   `.woocommerce-info`) stays a plain line. Checked against WooCommerce-style notice CSS (top border, blue icon, blue
   floated button).
 
+## v7
+
+- **Autofill turned the fields pale blue** with near-invisible text: checkout.css's own field rule
+  (`.dk-co .form-row input.input-text { box-shadow: none !important }`) outranked the Bug 7 autofill cover
+  (`.dk-co input:-webkit-autofill`). The cover's selectors now include `.form-row input.input-text` (0,4,1 > 0,3,1),
+  plus the standard `:autofill` and the long transition so Chrome's fill never shows. **Rule:** any later field rule
+  with `box-shadow: … !important` must stay below the autofill selectors' specificity.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).
