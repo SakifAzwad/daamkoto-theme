@@ -126,6 +126,13 @@ old page painting the stitch mid-navigation. On the site: DevTools → Network �
   (`#order_review:has(.blockOverlay)::after`); browsers without `:has()` keep the two. Checked with WooCommerce's
   two overlays in the mock.
 
+## v10
+
+- Phone hint "We call to confirm the order" removed (Sakif).
+- Found on the thank-you page: the COD **instructions** (WooCommerce → Settings → Payments → Cash on delivery) said
+  "delivered within 1–3 days inside **Dhaka** and 3–7 days outside Dhaka". They also go into the order emails.
+  Corrected with WP-CLI (`woocommerce_cod_settings` → instructions).
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).

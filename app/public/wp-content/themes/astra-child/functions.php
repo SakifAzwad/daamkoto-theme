@@ -565,7 +565,7 @@ function dk_checkout_fields($fields) {
     ));
     $b['billing_phone'] = array_merge($b['billing_phone'], array(
         'label' => 'Phone', 'required' => true, 'class' => array('form-row-first'), 'priority' => 20,
-        'placeholder' => '01XXXXXXXXX', 'description' => 'We call to confirm the order',
+        'placeholder' => '01XXXXXXXXX', 'description' => '',
     ));
     $b['billing_email'] = array_merge($b['billing_email'], array(
         'label' => 'Email', 'required' => false, 'class' => array('form-row-last'), 'priority' => 30,
