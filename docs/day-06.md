@@ -156,6 +156,15 @@ confirmation"), dummy shop phone for now, step 1 "We get your order ready".
 - `style.css`: the old ORDER CONFIRMATION rules deleted (white heading boxes, amber Playfair overview values).
 - Checked headless with stubbed orders: Chittagong (৳70, 1–3 days) at 1280px, Dhaka (৳150, "To Dhaka.") at 390px.
 
+## v12 (review of the live thank-you page)
+
+- **Bug:** COD orders showed "Paid with Cash on delivery · Nothing to pay on arrival". COD orders go straight to
+  *Processing*, which WooCommerce's `is_paid()` counts as paid. Now COD is checked first ("Pay ৳X in cash on
+  arrival"); "Paid with …" only when `get_date_paid()` is set (a gateway took the money, e.g. bKash later).
+- Your order → Delivery: "Chittagong district ৳70", so the amounts line up on the right (as on the checkout).
+- Not changed: step 2 already depends on the district (outside BD-10: "Delivery in 3–7 days · To {district}.");
+  blank email can't happen now (required), and old orders without one just skip the email sentence.
+
 ## Client
 
 - Delivery: ৳70 for the whole Chittagong district (not only the city)? Delivery days (1–3 / 3–7).

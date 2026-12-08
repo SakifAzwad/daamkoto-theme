@@ -169,7 +169,7 @@
 
 .dk-ty-row > span:first-child { color: var(--dk-text-soft); }
 .dk-ty-row > span:last-child { text-align: right; color: var(--dk-cream); }
-.dk-ty-row small { margin-left: 4px; font-size: 13px; color: var(--dk-text-dim); }
+.dk-ty-row small { margin-right: 6px; font-size: 13px; color: var(--dk-text-dim); }
 .dk-ty-row em { font-style: normal; color: var(--dk-text-dim); }
 
 .dk-ty-total { margin-top: 8px; padding-top: 18px; border-top: 1px dashed #4a453f; }

@@ -766,9 +766,11 @@ function dk_thankyou_body($order_id) {
     $local    = ($state === 'BD-10'); // Chittagong district zone
 
     $total = dk_ty_money($order, $order->get_total());
-    if ($order->get_payment_method() === 'cod' && !$order->is_paid()) {
+    // COD first: COD orders go straight to "Processing", which WooCommerce's is_paid() counts as paid.
+    // "Paid" only when a gateway really took the money (date_paid is set by payment_complete()).
+    if ($order->get_payment_method() === 'cod') {
         $pay = array('Pay ' . $total . ' in cash on arrival', 'Keep the exact amount ready if you can.');
-    } elseif ($order->is_paid()) {
+    } elseif ($order->get_date_paid()) {
         $pay = array('Paid with ' . esc_html($order->get_payment_method_title()), 'Nothing to pay on arrival.');
     } else {
         $pay = array('Payment: ' . esc_html($order->get_payment_method_title()), '');
@@ -844,7 +846,7 @@ function dk_thankyou_body($order_id) {
                 <div class="dk-ty-row"><span><?php echo esc_html($fee->get_name()); ?></span><span><?php echo wp_kses_post(dk_ty_money($order, $fee->get_total())); ?></span></div>
             <?php endforeach; ?>
             <?php if ($order->get_shipping_method()) : ?>
-                <div class="dk-ty-row"><span>Delivery</span><span><?php echo (float) $order->get_shipping_total() > 0 ? wp_kses_post(dk_ty_money($order, $order->get_shipping_total())) : 'Free'; ?> <small><?php echo esc_html($order->get_shipping_method()); ?></small></span></div>
+                <div class="dk-ty-row"><span>Delivery</span><span><small><?php echo esc_html($order->get_shipping_method()); ?></small> <?php echo (float) $order->get_shipping_total() > 0 ? wp_kses_post(dk_ty_money($order, $order->get_shipping_total())) : 'Free'; ?></span></div>
             <?php endif; ?>
             <?php if ($order->get_payment_method_title()) : ?>
                 <div class="dk-ty-row"><span>Payment</span><span><?php echo esc_html($order->get_payment_method_title()); ?></span></div>
