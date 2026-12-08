@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 9, 8 Dec 2026)
+# Handoff: starting a new chat (after Day 10, 8 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -34,7 +34,10 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   outside Git). Price options are variations (`pa_set`, `pa_length`, `pa_sleeve-inner`); **Body size** (`pa_body`, 32–54)
   and **Pant size** (`pa_pant`, S–XL) are plain attributes picked on the product page and saved on the order line. A
   variation's "Comes with a pant" box shows the pant row; Product data → **Size guide** tab holds the numbers. `docs/day-09.md`.
-- **Next:** the client sees the whole site (answers go into `docs/client-info.md`), then Day 10: bKash.
+- **Day 10** (accounts): log in / sign up, My account (theme overrides in `woocommerce/myaccount/`, wrapper
+  `page-my-account.php`, `assets/account.css`), Create an account at checkout, order status **On the way**
+  (`wc-shipped`) with its email, Track your order page (`page-track-order.php`). `docs/day-10.md`.
+- **Next:** Day 11 wishlist + live search, Day 12 her admin, bKash when her credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
 

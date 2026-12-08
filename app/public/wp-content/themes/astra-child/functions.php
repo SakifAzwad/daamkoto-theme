@@ -119,7 +119,7 @@ function dk_add_logo_bar() {
                      width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
             <?php } ?>
         </a>
-        <div class="dk-logo-cart"><?php echo dk_cart_icon(); ?></div>
+        <div class="dk-logo-cart"><?php echo dk_account_icon() . dk_cart_icon(); ?></div>
     </div>
     <?php
 }
@@ -151,7 +151,7 @@ function dk_mobile_header() {
              width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
     </a>
     <div class="dk-mobile-header-right">
-        <?php echo dk_cart_icon(); ?>
+        <?php echo dk_account_icon() . dk_cart_icon(); ?>
         <button class="dk-burger" id="dkBurger" aria-label="Menu">
             <span></span><span></span><span></span>
         </button>
@@ -162,8 +162,24 @@ function dk_mobile_header() {
         <a href="#">Sale</a>
         <a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Contact Us</a>
         <a href="<?php echo esc_url(get_permalink(get_page_by_path('about-us'))); ?>">About Us</a>
+        <?php if ($dk_track = dk_track_url()) : ?><a href="<?php echo esc_url($dk_track); ?>">Track your order</a><?php endif; ?>
+        <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>"><?php echo is_user_logged_in() ? 'My account' : 'Log in / Sign up'; ?></a>
     </nav>
     <?php
+}
+
+// Account icon (Day 10): Log in / sign up when logged out, My account when logged in.
+function dk_account_icon() {
+    $title = is_user_logged_in() ? 'My account' : 'Log in or sign up';
+    ob_start(); ?>
+    <a href="<?php echo esc_url(wc_get_page_permalink('myaccount')); ?>" class="dk-cart-icon dk-acct-icon" title="<?php echo esc_attr($title); ?>" aria-label="<?php echo esc_attr($title); ?>">
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </a>
+    <?php
+    return ob_get_clean();
 }
 
 // Cart icon HTML with live count
@@ -589,17 +605,25 @@ function dk_line_meta($variation, $body = '', $pant = '') {
 }
 
 // No adding to the cart without the sizes (the page's button already waits for them).
-add_filter('woocommerce_add_to_cart_validation', function ($passed, $product_id, $qty, $variation_id = 0) {
+add_filter('woocommerce_add_to_cart_validation', function ($passed, $product_id, $qty, $variation_id = 0, $variations = array(), $item_data = array()) {
     if (!$passed) return $passed;
     foreach (dk_pick_terms($product_id) as $pick => $terms) {
         if ($pick === 'pant' && !dk_needs_pant($variation_id)) continue;
+        if (!empty($item_data['dk_' . $pick])) continue; // "Order again" brings the sizes along
         if (dk_posted_pick($pick, $terms) === '') {
             wc_add_notice($pick === 'body' ? 'Pick your body size.' : 'Pick your pant size.', 'error');
             return false;
         }
     }
     return $passed;
-}, 10, 4);
+}, 10, 6);
+
+// "Order again" (My account, delivered orders): the same body and pant sizes.
+add_filter('woocommerce_order_again_cart_item_data', function ($data, $item) {
+    if ($v = $item->get_meta('Body size')) $data['dk_body'] = $v;
+    if ($v = $item->get_meta('Pant size')) $data['dk_pant'] = $v;
+    return $data;
+}, 10, 2);
 
 // The picks ride with the cart item (a different size is a different line).
 add_filter('woocommerce_add_cart_item_data', function ($data, $product_id, $variation_id) {
@@ -663,6 +687,374 @@ add_action('woocommerce_admin_process_product_object', function ($product) {
     }
 });
 
+
+/* ============================================================
+   ACCOUNTS + ORDER TRACKING (Day 10)
+   My account page: page-my-account.php wraps [woocommerce_my_account] in .dk-ac
+   (assets/account.css); its parts are theme overrides in woocommerce/myaccount/
+   (form-login, my-account, navigation, dashboard, orders, view-order, my-address).
+   Sign up: name, phone, email, password; past guest orders with that email join the
+   account. Guest checkout stays, with a "Create an account" tick.
+   Order status "On the way" (wc-shipped) between Processing and Completed, with its
+   email (WooCommerce → Settings → Emails → Order on the way). The stitched road
+   (Order placed → On the way → Delivered) is dk_order_road(). Track your order:
+   page-track-order.php (order number + phone, no login). Settings and the Track page:
+   scripts/day10-accounts.php.
+============================================================ */
+
+// Styles: My account and Track your order.
+add_action('wp_enqueue_scripts', function () {
+    if (!is_account_page() && !is_page('track-order')) return;
+    wp_enqueue_style(
+        'dk-account',
+        get_stylesheet_directory_uri() . '/assets/account.css',
+        array('dk-site'),
+        filemtime(get_stylesheet_directory() . '/assets/account.css')
+    );
+});
+
+// The Track your order page, or '' when it doesn't exist. With an order: its number filled in.
+function dk_track_url($order = null) {
+    $p = get_page_by_path('track-order');
+    if (!$p || $p->post_status !== 'publish') return '';
+    $url = get_permalink($p);
+    return $order ? add_query_arg('order', $order->get_order_number(), $url) : $url;
+}
+
+// ── Menu: Overview · Orders · Address · Details · Log out (no Downloads, nothing to download).
+add_filter('woocommerce_account_menu_items', function ($items) {
+    $out = array();
+    $names = array(
+        'dashboard'       => 'Overview',
+        'orders'          => 'Orders',
+        'edit-address'    => 'Address',
+        'edit-account'    => 'Details',
+        'customer-logout' => 'Log out',
+    );
+    foreach ($names as $key => $label) {
+        if (isset($items[$key])) $out[$key] = $label;
+    }
+    // Anything a plugin adds (e.g. a wishlist) goes before Log out.
+    foreach ($items as $key => $label) {
+        if (!isset($out[$key]) && $key !== 'downloads' && $key !== 'payment-methods') {
+            $logout = isset($out['customer-logout']) ? $out['customer-logout'] : null;
+            unset($out['customer-logout']);
+            $out[$key] = $label;
+            if ($logout) $out['customer-logout'] = $logout;
+        }
+    }
+    return $out;
+}, 20);
+
+// Log out without the "Are you sure?" page.
+add_action('template_redirect', function () {
+    if (is_account_page() && isset($GLOBALS['wp']->query_vars['customer-logout'])) {
+        wp_safe_redirect(str_replace('&amp;', '&', wp_logout_url(wc_get_page_permalink('myaccount'))));
+        exit;
+    }
+});
+
+add_filter('woocommerce_my_account_edit_address_title', function () { return 'Delivery address'; });
+
+// ── Sign up: full name and phone besides email and password (form-login.php).
+// Only the My account form: checkout makes accounts from its own fields.
+add_action('woocommerce_register_post', function ($username, $email, $errors) {
+    if (!isset($_POST['register'])) return; // phpcs:ignore WordPress.Security.NonceVerification
+    $name  = isset($_POST['dk_name']) ? trim(sanitize_text_field(wp_unslash($_POST['dk_name']))) : ''; // phpcs:ignore
+    $phone = isset($_POST['dk_phone']) ? dk_bd_phone(wp_unslash($_POST['dk_phone'])) : ''; // phpcs:ignore
+    $pass  = isset($_POST['password']) ? (string) wp_unslash($_POST['password']) : ''; // phpcs:ignore
+    if ($name === '') $errors->add('dk_name', 'Enter your full name.');
+    if (!preg_match('/^01[3-9]\d{8}$/', $phone)) $errors->add('dk_phone', 'Enter a Bangladeshi mobile number, like 01712345678.');
+    if (strlen($pass) < 8) $errors->add('dk_password', 'Use a password of at least 8 characters.');
+}, 10, 3);
+
+add_action('woocommerce_created_customer', function ($customer_id) {
+    // phpcs:disable WordPress.Security.NonceVerification
+    if (isset($_POST['register'], $_POST['dk_name'])) {
+        $name     = trim(sanitize_text_field(wp_unslash($_POST['dk_name'])));
+        $phone    = isset($_POST['dk_phone']) ? dk_bd_phone(wp_unslash($_POST['dk_phone'])) : '';
+        $customer = new WC_Customer($customer_id);
+        $customer->set_first_name($name);
+        $customer->set_display_name($name);
+        $customer->set_billing_first_name($name);
+        $customer->set_billing_phone($phone);
+        $customer->set_billing_email($customer->get_email());
+        $customer->set_billing_country('BD');
+        $customer->save();
+    }
+    // phpcs:enable
+    // Orders placed as a guest with the same email now show in the account.
+    if (function_exists('wc_update_new_customer_past_orders')) {
+        wc_update_new_customer_past_orders($customer_id);
+    }
+});
+
+// Passwords: at least 8 characters (checked above); WooCommerce's meter only blocks very weak ones.
+add_filter('woocommerce_min_password_strength', function () { return 1; });
+
+// Words on the account pages and the checkout's account box.
+add_filter('gettext', function ($t, $text, $domain) {
+    if ($domain !== 'woocommerce') return $t;
+    switch ($text) {
+        case 'Create an account?':                     return 'Create an account: see your orders and check out faster next time';
+        case 'Create account password':                return 'Choose a password';
+        case 'Lost your password? Please enter your username or email address. You will receive a link to create a new password via email.':
+            return 'Enter the email you signed up with. We’ll send you a link to choose a new password.';
+        case 'Username or email':                      return 'Email';
+        case 'Reset password':                         return 'Send the link';
+        case 'Display name':                           return 'Your name';
+        case 'Password change (leave blank to leave unchanged)': return 'Change password';
+        case 'Current password (leave blank to leave unchanged)': return 'Current password';
+        case 'New password (leave blank to leave unchanged)':     return 'New password';
+        case 'Confirm new password':                   return 'New password again';
+        // "Completed" means delivered here: WooCommerce's completed-order email, in those words.
+        case 'Your order from {site_title} is on its way!': return 'Your order #{order_number} has been delivered';
+        case 'Good things are heading your way!':      return 'Delivered. Thank you!';
+        case 'We have finished processing your order.': return 'Your order has been delivered. We hope you love it.';
+    }
+    return $t;
+}, 10, 3);
+
+// My account → Details: one "Full name" (account.css hides last and display name), saved as both.
+add_filter('woocommerce_save_account_details_required_fields', function ($fields) {
+    unset($fields['account_last_name'], $fields['account_display_name']);
+    return $fields;
+});
+add_action('woocommerce_save_account_details', function ($user_id) {
+    $name = isset($_POST['account_first_name']) ? trim(sanitize_text_field(wp_unslash($_POST['account_first_name']))) : ''; // phpcs:ignore
+    if ($name !== '') {
+        wp_update_user(array('ID' => $user_id, 'display_name' => $name, 'last_name' => ''));
+    }
+});
+add_filter('gettext', function ($t, $text, $domain) {
+    if ($domain === 'woocommerce' && $text === 'First name' && function_exists('is_account_page') && is_account_page()) return 'Full name';
+    return $t;
+}, 10, 3);
+
+// My account → Address: the checkout's fields only (Full name, Phone, District, Address).
+// woocommerce_billing_fields: both the form and its check on saving read it. The email is the
+// account's own (Details).
+add_filter('woocommerce_billing_fields', function ($fields) {
+    if (!function_exists('is_account_page') || !is_account_page()) return $fields;
+    foreach (array('billing_last_name', 'billing_company', 'billing_address_2', 'billing_city', 'billing_postcode', 'billing_email') as $k) {
+        unset($fields[$k]);
+    }
+    if (isset($fields['billing_first_name'])) $fields['billing_first_name']['label'] = 'Full name';
+    if (isset($fields['billing_phone'])) {
+        $fields['billing_phone']['required']    = true;
+        $fields['billing_phone']['label']       = 'Phone';
+        $fields['billing_phone']['placeholder'] = '01XXXXXXXXX';
+    }
+    return $fields;
+}, 20);
+add_action('woocommerce_after_save_address_validation', function ($user_id, $load_address, $address, $customer) {
+    if ($load_address !== 'billing' || !$customer) return;
+    $phone = dk_bd_phone($customer->get_billing_phone());
+    if (!preg_match('/^01[3-9]\d{8}$/', $phone)) {
+        wc_add_notice('Enter a Bangladeshi mobile number, like 01712345678.', 'error');
+    } else {
+        $customer->set_billing_phone($phone); // saved as 01XXXXXXXXX
+    }
+}, 10, 4);
+
+// ── Order status "On the way": Processing → On the way → Completed (delivered).
+add_filter('woocommerce_register_shop_order_post_statuses', function ($statuses) {
+    $statuses['wc-shipped'] = array(
+        'label'                     => 'On the way',
+        'public'                    => false,
+        'exclude_from_search'       => false,
+        'show_in_admin_all_list'    => true,
+        'show_in_admin_status_list' => true,
+        /* translators: %s: number of orders */
+        'label_count'               => _n_noop('On the way <span class="count">(%s)</span>', 'On the way <span class="count">(%s)</span>'),
+    );
+    return $statuses;
+});
+add_filter('wc_order_statuses', function ($statuses) {
+    $out = array();
+    foreach ($statuses as $key => $label) {
+        $out[$key] = $label;
+        if ($key === 'wc-processing') $out['wc-shipped'] = 'On the way';
+    }
+    return $out;
+});
+// Counted like Processing: in reports, and paid when the payment was taken.
+add_filter('woocommerce_order_is_paid_statuses', function ($s) { $s[] = 'shipped'; return $s; });
+add_filter('woocommerce_reports_order_statuses', function ($s) {
+    if (is_array($s) && in_array('processing', $s, true)) $s[] = 'shipped';
+    return $s;
+});
+// When it left: the road's date.
+add_action('woocommerce_order_status_shipped', function ($order_id, $order) {
+    if ($order && !$order->get_meta('_dk_shipped_at')) {
+        $order->update_meta_data('_dk_shipped_at', time());
+        $order->save_meta_data();
+    }
+}, 10, 2);
+
+// Orders list in wp-admin: "Change status to On the way" (bulk), a button per row, a colour.
+foreach (array('bulk_actions-edit-shop_order', 'bulk_actions-woocommerce_page_wc-orders') as $dk_hook) {
+    add_filter($dk_hook, function ($actions) {
+        $out = array();
+        foreach ($actions as $key => $label) {
+            $out[$key] = $label;
+            if ($key === 'mark_processing') $out['mark_shipped'] = 'Change status to On the way';
+        }
+        if (!isset($out['mark_shipped'])) $out['mark_shipped'] = 'Change status to On the way';
+        return $out;
+    }, 20);
+}
+add_filter('woocommerce_admin_order_actions', function ($actions, $order) {
+    $mark = function ($status) use ($order) {
+        return wp_nonce_url(admin_url('admin-ajax.php?action=woocommerce_mark_order_status&status=' . $status . '&order_id=' . $order->get_id()), 'woocommerce-mark-order-status');
+    };
+    if ($order->has_status(array('pending', 'on-hold', 'processing'))) {
+        $actions = array('shipped' => array('url' => $mark('shipped'), 'name' => 'On the way', 'action' => 'shipped')) + $actions;
+    }
+    if ($order->has_status('shipped')) {
+        $actions['complete'] = array('url' => $mark('completed'), 'name' => 'Delivered (complete)', 'action' => 'complete');
+    }
+    return $actions;
+}, 10, 2);
+add_action('admin_head', function () {
+    echo '<style>.order-status.status-shipped{background:#f3e3c3;color:#7a4b06}'
+        . '.wc-action-button-shipped::after{font-family:dashicons!important;content:"\f319"!important}</style>';
+});
+
+// The "On the way" email to the customer (WooCommerce → Settings → Emails).
+add_filter('woocommerce_email_actions', function ($actions) {
+    $actions[] = 'woocommerce_order_status_shipped';
+    return $actions;
+});
+add_filter('woocommerce_email_classes', function ($emails) {
+    if (!class_exists('DK_Email_On_The_Way')) {
+        class DK_Email_On_The_Way extends WC_Email {
+            public function __construct() {
+                $this->id             = 'dk_on_the_way';
+                $this->customer_email = true;
+                $this->title          = 'Order on the way';
+                $this->description    = 'Sent to the customer when an order is set to "On the way".';
+                $this->template_html  = 'emails/customer-on-the-way.php';
+                $this->template_plain = 'emails/plain/customer-on-the-way.php';
+                $this->template_base  = get_stylesheet_directory() . '/woocommerce/';
+                $this->placeholders   = array('{order_date}' => '', '{order_number}' => '');
+                add_action('woocommerce_order_status_shipped_notification', array($this, 'trigger'), 10, 2);
+                parent::__construct();
+            }
+            public function get_default_subject() { return 'Your order #{order_number} is on the way'; }
+            public function get_default_heading() { return 'Your order is on the way'; }
+            public function get_default_additional_content() { return ''; }
+            public function trigger($order_id, $order = false) {
+                $this->setup_locale();
+                if ($order_id && !is_a($order, 'WC_Order')) $order = wc_get_order($order_id);
+                if (is_a($order, 'WC_Order')) {
+                    $this->object                         = $order;
+                    $this->recipient                      = $order->get_billing_email();
+                    $this->placeholders['{order_date}']   = wc_format_datetime($order->get_date_created());
+                    $this->placeholders['{order_number}'] = $order->get_order_number();
+                }
+                if ($this->is_enabled() && $this->get_recipient()) {
+                    $this->send($this->get_recipient(), $this->get_subject(), $this->get_content(), $this->get_headers(), $this->get_attachments());
+                }
+                $this->restore_locale();
+            }
+            private function args($plain) {
+                return array(
+                    'order'              => $this->object,
+                    'email_heading'      => $this->get_heading(),
+                    'additional_content' => $this->get_additional_content(),
+                    'sent_to_admin'      => false,
+                    'plain_text'         => $plain,
+                    'email'              => $this,
+                );
+            }
+            public function get_content_html() { return wc_get_template_html($this->template_html, $this->args(false), '', $this->template_base); }
+            public function get_content_plain() { return wc_get_template_html($this->template_plain, $this->args(true), '', $this->template_base); }
+        }
+    }
+    $emails['DK_Email_On_The_Way'] = new DK_Email_On_The_Way();
+    return $emails;
+});
+
+// ── The stitched road. Step 1 placed, 2 on the way, 3 delivered; 0 = cancelled, refunded or failed.
+function dk_order_step($order) {
+    switch ($order->get_status()) {
+        case 'shipped':   return 2;
+        case 'completed': return 3;
+        case 'cancelled':
+        case 'refunded':
+        case 'failed':    return 0;
+    }
+    return 1;
+}
+
+// Where the order is, in words: [eyebrow, one line].
+function dk_order_words($order) {
+    $d = function ($dt, $f = 'j F') { return $dt ? wc_format_datetime($dt, $f) : ''; };
+    switch (dk_order_step($order)) {
+        case 0:
+            $names = array('cancelled' => 'Cancelled', 'refunded' => 'Refunded', 'failed' => 'Payment failed');
+            return array($names[$order->get_status()] ?? 'Cancelled', 'This order won’t be delivered. Questions? Message us with its number.');
+        case 2:
+            $at = $order->get_meta('_dk_shipped_at');
+            return array('On the way', $at ? 'Handed to the courier on ' . wp_date('j F', (int) $at) . '.' : 'With the courier.');
+        case 3:
+            return array('Delivered', 'Delivered on ' . $d($order->get_date_completed() ?: $order->get_date_modified()) . '. Thank you!');
+    }
+    return array('Getting it ready', 'We’re packing your order. It goes to the courier next.');
+}
+
+function dk_order_road($order) {
+    $step = dk_order_step($order);
+    if (!$step) return '';
+    $short = function ($dt) { return $dt ? wc_format_datetime($dt, 'j M') : ''; };
+    $at    = $order->get_meta('_dk_shipped_at');
+    $stops = array(
+        array('Order placed', $step > 1 ? $short($order->get_date_created()) : 'We’re getting it ready'),
+        array('On the way', $step === 2 ? ($at ? 'With the courier, ' . wp_date('j M', (int) $at) : 'With the courier') : ($step > 2 && $at ? wp_date('j M', (int) $at) : '')),
+        array('Delivered', $step === 3 ? $short($order->get_date_completed() ?: $order->get_date_modified()) : ''),
+    );
+    $out = '<div class="dk-ac-road" data-step="' . $step . '" role="list" aria-label="Order progress">';
+    foreach ($stops as $i => $s) {
+        $n     = $i + 1;
+        $class = $n < $step || $step === 3 ? 'done' : ($n === $step ? 'now' : '');
+        $out  .= '<div class="dk-ac-stop ' . $class . '" role="listitem"' . ($n === $step ? ' aria-current="step"' : '') . '><b>' . esc_html($s[0]) . '</b>' . esc_html($s[1]) . '</div>';
+    }
+    return $out . '</div>';
+}
+
+// The order card: status, number tag, road, the pieces. Overview and Track your order.
+function dk_order_card($order, $link = '') {
+    list($eyebrow, $line) = dk_order_words($order);
+    $items = array();
+    $thumbs = '';
+    foreach ($order->get_items() as $item) {
+        $product = $item->get_product();
+        $parent  = ($product && $product->is_type('variation')) ? wc_get_product($product->get_parent_id()) : $product;
+        $meta    = dk_line_meta(($product && $product->is_type('variation')) ? $product->get_variation_attributes() : array(),
+            (string) $item->get_meta('Body size'), (string) $item->get_meta('Pant size'));
+        $items[] = ($parent ? $parent->get_name() : $item->get_name()) . ($meta ? ' · ' . implode(' · ', $meta) : '') . ($item->get_quantity() > 1 ? ' × ' . $item->get_quantity() : '');
+        if (count($items) <= 3) $thumbs .= $product ? $product->get_image('thumbnail') : '';
+    }
+    ob_start(); ?>
+    <div class="dk-ac-card dk-ac-ordercard">
+        <div class="dk-ac-cardhead">
+            <div>
+                <div class="dk-ac-eyebrow<?php echo dk_order_step($order) ? '' : ' is-off'; ?>"><?php echo esc_html($eyebrow); ?></div>
+                <p class="dk-ac-meta"><?php echo esc_html($line); ?></p>
+            </div>
+            <span class="dk-ac-tag"><small>Order</small><b>#<?php echo esc_html($order->get_order_number()); ?></b></span>
+        </div>
+        <?php echo dk_order_road($order); // escaped inside ?>
+        <div class="dk-ac-items">
+            <span class="dk-ac-thumbs"><?php echo $thumbs; // phpcs:ignore ?></span>
+            <span class="dk-ac-lines"><?php echo implode('<br>', array_map('esc_html', $items)); ?></span>
+            <?php if ($link) : ?><a class="dk-ac-link" href="<?php echo esc_url($link); ?>">View order</a><?php endif; ?>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
+}
 
 /* ============================================================
    CART + CHECKOUT (Day 6)
@@ -937,7 +1329,7 @@ function dk_thankyou_body($order_id) {
 
             <div class="dk-ty-actions">
                 <a class="dk-ty-btn" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Continue shopping</a>
-                <span class="dk-ty-help">Questions? <a href="<?php echo esc_url($c['tel']); ?>">Call</a> or <a href="<?php echo esc_url($c['whatsapp']); ?>" target="_blank" rel="noopener">WhatsApp</a> us</span>
+                <span class="dk-ty-help"><?php if ($dk_track = dk_track_url($order)) : ?><a href="<?php echo esc_url($dk_track); ?>">Track this order</a> any time. <?php endif; ?>Questions? <a href="<?php echo esc_url($c['tel']); ?>">Call</a> or <a href="<?php echo esc_url($c['whatsapp']); ?>" target="_blank" rel="noopener">WhatsApp</a> us</span>
             </div>
         </div>
 

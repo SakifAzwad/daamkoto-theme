@@ -439,3 +439,9 @@
   .dk-co .form-row-first,
   .dk-co .form-row-last { grid-column: 1; }
 }
+
+/* ── Create an account (Day 10): its own block under the address, a stitched line above ── */
+.dk-co .woocommerce-account-fields { margin-top: 18px; padding-top: 16px; border-top: 1px dashed #4a453f; }
+.dk-co .woocommerce-account-fields p.create-account { margin: 0 0 12px !important; }
+.dk-co .woocommerce-account-fields p.create-account label { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dk-text-soft); cursor: pointer; }
+.dk-co .woocommerce-account-fields input#createaccount { width: 16px; height: 16px; margin: 0; accent-color: var(--dk-amber); }

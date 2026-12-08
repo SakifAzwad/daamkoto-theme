@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 9, 8 Dec 2026).
+delivered (last: Day 10, 8 Dec 2026).
 
 ## Settled
 
@@ -32,12 +32,19 @@ comes first.
 | 7 ✅ | **About** (500+ customers, real facts) **+ Contact** (no form, details placeholders) | — |
 | 8 ✅ | **Policy pages**: one template (side menu, Questions box, Last updated), text rewritten with marked placeholders (`scripts/day08-policies.php`); `docs/client-info.md` started; thank-you page was done in Day 6 v11 | — |
 | 9 ✅ | **First real products** (8): price options as variations (Set / Length / Sleeve inner), Body size 32–54 and Pant size S–XL picked on the product page and saved on the order, per-product size guide, `scripts/day09-products.php` | — |
+| 10 ✅ | **Accounts + order tracking:** log in / sign up (name, phone, email, password), past guest orders join, My account (overview, orders, one order with Order again, address, details), Create an account at checkout, status **On the way** + its email, Track your order page (number + phone) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
-| 10 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |
-| 11 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text (Customizer), Shop Manager login, WP Mail SMTP, My Account, 404, search | — |
-| 12 | **Real content swap:** the rest of her products (same setup as Day 9), copy, contact details, reviews, packaging photo | Client content |
-| 13 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console | Domain + hosting |
-| 14 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
+| 11 | **Wishlist + live search** (heart on cards and product page, wishlist in My account; search with suggestions) | — |
+| 12 | **Her admin:** her own "Add a product" screen (name, category, photos, text, options with prices, sizes, size guide → the Day 9 setup behind it), Shop Manager login with a trimmed menu, a 3-button dashboard (Add a product · Orders · My products); orders on the Woo phone app | — |
+| 13 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
+| 14 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails (WooCommerce 11 has its own), invoice / packing slip to print, Facebook Pixel + product catalog for FB/Instagram | — |
+| 15 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text, WP Mail SMTP, 404, Sale page | — |
+| 16 | **Real content swap:** the rest of her products (same setup as Day 9), copy, contact details, reviews, packaging photo | Client content |
+| 17 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console, Woo app connected | Domain + hosting |
+| 18 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
+
+Order agreed 8 Dec 2026 (Sakif wants every feature a modern shop has): accounts → wishlist + search → her
+admin → bKash as soon as the credentials come → extras → handover-proofing → content → launch.
 
 ## Optional (offer to the client, priced separately or after launch)
 

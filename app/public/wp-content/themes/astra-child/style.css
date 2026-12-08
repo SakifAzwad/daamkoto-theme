@@ -949,51 +949,6 @@ p.demo_store {
 }
 
 /* ============================================================
-   MY ACCOUNT PAGE
-============================================================ */
-.woocommerce-account .woocommerce {
-  padding: 48px 60px !important;
-  display: grid !important;
-  grid-template-columns: 220px 1fr !important;
-  gap: 40px !important;
-}
-
-.woocommerce-MyAccount-navigation ul {
-  list-style: none !important;
-  padding: 0 !important;
-  border: 1px solid var(--dk-border) !important;
-}
-
-.woocommerce-MyAccount-navigation ul li a {
-  display: block !important;
-  padding: 12px 16px !important;
-  color: var(--dk-text) !important;
-  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
-  font-size: 12px !important;
-  letter-spacing: 0.06em !important;
-  border-bottom: 1px solid var(--dk-border) !important;
-  transition: all 0.2s !important;
-}
-
-.woocommerce-MyAccount-navigation ul li a:hover,
-.woocommerce-MyAccount-navigation ul li.is-active a {
-  background: var(--dk-card) !important;
-  color: var(--dk-amber) !important;
-  padding-left: 20px !important;
-}
-
-.woocommerce-MyAccount-content {
-  color: var(--dk-text) !important;
-  font-family: 'DM Sans', var(--dk-bn), sans-serif !important;
-}
-
-.woocommerce-MyAccount-content p {
-  font-size: 13px !important;
-  line-height: 1.8 !important;
-  margin-bottom: 16px !important;
-}
-
-/* ============================================================
    HOMEPAGE POLISH FIXES
 ============================================================ */
 

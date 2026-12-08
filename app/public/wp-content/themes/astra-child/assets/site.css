@@ -39,6 +39,7 @@ body .dk-announcement-bar {
   .dk-logo-cart {
     display: flex;
     align-items: center;
+    gap: 14px; /* account + bag (Day 10) */
     position: absolute;
     right: 48px;
     top: 50%;

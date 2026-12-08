@@ -36,6 +36,7 @@
             <ul class="dk-footer-links">
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('delivery-policy'))); ?>">Delivery policy</a></li>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('return-exchange-policy'))); ?>">Return policy</a></li>
+                <?php if ($dk_track = dk_track_url()) : ?><li><a href="<?php echo esc_url($dk_track); ?>">Track your order</a></li><?php endif; ?>
                 <li><a href="<?php echo esc_url(get_permalink(get_page_by_path('contact-us'))); ?>">Contact us</a></li>
             </ul>
         </div>
