@@ -1,0 +1,293 @@
+/* ============================================================
+   DAAM KOTO — ABOUT US (assets/about.css), Day 7
+   page-about-us.php, loaded on that page only. Fresh .dk-ab-* classes;
+   the old .dk-about-* rules are gone from style.css.
+   Reused from the rest of the site: shop-style crumbs and title, the paper
+   hang tag (home hero, "Every order is a gift"), the stitched seam.
+============================================================ */
+
+.dk-ab {
+  --dk-ab-pad: clamp(18px, 5vw, 66px);
+  --dk-ab-seam: #4a453f;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--dk-ab-pad);
+  background: var(--dk-black);
+  color: var(--dk-cream);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+  overflow: hidden;
+}
+
+.dk-ab a,
+.dk-ab a:visited {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none !important;
+}
+
+.dk-ab ul,
+.dk-ab ol { list-style: none; margin: 0; padding: 0; }
+.dk-ab li { margin: 0; }
+
+.dk-ab-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--dk-amber);
+  margin-bottom: 8px;
+}
+
+.dk-ab .dk-ab-h,
+.dk-ab .dk-ab-title {
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--dk-cream) !important;
+  padding: 0 !important;
+}
+
+.dk-ab .dk-ab-h { font-size: clamp(26px, 3vw, 34px) !important; line-height: 1.15 !important; margin: 0 0 22px !important; }
+
+/* ── Head: crumbs, title, lead; the brand's question on a hang tag ── */
+.dk-ab-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px clamp(24px, 4vw, 60px);
+  align-items: center;
+  padding: clamp(28px, 4vw, 48px) 0 clamp(36px, 5vw, 60px);
+  border-bottom: 1px solid var(--dk-border);
+}
+
+.dk-ab-crumbs { display: flex; flex-wrap: wrap; font-size: 13px; color: var(--dk-text-dim); margin-bottom: 14px; }
+.dk-ab-crumbs span[aria-hidden] { margin: 0 8px; }
+.dk-ab .dk-ab-crumbs a:hover { color: var(--dk-cream); }
+
+.dk-ab .dk-ab-title { font-size: clamp(34px, 4.4vw, 54px) !important; line-height: 1.08 !important; margin: 0 !important; }
+
+.dk-ab-lead {
+  max-width: 560px;
+  margin: 18px 0 0 !important;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--dk-text-soft);
+}
+
+.dk-ab-hang { display: flex; justify-content: center; }
+
+/* ── The hang tag (same shape as the home page's) ── */
+.dk-ab-tag {
+  position: relative;
+  display: block;
+  padding: 40px 24px 24px;
+  background: var(--dk-cream);
+  color: var(--dk-black);
+  clip-path: polygon(14% 0, 86% 0, 100% 9%, 100% 100%, 0 100%, 0 9%);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .35));
+}
+
+.dk-ab-tag::before { /* punched hole */
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--dk-black);
+  box-shadow: 0 0 0 2px var(--dk-amber);
+}
+
+.dk-ab-tag-bn { display: block; font-family: var(--dk-bn), serif; font-size: 15px; color: #7a5a20; }
+
+.dk-ab-tag-title {
+  display: block;
+  margin: 6px 0 12px;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--dk-black);
+}
+
+.dk-ab-tag-desc {
+  display: block;
+  padding-top: 12px;
+  border-top: 1px dashed #b9ad9c;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3b342c;
+}
+
+.dk-ab-swing { /* the tag and its string swing together */
+  position: relative;
+  padding-top: 56px;
+  transform: rotate(-4deg);
+  transform-origin: 50% 0;
+  transition: transform .6s ease;
+}
+
+.dk-ab-swing:hover { transform: rotate(-1deg); }
+
+.dk-ab-swing::before { /* string, down to the hole */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  height: 76px;
+  border-left: 1px solid #8a7a60;
+}
+
+.dk-ab-tag-hero { width: 230px; text-align: center; }
+
+.dk-ab-tag-hero .dk-ab-tag-bn { font-size: 40px; line-height: 1.25; color: var(--dk-black); }
+.dk-ab-tag-hero .dk-ab-tag-desc { margin-top: 10px; font-size: 14px; font-weight: 500; }
+
+/* ── Story: photo + the timeline along a stitched seam ── */
+.dk-ab-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(48px, 7vw, 96px) 0;
+}
+
+.dk-ab-photo { padding: 8px; border: 1px dashed #6b5a44; }
+.dk-ab-photo img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 15 / 16; object-fit: cover; }
+
+.dk-ab-steps li { position: relative; display: flex; gap: 18px; padding: 0 0 26px; }
+.dk-ab-steps li:last-child { padding-bottom: 0; }
+.dk-ab-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 36px;
+  top: 14px;
+  bottom: -2px;
+  border-left: 1px dashed var(--dk-ab-seam);
+}
+
+.dk-ab-when {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 72px;
+  height: 26px;
+  background: var(--dk-black);
+  text-align: center;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--dk-amber);
+}
+
+.dk-ab-what { font-size: 17px; line-height: 1.5; color: var(--dk-cream); padding-top: 1px; }
+.dk-ab-what small { display: block; margin-top: 4px; font-size: 14px; color: var(--dk-text-dim); }
+
+/* ── Values: four hang tags ── */
+.dk-ab-values { padding: 0 0 clamp(56px, 7vw, 96px); }
+
+.dk-ab-tags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  padding-top: 34px !important;
+  background: repeating-linear-gradient(90deg, var(--dk-amber) 0 10px, transparent 10px 18px) top / 100% 1px no-repeat;
+}
+
+.dk-ab-tags li { position: relative; padding-top: 30px; }
+.dk-ab-tags li::before { /* string from the seam to the hole */
+  content: "";
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  height: 84px;
+  border-left: 1px solid #8a7a60;
+}
+
+.dk-ab-tags .dk-ab-tag { height: 100%; box-sizing: border-box; transform-origin: 50% -30px; transition: transform .4s ease; }
+.dk-ab-tags li:nth-child(1) .dk-ab-tag { transform: rotate(-2deg); }
+.dk-ab-tags li:nth-child(2) .dk-ab-tag { transform: rotate(1.5deg); }
+.dk-ab-tags li:nth-child(3) .dk-ab-tag { transform: rotate(-1deg); }
+.dk-ab-tags li:nth-child(4) .dk-ab-tag { transform: rotate(2deg); }
+.dk-ab-tags li:hover .dk-ab-tag { transform: rotate(0deg); }
+
+/* ── Numbers between stitched seams ── */
+.dk-ab-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 calc(-1 * var(--dk-ab-pad)) !important;
+  border-top: 1px dashed var(--dk-ab-seam);
+  border-bottom: 1px dashed var(--dk-ab-seam);
+}
+
+.dk-ab-stats li { padding: clamp(24px, 3vw, 38px) 12px; text-align: center; }
+.dk-ab-stats li + li { border-left: 1px dashed var(--dk-ab-seam); }
+
+.dk-ab-num {
+  display: block;
+  font-family: 'Playfair Display', var(--dk-bn), serif;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.1;
+  color: var(--dk-amber);
+  font-variant-numeric: lining-nums;
+}
+
+.dk-ab-label { display: block; margin-top: 6px; font-size: 13px; color: var(--dk-text-dim); }
+
+/* ── End ── */
+.dk-ab-end { padding: clamp(56px, 7vw, 96px) 0; text-align: center; }
+.dk-ab .dk-ab-end .dk-ab-h { margin-bottom: 10px !important; }
+.dk-ab-end p { margin: 0 auto 26px !important; max-width: 520px; font-size: 16px; line-height: 1.6; color: var(--dk-text-soft); }
+
+.dk-ab-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 26px; }
+
+.dk-ab a.dk-ab-btn,
+.dk-ab a.dk-ab-btn:visited {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--dk-amber);
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black);
+  font: 600 14px 'DM Sans', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+
+.dk-ab a.dk-ab-btn:hover { background: #e6a640; }
+
+.dk-ab a.dk-ab-link { font-size: 15px; color: var(--dk-text-soft); border-bottom: 1px solid var(--dk-amber); }
+.dk-ab a.dk-ab-link:hover { color: var(--dk-amber); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-ab-tags .dk-ab-tag,
+  .dk-ab-swing { transition: none; }
+}
+
+/* ── Tablet + phone ── */
+@media (max-width: 900px) {
+  .dk-ab-head,
+  .dk-ab-story { grid-template-columns: 1fr; }
+  .dk-ab-hang { justify-content: flex-start; padding-left: 12px; }
+  /* two rows: no seam and strings, just the tags */
+  .dk-ab-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0 !important; background: none; }
+  .dk-ab-tags li { padding-top: 0; }
+  .dk-ab-tags li::before { display: none; }
+  .dk-ab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dk-ab-stats li:nth-child(3) { border-left: 0; }
+  .dk-ab-stats li:nth-child(n+3) { border-top: 1px dashed var(--dk-ab-seam); }
+}
+
+@media (max-width: 520px) {
+  .dk-ab-lead { font-size: 16px; }
+  .dk-ab-tags { gap: 12px; }
+  .dk-ab-tag { padding: 36px 14px 18px; }
+  .dk-ab-tag-title { font-size: 18px; }
+  .dk-ab-tag-desc { font-size: 13px; }
+  .dk-ab-what { font-size: 16px; }
+  .dk-ab-when { flex-basis: 60px; font-size: 16px; }
+  .dk-ab-steps li:not(:last-child)::before { left: 30px; }
+}

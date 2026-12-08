@@ -550,6 +550,9 @@ add_action('wp_enqueue_scripts', function() {
     if (is_checkout()) { // the thank-you page too: page-checkout.php wraps both
         wp_enqueue_style('dk-checkout', get_stylesheet_directory_uri() . '/assets/checkout.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/checkout.css'));
     }
+    if (is_page('about-us')) {
+        wp_enqueue_style('dk-about', get_stylesheet_directory_uri() . '/assets/about.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/about.css'));
+    }
     if (is_wc_endpoint_url('order-received')) {
         wp_enqueue_style('dk-thankyou', get_stylesheet_directory_uri() . '/assets/thankyou.css', array('dk-checkout'), filemtime(get_stylesheet_directory() . '/assets/thankyou.css'));
     }

@@ -1,102 +1,111 @@
 <?php
 /**
- * Daam Koto — About Us  (slug: about-us)
- * Placeholder copy — swap real brand content later.
+ * Daam Koto — About us (slug: about-us). Day 7. Styles: assets/about.css (.dk-ab-*)
+ *
+ * The facts are the client's (checked 8 Dec 2026): started 2020 with one sewing machine in a
+ * Chittagong home; kurtis, three-pieces, co-ords, dupattas; 500+ customers; 64 districts.
+ * Pieces from the rest of the site: shop-style crumbs + title, the paper hang tag (home hero
+ * and "Every order is a gift"), the stitched seam (checkout total, thank-you steps).
  */
 get_header();
+
+$dk_ab_shop    = wc_get_page_permalink('shop');
+$dk_ab_contact = get_page_by_path('contact-us');
+
+$dk_ab_story = array(
+    array('2020',  'One sewing machine in a Chittagong home', 'Cut, stitched and finished by hand.'),
+    array('Then',  'Kurtis, three-pieces, co-ords and dupattas', 'Made to be worn, loved and lived in.'),
+    array('Today', '500+ women across Bangladesh', 'Same care as day one. No inflated tags.'),
+);
+
+$dk_ab_values = array(
+    array('ন্যায্য দাম', 'Fair price', 'Priced for people, not for margins. Quality fabric and craft without the markup.'),
+    array('হাতের কাজ', 'Handcrafted', 'Every piece passes through skilled hands: embroidery, block prints, finishes you can feel.'),
+    array('চট্টগ্রাম', 'Made in Chittagong', 'Designed and stitched here, with local artisans and the crafts we grew up with.'),
+    array('সবার জন্য', 'For every woman', 'Daywear to festive: pieces that fit real lives, real bodies, real moments.'),
+);
+
+$dk_ab_stats = array(
+    array('2020', 'Started in Chittagong'),
+    array('500+', 'Customers'),
+    array('100%', 'Handcrafted'),
+    array('64', 'Districts delivered'),
+);
 ?>
 
-<div class="dk-about">
+<main class="dk-ab">
 
-  <!-- HERO -->
-  <section class="dk-about-hero">
-    <div class="dk-about-hero-inner">
-      <div class="dk-about-eyebrow">Our Story</div>
-      <h1 class="dk-about-hero-title">Handcrafted for<br>your <em>story</em></h1>
-      <p class="dk-about-hero-sub">
-        A women's fashion house from Chittagong, stitching everyday
-        elegance since 2020 — where fair price meets careful craft.
-      </p>
-      <div class="dk-about-hero-bn">দাম কতো?</div>
-    </div>
-  </section>
+    <header class="dk-ab-head">
+        <div class="dk-ab-head-text">
+            <nav class="dk-ab-crumbs" aria-label="Breadcrumb">
+                <a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">·</span><span>About us</span>
+            </nav>
+            <h1 class="dk-ab-title">It started with a question</h1>
+            <p class="dk-ab-lead">Daam koto? What's the price? It's the first thing every shopper asks, and the question we're named for. Our answer: a fair one, without cutting corners on fabric or stitching.</p>
+        </div>
+        <div class="dk-ab-hang" aria-hidden="true">
+            <div class="dk-ab-swing">
+                <div class="dk-ab-tag dk-ab-tag-hero">
+                    <span class="dk-ab-tag-bn" lang="bn">দাম কতো?</span>
+                    <span class="dk-ab-tag-desc">A fair price. Always.</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-  <!-- STORY SPLIT -->
-  <section class="dk-about-story">
-    <div class="dk-about-story-img">
-      <img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=900&q=80" alt="Handcrafted fabric" />
-      <div class="dk-about-story-badge">
-        <span class="dk-about-story-badge-year">2020</span>
-        <span class="dk-about-story-badge-label">Est. in Chittagong</span>
-      </div>
-    </div>
-    <div class="dk-about-story-text">
-      <div class="dk-about-section-eyebrow">The Beginning</div>
-      <h2 class="dk-about-h2">It started with a <em>question</em></h2>
-      <p>Daam koto? — "what's the price?" It's the first thing every shopper asks, and the question our brand is named for. We believe a fair answer shouldn't cost you quality.</p>
-      <p>What began as a single sewing machine in a Chittagong home has grown into a label dressing women across Bangladesh — kurtis, three-pieces, co-ords, and dupattas made to be worn, loved, and lived in.</p>
-      <p>Every piece is cut, stitched, and finished with the same care we started with. No shortcuts. No inflated tags. Just honest clothing at an honest price.</p>
-    </div>
-  </section>
+    <section class="dk-ab-story">
+        <div class="dk-ab-photo">
+            <img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=900&amp;q=80&amp;auto=format&amp;fit=crop"
+                 width="900" height="960" alt="Clothes on a rail" loading="lazy" />
+        </div>
+        <div class="dk-ab-story-text">
+            <div class="dk-ab-eyebrow">Our story</div>
+            <h2 class="dk-ab-h">From one machine to 64 districts</h2>
+            <ol class="dk-ab-steps">
+                <?php foreach ($dk_ab_story as $s) : ?>
+                    <li>
+                        <span class="dk-ab-when"><?php echo esc_html($s[0]); ?></span>
+                        <span class="dk-ab-what"><?php echo esc_html($s[1]); ?><small><?php echo esc_html($s[2]); ?></small></span>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </div>
+    </section>
 
-  <!-- VALUES -->
-  <section class="dk-about-values">
-    <div class="dk-about-values-head">
-      <div class="dk-about-section-eyebrow">What we stand for</div>
-      <h2 class="dk-about-h2">Made with <em>intention</em></h2>
-    </div>
-    <div class="dk-about-values-grid">
-      <div class="dk-about-value">
-        <div class="dk-about-value-icon">✦</div>
-        <h3>Fair Price, Always</h3>
-        <p>We price for people, not for margins. Quality fabric and craft, without the markup you'd expect elsewhere.</p>
-      </div>
-      <div class="dk-about-value">
-        <div class="dk-about-value-icon">✦</div>
-        <h3>Handcrafted Care</h3>
-        <p>Each garment passes through skilled hands — hand embroidery, block prints, and finishes you can feel.</p>
-      </div>
-      <div class="dk-about-value">
-        <div class="dk-about-value-icon">✦</div>
-        <h3>Made in Bangladesh</h3>
-        <p>Designed and stitched in Chittagong, supporting local artisans and the craft traditions we grew up with.</p>
-      </div>
-      <div class="dk-about-value">
-        <div class="dk-about-value-icon">✦</div>
-        <h3>For Every Woman</h3>
-        <p>From casual daywear to festive occasions — pieces designed to fit real lives, real bodies, real moments.</p>
-      </div>
-    </div>
-  </section>
+    <section class="dk-ab-values">
+        <div class="dk-ab-eyebrow">What we stand for</div>
+        <h2 class="dk-ab-h">Four things on every tag</h2>
+        <ul class="dk-ab-tags">
+            <?php foreach ($dk_ab_values as $v) : ?>
+                <li>
+                    <div class="dk-ab-tag">
+                        <span class="dk-ab-tag-bn" lang="bn"><?php echo esc_html($v[0]); ?></span>
+                        <span class="dk-ab-tag-title"><?php echo esc_html($v[1]); ?></span>
+                        <span class="dk-ab-tag-desc"><?php echo esc_html($v[2]); ?></span>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
 
-  <!-- STATS STRIP -->
-  <section class="dk-about-stats">
-    <div class="dk-about-stat">
-      <span class="dk-about-stat-num">2020</span>
-      <span class="dk-about-stat-label">Founded</span>
-    </div>
-    <div class="dk-about-stat">
-      <span class="dk-about-stat-num">5,000+</span>
-      <span class="dk-about-stat-label">Happy customers</span>
-    </div>
-    <div class="dk-about-stat">
-      <span class="dk-about-stat-num">100%</span>
-      <span class="dk-about-stat-label">Handcrafted</span>
-    </div>
-    <div class="dk-about-stat">
-      <span class="dk-about-stat-num">64</span>
-      <span class="dk-about-stat-label">Districts delivered</span>
-    </div>
-  </section>
+    <ul class="dk-ab-stats">
+        <?php foreach ($dk_ab_stats as $st) : ?>
+            <li><span class="dk-ab-num"><?php echo esc_html($st[0]); ?></span><span class="dk-ab-label"><?php echo esc_html($st[1]); ?></span></li>
+        <?php endforeach; ?>
+    </ul>
 
-  <!-- CLOSING CTA -->
-  <section class="dk-about-closing">
-    <div class="dk-about-closing-bn">দাম কতো?</div>
-    <h2 class="dk-about-closing-title">Ready to find <em>your</em> piece?</h2>
-    <p>Discover handcrafted women's fashion, made with care in Chittagong.</p>
-    <a href="<?php echo get_permalink(wc_get_page_id('shop')); ?>" class="dk-about-closing-btn">Shop the Collection</a>
-  </section>
+    <section class="dk-ab-end">
+        <h2 class="dk-ab-h">Find your piece</h2>
+        <p>৳70 delivery in Chittagong district, ৳150 anywhere else in Bangladesh. Pay when it arrives.</p>
+        <div class="dk-ab-actions">
+            <a class="dk-ab-btn" href="<?php echo esc_url($dk_ab_shop); ?>">Shop the collection</a>
+            <?php if ($dk_ab_contact) : ?>
+                <a class="dk-ab-link" href="<?php echo esc_url(get_permalink($dk_ab_contact)); ?>">Questions? Contact us</a>
+            <?php endif; ?>
+        </div>
+    </section>
 
-</div>
+</main>
 
-<?php get_footer(); ?>
+<?php
+get_footer();
