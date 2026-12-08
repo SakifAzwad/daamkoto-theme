@@ -553,6 +553,9 @@ add_action('wp_enqueue_scripts', function() {
     if (is_page('about-us')) {
         wp_enqueue_style('dk-about', get_stylesheet_directory_uri() . '/assets/about.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/about.css'));
     }
+    if (is_page('contact-us')) {
+        wp_enqueue_style('dk-contact', get_stylesheet_directory_uri() . '/assets/contact.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/contact.css'));
+    }
     if (is_wc_endpoint_url('order-received')) {
         wp_enqueue_style('dk-thankyou', get_stylesheet_directory_uri() . '/assets/thankyou.css', array('dk-checkout'), filemtime(get_stylesheet_directory() . '/assets/thankyou.css'));
     }
@@ -720,8 +723,6 @@ add_action('wp_head', function() {
    Both hooks only run when WooCommerce has checked the order key, so nobody sees an order by guessing.
 ============================================================ */
 
-// Placeholder until the client gives her number (backlog). Used for "Call or WhatsApp us".
-if (!defined('DK_SHOP_PHONE')) define('DK_SHOP_PHONE', '01700000000');
 
 function dk_ty_money($order, $amount) {
     return wc_price($amount, array('currency' => $order->get_currency()));
@@ -786,8 +787,7 @@ function dk_thankyou_body($order_id) {
         $pay,
     );
 
-    $phone   = preg_replace('/\D/', '', DK_SHOP_PHONE);
-    $intl    = '88' . $phone;
+    $c       = dk_contact();
     $address = array_filter(array($order->get_billing_address_1(), $district));
     ?>
     <div class="dk-ty">
@@ -810,7 +810,7 @@ function dk_thankyou_body($order_id) {
 
             <div class="dk-ty-actions">
                 <a class="dk-ty-btn" href="<?php echo esc_url(wc_get_page_permalink('shop')); ?>">Continue shopping</a>
-                <span class="dk-ty-help">Questions? <a href="tel:+<?php echo esc_attr($intl); ?>">Call</a> or <a href="https://wa.me/<?php echo esc_attr($intl); ?>" target="_blank" rel="noopener">WhatsApp</a> us</span>
+                <span class="dk-ty-help">Questions? <a href="<?php echo esc_url($c['tel']); ?>">Call</a> or <a href="<?php echo esc_url($c['whatsapp']); ?>" target="_blank" rel="noopener">WhatsApp</a> us</span>
             </div>
         </div>
 
@@ -861,4 +861,29 @@ function dk_thankyou_body($order_id) {
         </aside>
     </div>
     <?php
+}
+
+
+/* ============================================================
+   CONTACT DETAILS, in one place (Day 7). Used by the Contact page, the footer and the thank-you page.
+   PLACEHOLDERS until the client sends them, replace before handover (docs/backlog.md):
+   the phone (also WhatsApp), email, studio, hours. Facebook and Instagram are real.
+============================================================ */
+if (!defined('DK_SHOP_PHONE')) define('DK_SHOP_PHONE', '01700000000'); // PLACEHOLDER
+
+function dk_contact() {
+    $phone = preg_replace('/\D/', '', DK_SHOP_PHONE);
+    $studio = 'GEC Circle, Chittagong'; // PLACEHOLDER
+    return array(
+        'phone'     => substr($phone, 0, 5) . '-' . substr($phone, 5),
+        'tel'       => 'tel:+88' . $phone,
+        'whatsapp'  => 'https://wa.me/88' . $phone . '?text=' . rawurlencode('Hi Daam Koto, I have a question about '),
+        'email'     => 'hello@daamkoto.com',      // PLACEHOLDER
+        'studio'    => $studio,
+        'hours'     => 'Sat–Thu, 10am – 8pm',     // PLACEHOLDER
+        'map'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($studio . ', Bangladesh'),
+        'facebook'  => 'https://www.facebook.com/daamkoto001/',
+        'instagram' => 'https://www.instagram.com/daamkotoofficial/',
+        'messenger' => 'https://m.me/daamkoto001',
+    );
 }

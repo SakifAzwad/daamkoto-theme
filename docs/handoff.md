@@ -25,8 +25,10 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   with classic-checkout support. `docs/day-06.md`.
 - **Loaders (Day 6):** the logo machine running in WooCommerce's overlay (`assets/brand/machine-loader.svg`, built by
   `scripts/tools/machine-loader.py`), a stitch across the top between pages (slider.js "PAGE LOADER").
-- **Day 7** (About + Contact): About done: `page-about-us.php` + `assets/about.css` (`.dk-ab-*`). `docs/day-07.md`.
-- **Next: Contact** (Day 7, part 2). Then policies, then the client sees the whole site, then bKash.
+- **Day 7** (About + Contact): `page-about-us.php` + `assets/about.css` (`.dk-ab-*`); `page-contact-us.php` +
+  `assets/contact.css` (`.dk-ct-*`), no form (WPForms deactivated). Shop details in `dk_contact()` (functions.php):
+  **phone, email, studio, hours are placeholders, replace before handover.** `docs/day-07.md`.
+- **Next: Day 8, policy pages.** Then the client sees the whole site, then bKash.
 
 ## Repo
 

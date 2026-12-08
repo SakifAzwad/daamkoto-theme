@@ -23,4 +23,22 @@ The Unsplash rail photo stays (Sakif).
 
 ## Contact
 
-Next.
+Mockup approved, built. Sakif: Facebook + Instagram links are real; the **phone, email, studio and hours stay
+placeholders and must be replaced before handover**; drop the form and deactivate WPForms.
+
+- **`dk_contact()`** (functions.php, CONTACT DETAILS): the one place for the shop's details, used by the Contact
+  page, the footer's WhatsApp icon (it was `href="#"`) and the thank-you page. `DK_SHOP_PHONE` moved here.
+  WhatsApp opens with "Hi Daam Koto, I have a question about " typed; Messenger is `m.me/daamkoto001`
+  (from the real Facebook page).
+- `page-contact-us.php` rewritten, `assets/contact.css` (`.dk-ct-*`), loaded only on `contact-us`:
+  - Head like About: crumbs, **"Talk to us"**, the lead, and the brand's question as a chat (example messages,
+    the home page's bubbles): "দাম কতো?" → "The rust co-ord, size L" → "৳1,450, and L is in stock…".
+  - Three ways: **WhatsApp** (amber, first), **Call** (with the hours), **Messenger**.
+  - **Quick answers** on stitched seams: delivery (৳70 / ৳150, days, Delivery policy), payment (COD), size guide,
+    exchange (Return policy), your order (send the order number).
+  - **Studio** card: address, hours, "Open in Google Maps" (link, no embedded map), email, Facebook, Instagram.
+- Gone: the WPForms form, the embedded Google map, italic "hear"/"talk".
+- `style.css`: the old contact rules, WPForms rules and the broad `body.page [class*="contact"] .entry-content`
+  grid deleted (408 lines, 3,063 → 2,655).
+- WPForms plugin: deactivated with WP-CLI (not deleted).
+- Checked headless at 1280px and 390px.

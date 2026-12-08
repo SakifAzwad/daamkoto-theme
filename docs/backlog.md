@@ -17,7 +17,7 @@ delivered (last: Day 6, 7 Dec 2026).
 | **bKash PGW API credentials** (App Key, App Secret, Username, Password; sandbox first). She has a merchant account and a trade licence (confirmed 3 Dec); online-payment (PGW) access is a separate request to bKash, so she should ask now | bKash's approval can take days to weeks |
 | Real product photos, product descriptions | Everything is placeholder (logo received 5 Dec) |
 | Real customer reviews she has permission to use, or none | The homepage ones are invented |
-| WhatsApp number, email, studio address, hours, map location | Contact page, footer, thank-you page (`DK_SHOP_PHONE` placeholder 01700000000 in functions.php) |
+| **Before handover:** phone/WhatsApp, email, studio address, hours (all placeholders) | All in `dk_contact()` + `DK_SHOP_PHONE` in functions.php: Contact page, footer, thank-you page. Facebook + Instagram are real |
 | What should "Sale" show? | Linked from 3 places, goes nowhere |
 | Midi dress: Fusion or a Dress category? Dupattas: sold or not? | Category tree (Day 4) |
 | Size guide measurements (per category if they differ); delivery days; exchange terms | Product page shows placeholders (Day 5) |
@@ -38,7 +38,7 @@ comes first.
 | 4 ✅ | **Shop**: client's category tree (Ethnic / Fusion / Saree / Homewear), দাম কতো? price tags, cards like New arrivals, tailor's-sketch placeholders, 14 demo products (`dk-demo`); homepage fixes (sizes, scroll-to-top, footer links, messages, 4 category tiles) | — |
 | 5 ✅ | **Product page**: price as the paper tag, sizes in order with sold-out marked, live payment line, Details/Size guide/Delivery/Reviews sections, More like this from the same category, notices | — |
 | 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email required, BD phone check), thank-you page, delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,206 lines | — |
-| 7 | **About** ✅ (500+ customers, real facts) **+ Contact** | — |
+| 7 | **About** ✅ (500+ customers, real facts) **+ Contact** ✅ (no form, details placeholders) | — |
 | 8 | **Policy pages (one shared template)** (thank-you page done in Day 6 v11) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 9 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |

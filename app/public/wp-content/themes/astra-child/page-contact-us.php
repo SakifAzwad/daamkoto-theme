@@ -1,111 +1,107 @@
 <?php
 /**
- * Daam Koto — Contact Us  (slug: contact-us)
- * Placeholder contact details — swap real info later.
- * Replace WPFORMS_ID in the shortcode below with the real form ID.
+ * Daam Koto — Contact us (slug: contact-us). Day 7. Styles: assets/contact.css (.dk-ct-*)
+ *
+ * No form: shoppers here message, so WhatsApp comes first, then a call, then Messenger.
+ * Details come from dk_contact() in functions.php; the phone, email, studio and hours there
+ * are PLACEHOLDERS until the client sends them (backlog). Facebook and Instagram are real.
+ * No embedded map (it loads Google's scripts on every visit): an "Open in Google Maps" link.
  */
 get_header();
+
+$c = dk_contact();
+
+$dk_ct_page = function ($slug) {
+    $p = get_page_by_path($slug);
+    return $p ? get_permalink($p) : '';
+};
+$dk_ct_delivery = $dk_ct_page('delivery-policy');
+$dk_ct_returns  = $dk_ct_page('return-exchange-policy');
+
+$dk_ct_icon = array(
+    'whatsapp'  => '<path d="M21 11.5C21 16.75 16.75 21 11.5 21C10.18 21 8.93 20.7 7.8 20.17L3 21L4.33 16.47C3.5 15.25 3 13.93 3 11.5C3 6.25 7.25 2 12.5 2C16.5 2 19.92 4.4 21 11.5Z"/>',
+    'phone'     => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    'messenger' => '<path d="M3 20l1.3-3.9A8.5 8.5 0 1 1 7.9 19.4L3 20"/><path d="M8 13l3-3 2 2 3-3"/>',
+    'facebook'  => '<path d="M18 2H15C13.67 2 12.4 2.53 11.46 3.46C10.53 4.4 10 5.67 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73 14.11 6.48 14.29 6.29C14.48 6.11 14.73 6 15 6H18V2Z"/>',
+    'instagram' => '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/>',
+);
+$dk_ct_svg = function ($name) use ($dk_ct_icon) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $dk_ct_icon[$name] . '</svg>';
+};
 ?>
 
-<div class="dk-contact">
+<main class="dk-ct">
 
-  <!-- HERO -->
-  <section class="dk-contact-hero">
-    <div class="dk-contact-hero-inner">
-      <div class="dk-contact-eyebrow">Get in touch</div>
-      <h1 class="dk-contact-hero-title">We'd love to <em>hear</em><br>from you</h1>
-      <p class="dk-contact-hero-sub">
-        Questions about sizing, an order, or a custom request?
-        Our Chittagong team usually replies within a few hours.
-      </p>
-    </div>
-  </section>
-
-  <!-- MAIN 2-COLUMN -->
-  <section class="dk-contact-main">
-
-    <!-- LEFT: info -->
-    <div class="dk-contact-info">
-      <div class="dk-contact-section-eyebrow">Reach us directly</div>
-      <h2 class="dk-contact-h2">Let's <em>talk</em></h2>
-      <p class="dk-contact-lead">Prefer to message us straight away? Pick whichever is easiest — we're quickest on WhatsApp.</p>
-
-      <div class="dk-contact-methods">
-        <a href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener" class="dk-contact-method">
-          <div class="dk-contact-method-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M21 11.5C21 16.75 16.75 21 11.5 21C10.18 21 8.93 20.7 7.8 20.17L3 21L4.33 16.47C3.5 15.25 3 13.93 3 11.5C3 6.25 7.25 2 12.5 2C16.5 2 19.92 4.4 21 11.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="dk-contact-method-body">
-            <span class="dk-contact-method-label">WhatsApp</span>
-            <span class="dk-contact-method-value">+880 1XXX-XXXXXX</span>
-          </div>
-        </a>
-
-        <a href="mailto:hello@daamkoto.com" class="dk-contact-method">
-          <div class="dk-contact-method-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div class="dk-contact-method-body">
-            <span class="dk-contact-method-label">Email</span>
-            <span class="dk-contact-method-value">hello@daamkoto.com</span>
-          </div>
-        </a>
-
-        <div class="dk-contact-method">
-          <div class="dk-contact-method-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
-          </div>
-          <div class="dk-contact-method-body">
-            <span class="dk-contact-method-label">Studio</span>
-            <span class="dk-contact-method-value">GEC Circle, Chittagong, Bangladesh</span>
-          </div>
+    <header class="dk-ct-head">
+        <div>
+            <nav class="dk-ct-crumbs" aria-label="Breadcrumb">
+                <a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true">·</span><span>Contact us</span>
+            </nav>
+            <h1 class="dk-ct-title">Talk to us</h1>
+            <p class="dk-ct-lead">Questions about sizing, an order, or a custom request? Message us. Our Chittagong team usually replies within a few hours.</p>
         </div>
-
-        <div class="dk-contact-method">
-          <div class="dk-contact-method-icon">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="dk-contact-method-body">
-            <span class="dk-contact-method-label">Hours</span>
-            <span class="dk-contact-method-value">Sat–Thu · 10am – 8pm</span>
-          </div>
+        <!-- The brand's question, asked the way shoppers ask it (example messages, like the home page's). -->
+        <div class="dk-ct-chat" aria-hidden="true">
+            <p class="dk-ct-in" lang="bn">দাম কতো?</p>
+            <p class="dk-ct-in">The rust co-ord, size L</p>
+            <p class="dk-ct-out">৳1,450, and L is in stock. Want us to keep one for you?</p>
         </div>
-      </div>
+    </header>
 
-      <div class="dk-contact-socials">
-        <span class="dk-contact-socials-label">Follow along</span>
-        <div class="dk-contact-socials-row">
-          <a href="https://www.facebook.com/daamkoto001/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M18 2H15C13.67 2 12.4 2.53 11.46 3.46C10.53 4.4 10 5.67 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73 14.11 6.48 14.29 6.29C14.48 6.11 14.73 6 15 6H18V2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="https://www.instagram.com/daamkotoofficial/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-        </div>
-      </div>
+    <ul class="dk-ct-ways">
+        <li>
+            <a class="dk-ct-way dk-ct-way-main" href="<?php echo esc_url($c['whatsapp']); ?>" target="_blank" rel="noopener">
+                <?php echo $dk_ct_svg('whatsapp'); ?>
+                <strong>WhatsApp us</strong>
+                <span>Fastest. Send a product name or a screenshot.</span>
+                <em><?php echo esc_html($c['phone']); ?> →</em>
+            </a>
+        </li>
+        <li>
+            <a class="dk-ct-way" href="<?php echo esc_url($c['tel']); ?>">
+                <?php echo $dk_ct_svg('phone'); ?>
+                <strong>Call</strong>
+                <span><?php echo esc_html($c['hours']); ?></span>
+                <em><?php echo esc_html($c['phone']); ?> →</em>
+            </a>
+        </li>
+        <li>
+            <a class="dk-ct-way" href="<?php echo esc_url($c['messenger']); ?>" target="_blank" rel="noopener">
+                <?php echo $dk_ct_svg('messenger'); ?>
+                <strong>Messenger</strong>
+                <span>On our Facebook page.</span>
+                <em>Open Messenger →</em>
+            </a>
+        </li>
+    </ul>
+
+    <div class="dk-ct-more">
+        <section>
+            <div class="dk-ct-eyebrow">Before you message</div>
+            <h2 class="dk-ct-h">Quick answers</h2>
+            <dl class="dk-ct-qa">
+                <div><dt>Delivery</dt><dd>৳70 in Chittagong district, 1–3 days. ৳150 elsewhere, 3–7 days.<?php if ($dk_ct_delivery) : ?> <a href="<?php echo esc_url($dk_ct_delivery); ?>">Delivery policy</a><?php endif; ?></dd></div>
+                <div><dt>Payment</dt><dd>Cash on delivery: pay when it arrives.</dd></div>
+                <div><dt>Size</dt><dd>Every product page has a size guide.</dd></div>
+                <div><dt>Exchange</dt><dd><?php if ($dk_ct_returns) : ?><a href="<?php echo esc_url($dk_ct_returns); ?>">Return and exchange policy</a><?php else : ?>Message us.<?php endif; ?></dd></div>
+                <div><dt>Your order</dt><dd>Send us the order number from your confirmation email.</dd></div>
+            </dl>
+        </section>
+
+        <aside class="dk-ct-card" aria-label="Studio">
+            <div class="dk-ct-eyebrow">Studio</div>
+            <p class="dk-ct-studio"><?php echo esc_html($c['studio']); ?></p>
+            <p class="dk-ct-dim"><?php echo esc_html($c['hours']); ?></p>
+            <a class="dk-ct-link" href="<?php echo esc_url($c['map']); ?>" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="dk-ct-mail" href="mailto:<?php echo esc_attr($c['email']); ?>"><?php echo esc_html($c['email']); ?></a>
+            <div class="dk-ct-socials">
+                <a href="<?php echo esc_url($c['facebook']); ?>" target="_blank" rel="noopener" aria-label="Facebook"><?php echo $dk_ct_svg('facebook'); ?></a>
+                <a href="<?php echo esc_url($c['instagram']); ?>" target="_blank" rel="noopener" aria-label="Instagram"><?php echo $dk_ct_svg('instagram'); ?></a>
+            </div>
+        </aside>
     </div>
 
-    <!-- RIGHT: form -->
-    <div class="dk-contact-form-wrap">
-      <div class="dk-contact-form-card">
-        <h3 class="dk-contact-form-title">Send a message</h3>
-        <p class="dk-contact-form-sub">Fill in the form and we'll get back to you soon.</p>
-        <div class="dk-contact-form">
-          <?php echo do_shortcode('[wpforms id="67"]'); ?>
-        </div>
-      </div>
-    </div>
+</main>
 
-  </section>
-
-  <!-- MAP STRIP -->
-  <section class="dk-contact-map">
-    <iframe
-      src="https://www.google.com/maps?q=GEC+Circle+Chittagong+Bangladesh&output=embed"
-      width="100%" height="360" style="border:0;" allowfullscreen=""
-      loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </section>
-
-</div>
-
-<?php get_footer(); ?>
+<?php
+get_footer();
