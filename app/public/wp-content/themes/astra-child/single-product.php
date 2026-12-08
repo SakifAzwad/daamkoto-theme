@@ -220,6 +220,7 @@ while (have_posts()) : the_post();
             <div class="dk-pp-buy" id="dkBuy">
             <?php if (!$product->is_in_stock()) : ?>
                 <p class="dk-pp-soldout">Sold out. New pieces arrive every week.</p>
+                <div class="dk-pp-row"><?php echo dk_wl_button($product, false, 'is-big is-wide'); // save it for later (Day 11) ?></div>
 
             <?php else : ?>
                 <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>"
@@ -283,6 +284,7 @@ while (have_posts()) : the_post();
                             <button type="button" class="dk-qty-plus" aria-label="One more">+</button>
                         </div>
                         <button type="submit" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn"<?php echo $has_opts ? ' disabled' : ''; ?>><?php echo $has_opts ? 'Select a size' : 'Add to cart'; ?></button>
+                        <?php echo dk_wl_button($product, false, 'is-big'); // Wishlist (Day 11) ?>
                     </div>
                     <input type="hidden" name="add-to-cart" value="<?php echo absint($pid); ?>" />
                     <?php if ($is_variable) : ?>

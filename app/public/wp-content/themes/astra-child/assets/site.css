@@ -39,9 +39,17 @@ body .dk-announcement-bar {
   .dk-logo-cart {
     display: flex;
     align-items: center;
-    gap: 14px; /* account + bag (Day 10) */
+    gap: 14px; /* wishlist + account + bag (Days 10–11) */
     position: absolute;
     right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Search box on the left (Day 11) */
+  .dk-logo-search {
+    position: absolute;
+    left: 48px;
     top: 50%;
     transform: translateY(-50%);
   }
@@ -329,4 +337,199 @@ body .blockUI.blockOverlay::before {
 @media (prefers-reduced-motion: reduce) {
   .dk-stitchbar::after { animation: none; }
   .dk-stitchbar.on { animation: none; width: 60%; }
+}
+
+
+/* ============================================================
+   WISHLIST + SEARCH (Day 11). Hearts on cards and the product page, the header's heart
+   and search, the search panel (#dkSearch). JS: slider.js WISHLIST, SEARCH.
+============================================================ */
+
+/* Header: buttons look like the icon links next to them */
+.dk-logo-search { display: none; }
+@media (min-width: 1025px) { .dk-logo-search { display: block; } }
+
+body .dk-searchbtn,
+body .dk-searchbtn:hover,
+body .dk-searchbtn:focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 240px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  background: transparent !important;
+  border: 1px solid var(--dk-border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-text-soft) !important;
+  font: 14px 'DM Sans', sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  cursor: text;
+  transition: border-color .2s;
+}
+body .dk-searchbtn:hover { border-color: #3a3632 !important; }
+body .dk-searchbtn svg { color: var(--dk-cream); flex: none; }
+
+body button.dk-search-icon,
+body button.dk-search-icon:hover,
+body button.dk-search-icon:focus {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  cursor: pointer;
+}
+
+body .dk-wl-icon .dk-wl-count { background: var(--dk-amber) !important; color: var(--dk-black) !important; }
+body .dk-wl-icon .dk-wl-count[hidden] { display: none !important; }
+
+/* The heart on a card: the shop's (li) and the home page's (.dk-wl-wrap) */
+.dk-sp-grid > li,
+.dk-wl-wrap { position: relative; }
+
+body .dk-wl-btn,
+body .dk-wl-btn:hover,
+body .dk-wl-btn:focus {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: rgba(10, 10, 10, .55) !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: none !important;
+  color: var(--dk-cream) !important;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+body .dk-wl-btn:hover { background: rgba(10, 10, 10, .8) !important; }
+body .dk-wl-btn:focus-visible { outline: 2px solid var(--dk-amber); outline-offset: 2px; }
+body .dk-wl-btn.is-on { color: var(--dk-amber) !important; }
+body .dk-wl-btn.is-on svg path { fill: var(--dk-amber); }
+.dk-wl-btn.is-pop svg { animation: dkHeartPop .4s ease; }
+@keyframes dkHeartPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .dk-wl-btn.is-pop svg { animation: none; } }
+
+/* ── Search panel ── */
+html.dk-so-open { overflow: hidden; }
+
+.dk-so {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(5, 5, 5, .72);
+  overflow-y: auto;
+}
+.dk-so[hidden] { display: none; }
+
+.dk-so-panel {
+  padding: 28px clamp(18px, 5vw, 66px) 34px;
+  background: var(--dk-black);
+  border-bottom: 1px solid var(--dk-border);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+}
+
+.dk-so-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dk-amber);
+  color: var(--dk-cream);
+}
+.dk-so-bar svg { flex: none; }
+
+body .dk-so-bar input[type="search"],
+body .dk-so-bar input[type="search"]:focus {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  color: var(--dk-cream) !important;
+  font: 400 30px/1.2 'Playfair Display', var(--dk-bn), serif !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.dk-so-bar input::placeholder { color: #5f5a52; }
+.dk-so-bar input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+body .dk-so-close,
+body .dk-so-close:hover,
+body .dk-so-close:focus {
+  padding: 6px 0 6px 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--dk-text-dim) !important;
+  font: 13px 'DM Sans', sans-serif !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+body .dk-so-close:hover { color: var(--dk-cream) !important; }
+
+.dk-so .screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
+
+.dk-so-body { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; max-width: 860px; margin: 22px auto 0; }
+.dk-so.is-busy .dk-so-list { opacity: .55; transition: opacity .2s; }
+
+.dk-so .dk-so-h { margin: 0 0 12px !important; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dk-text-dim); }
+
+.dk-so-cats a,
+.dk-so-cats a:visited { display: block; padding: 7px 0; font-size: 15px; color: var(--dk-text-soft); -webkit-text-fill-color: currentColor; text-decoration: none !important; }
+.dk-so-cats a b { font-weight: 500; color: var(--dk-cream); }
+.dk-so-cats a:hover b { color: var(--dk-amber); }
+
+.dk-so-item,
+.dk-so-item:visited {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin: 0 -12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1d1d1d;
+  color: var(--dk-cream);
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none !important;
+  font-size: 15px;
+}
+.dk-so-item:hover,
+.dk-so-item.is-active { background: var(--dk-card); }
+.dk-so-item img { width: 48px; height: 62px; object-fit: cover; display: block; }
+.dk-so-item.is-out img { filter: grayscale(1); opacity: .5; }
+.dk-so-name small { display: block; margin-top: 2px; font-size: 13px; color: var(--dk-text-dim); }
+.dk-so mark { background: none; color: var(--dk-amber); }
+.dk-so-price { font: 400 17px 'Playfair Display', var(--dk-bn), serif; white-space: nowrap; }
+.dk-so .dk-so-none { margin: 6px 0 0 !important; font-size: 15px; color: var(--dk-text-soft); }
+
+.dk-so-all,
+.dk-so-all:visited { display: inline-block; margin-top: 18px; font-size: 14px; color: var(--dk-cream); -webkit-text-fill-color: currentColor; border-bottom: 1px solid var(--dk-amber); text-decoration: none !important; }
+.dk-so-all[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .dk-so-panel { padding: 18px 18px 26px; }
+  body .dk-so-bar input[type="search"] { font-size: 24px !important; }
+  .dk-so-body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .dk-so-side { order: 2; }
+  .dk-so-item { margin: 0 -8px; padding: 10px 8px; }
+  .dk-so-price { font-size: 15px; }
 }

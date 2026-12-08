@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 10, 8 Dec 2026)
+# Handoff: starting a new chat (after Day 11, 9 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -37,7 +37,11 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 10** (accounts): log in / sign up, My account (theme overrides in `woocommerce/myaccount/`, wrapper
   `page-my-account.php`, `assets/account.css`), Create an account at checkout, order status **On the way**
   (`wc-shipped`) with its email, Track your order page (`page-track-order.php`). `docs/day-10.md`.
-- **Next:** Day 11 wishlist + live search, Day 12 her admin, bKash when her credentials arrive (plan: `docs/backlog.md`).
+- **Day 11** (wishlist + search): hearts (cookie `dk_wl`, user meta `_dk_wishlist` when logged in), `/wishlist/`
+  (`page-wishlist.php`, never cached), header search panel `#dkSearch` + REST `dk/v1/search`. JS: slider.js
+  WISHLIST, SEARCH. `docs/day-11.md`.
+- **Next:** Day 12 her admin (own Add a product screen, trimmed login, dashboard), bKash when her credentials
+  arrive (plan: `docs/backlog.md`).
 
 ## Repo
 

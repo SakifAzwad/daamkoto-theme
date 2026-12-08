@@ -37,7 +37,7 @@ add_action('wp_enqueue_scripts', function() {
 // Shop, category, tag and product-search pages (assets/shop.css), Day 4.
 // The product page reuses its cards (.dk-sp-card) for "More like this".
 add_action('wp_enqueue_scripts', function() {
-    if (!dk_is_shop_page() && !is_product()) return;
+    if (!dk_is_shop_page() && !is_product() && !is_page('wishlist')) return;
     wp_enqueue_style(
         'dk-shop',
         get_stylesheet_directory_uri() . '/assets/shop.css',
@@ -119,7 +119,8 @@ function dk_add_logo_bar() {
                      width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
             <?php } ?>
         </a>
-        <div class="dk-logo-cart"><?php echo dk_account_icon() . dk_cart_icon(); ?></div>
+        <div class="dk-logo-search"><?php echo dk_search_button(true); ?></div>
+        <div class="dk-logo-cart"><?php echo dk_wishlist_icon() . dk_account_icon() . dk_cart_icon(); ?></div>
     </div>
     <?php
 }
@@ -137,6 +138,13 @@ function dk_enqueue_scripts() {
         filemtime(get_stylesheet_directory() . '/assets/slider.js'),
         true  // Load in footer
     );
+    // Wishlist + live search (Day 11). The nonce only for logged-in pages (never cached).
+    wp_localize_script('dk-main', 'dkSite', array(
+        'ajaxUrl'   => admin_url('admin-ajax.php'),
+        'loggedIn'  => is_user_logged_in(),
+        'wlNonce'   => is_user_logged_in() ? wp_create_nonce('dk_wl') : '',
+        'searchUrl' => rest_url('dk/v1/search'),
+    ));
 }
 add_action('wp_enqueue_scripts', 'dk_enqueue_scripts');
 
@@ -151,7 +159,7 @@ function dk_mobile_header() {
              width="297" height="240" alt="Daam Koto? (দাম কতো?)" />
     </a>
     <div class="dk-mobile-header-right">
-        <?php echo dk_account_icon() . dk_cart_icon(); ?>
+        <?php echo dk_search_button() . dk_wishlist_icon() . dk_account_icon() . dk_cart_icon(); ?>
         <button class="dk-burger" id="dkBurger" aria-label="Menu">
             <span></span><span></span><span></span>
         </button>
@@ -487,7 +495,8 @@ function dk_sp_price_bands($term, $keep) {
 }
 
 // One product card on the shop pages. Returns escaped HTML.
-function dk_sp_card($product) {
+// $remove: the wishlist page's card, with ✕ instead of the heart (Day 11).
+function dk_sp_card($product, $remove = false) {
     $name = $product->get_name();
     $tk   = function ($n) { return '৳' . number_format((float) $n, 0); };
 
@@ -538,7 +547,8 @@ function dk_sp_card($product) {
         . '<span class="dk-sp-now">' . esc_html($tk($now)) . '</span>'
         . ($on_sale ? '<span class="dk-sp-was">' . esc_html($tk($reg)) . '</span>' : '');
 
-    return '<li><a class="dk-sp-card' . ($is_out ? ' is-out' : '') . '" href="' . esc_url($product->get_permalink()) . '">'
+    return '<li>' . dk_wl_button($product, $remove)
+        . '<a class="dk-sp-card' . ($is_out ? ' is-out' : '') . '" href="' . esc_url($product->get_permalink()) . '">'
         . '<span class="dk-sp-img">' . $img . $badge . '</span>'
         . '<span class="dk-sp-name">' . esc_html($name) . '</span>'
         . '<span class="dk-sp-pricerow">' . $price . '</span>'
@@ -727,10 +737,12 @@ add_filter('woocommerce_account_menu_items', function ($items) {
     $names = array(
         'dashboard'       => 'Overview',
         'orders'          => 'Orders',
+        'wishlist'        => 'Wishlist',
         'edit-address'    => 'Address',
         'edit-account'    => 'Details',
         'customer-logout' => 'Log out',
     );
+    if (dk_wishlist_url()) $items['wishlist'] = 'Wishlist'; // a page of its own (Day 11), not an endpoint
     foreach ($names as $key => $label) {
         if (isset($items[$key])) $out[$key] = $label;
     }
@@ -1055,6 +1067,272 @@ function dk_order_card($order, $link = '') {
     <?php
     return ob_get_clean();
 }
+
+/* ============================================================
+   WISHLIST + LIVE SEARCH (Day 11)
+   Wishlist: a heart on every card (dk_sp_card, the home page's New arrivals) and on the
+   product page. The list is the cookie dk_wl ("12.34.56", newest first, 60 at most), so
+   it works without an account; logged in, it is also the user meta _dk_wishlist: kept in
+   step on every change (admin-ajax dk_wl_save), merged on log in and sign up, cleared from
+   the browser on log out. Page: /wishlist/ (page-wishlist.php, never cached), also in the
+   My account menu. Header: a heart with the count (filled in by slider.js).
+   Search: the box in the header opens #dkSearch (printed in the footer); results come from
+   /wp-json/dk/v1/search?q= as you type; Enter or "See all" goes to the shop's own results
+   page (?s=…&post_type=product). JS: slider.js, WISHLIST and SEARCH.
+============================================================ */
+
+function dk_heart_svg($size = 20) {
+    return '<svg viewBox="0 0 24 24" width="' . (int) $size . '" height="' . (int) $size . '" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+}
+
+// The heart (or, on the wishlist page, the ✕) for one product.
+function dk_wl_button($product, $remove = false, $class = '') {
+    if (!$product) return '';
+    $id   = (int) $product->get_id();
+    $name = $product->get_name();
+    if ($remove) {
+        return '<button type="button" class="dk-wl-btn is-remove" data-wl="' . $id . '" aria-label="' . esc_attr('Remove ' . $name . ' from your wishlist') . '" title="Remove">'
+            . '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
+    }
+    return '<button type="button" class="dk-wl-btn' . ($class ? ' ' . esc_attr($class) : '') . '" data-wl="' . $id . '" aria-pressed="false" aria-label="' . esc_attr('Save ' . $name . ' to your wishlist') . '" title="Save to wishlist">'
+        . dk_heart_svg($class && strpos($class, 'is-big') !== false ? 22 : 18)
+        . (strpos($class, 'is-wide') !== false ? '<span>Save for later</span>' : '')
+        . '</button>';
+}
+
+function dk_wishlist_url() {
+    $p = get_page_by_path('wishlist');
+    return ($p && $p->post_status === 'publish') ? get_permalink($p) : '';
+}
+
+// Header heart; the count is filled in by slider.js from the cookie (pages may be cached).
+function dk_wishlist_icon() {
+    $url = dk_wishlist_url();
+    if (!$url) return '';
+    return '<a href="' . esc_url($url) . '" class="dk-cart-icon dk-wl-icon" title="Wishlist" aria-label="Wishlist">'
+        . dk_heart_svg(20) . '<span class="dk-cart-count dk-wl-count" hidden>0</span></a>';
+}
+
+// Header search: a box on desktop ($wide), an icon on phones. Opens #dkSearch.
+function dk_search_button($wide = false) {
+    $icon = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+    if ($wide) {
+        return '<button type="button" class="dk-searchbtn" data-dk-search-open aria-haspopup="dialog">' . $icon . '<span>Search kurtis, sets…</span></button>';
+    }
+    return '<button type="button" class="dk-cart-icon dk-search-icon" data-dk-search-open aria-haspopup="dialog" aria-label="Search" title="Search">' . $icon . '</button>';
+}
+
+// ── The list
+function dk_wl_clean($ids) {
+    $out = array();
+    foreach ((array) $ids as $id) {
+        $id = absint($id);
+        if ($id && !in_array($id, $out, true)) $out[] = $id;
+    }
+    return array_slice($out, 0, 60);
+}
+
+function dk_wl_from_cookie() {
+    if (empty($_COOKIE['dk_wl'])) return array();
+    return dk_wl_clean(explode('.', sanitize_text_field(wp_unslash($_COOKIE['dk_wl']))));
+}
+
+function dk_wl_get() {
+    if (is_user_logged_in()) {
+        return dk_wl_clean(get_user_meta(get_current_user_id(), '_dk_wishlist', true) ?: array());
+    }
+    return dk_wl_from_cookie();
+}
+
+function dk_wl_set_cookie($ids) {
+    $value = implode('.', $ids);
+    $_COOKIE['dk_wl'] = $value;
+    if (headers_sent()) return;
+    setcookie('dk_wl', $value, array(
+        'expires'  => $value === '' ? time() - HOUR_IN_SECONDS : time() + YEAR_IN_SECONDS,
+        'path'     => '/',
+        'secure'   => is_ssl(),
+        'httponly' => false, // slider.js reads and writes it
+        'samesite' => 'Lax',
+    ));
+}
+
+// Log in: this browser's hearts join the account's (the account's first).
+add_action('wp_login', function ($login, $user) {
+    $ids = dk_wl_clean(array_merge(dk_wl_from_cookie(), get_user_meta($user->ID, '_dk_wishlist', true) ?: array()));
+    update_user_meta($user->ID, '_dk_wishlist', $ids);
+    dk_wl_set_cookie($ids);
+}, 10, 2);
+
+// Sign up (My account or checkout): the hearts saved so far become the account's.
+add_action('woocommerce_created_customer', function ($customer_id) {
+    $ids = dk_wl_from_cookie();
+    if ($ids) update_user_meta($customer_id, '_dk_wishlist', $ids);
+});
+
+// Logged in: the browser follows the account (another phone may have changed it).
+add_action('template_redirect', function () {
+    if (!is_user_logged_in()) return;
+    $ids = dk_wl_get();
+    if (implode('.', $ids) !== implode('.', dk_wl_from_cookie())) dk_wl_set_cookie($ids);
+});
+
+// Log out: the hearts stay with the account, not on this browser.
+add_action('wp_logout', function () { dk_wl_set_cookie(array()); });
+
+// slider.js: save a change to the account.
+add_action('wp_ajax_dk_wl_save', function () {
+    check_ajax_referer('dk_wl', 'nonce');
+    $ids = dk_wl_clean(explode('.', sanitize_text_field(wp_unslash($_POST['ids'] ?? ''))));
+    update_user_meta(get_current_user_id(), '_dk_wishlist', $ids);
+    dk_wl_set_cookie($ids);
+    wp_send_json_success(array('count' => count($ids)));
+});
+
+// My account menu → Wishlist: the page, not an account endpoint.
+add_filter('woocommerce_get_endpoint_url', function ($url, $endpoint) {
+    return ($endpoint === 'wishlist' && ($w = dk_wishlist_url())) ? $w : $url;
+}, 10, 2);
+
+// The wishlist page differs per visitor: never cached (LiteSpeed, and any other page cache).
+add_action('template_redirect', function () {
+    if (!is_page('wishlist')) return;
+    if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true);
+    do_action('litespeed_control_set_nocache', 'Daam Koto wishlist: per visitor');
+    nocache_headers();
+}, 1);
+
+// ── Search
+// The most specific category name and "From ৳1,050": shared by the search results.
+function dk_product_cat_name($product) {
+    $cat  = '';
+    $cats = get_the_terms($product->get_id(), 'product_cat');
+    if ($cats && !is_wp_error($cats)) {
+        foreach ($cats as $c) {
+            if ((int) $c->term_id === (int) get_option('default_product_cat')) continue;
+            if (!$cat || $c->parent) $cat = html_entity_decode($c->name, ENT_QUOTES, 'UTF-8');
+        }
+    }
+    return $cat;
+}
+
+function dk_price_text($product) {
+    if ($product->is_type('variable')) {
+        $now = (float) $product->get_variation_price('min');
+        $max = (float) $product->get_variation_price('max');
+    } else {
+        $now = $max = (float) $product->get_price();
+    }
+    return ($max > $now ? 'From ' : '') . '৳' . number_format($now, 0);
+}
+
+function dk_search_item($product) {
+    $img = $product->get_image_id() ? wp_get_attachment_image_url($product->get_image_id(), 'woocommerce_thumbnail') : wc_placeholder_img_src('woocommerce_thumbnail');
+    return array(
+        'id'    => $product->get_id(),
+        'name'  => html_entity_decode($product->get_name(), ENT_QUOTES, 'UTF-8'),
+        'url'   => $product->get_permalink(),
+        'img'   => $img ?: '',
+        'cat'   => dk_product_cat_name($product),
+        'price' => dk_price_text($product),
+        'out'   => !$product->is_in_stock(),
+    );
+}
+
+add_action('rest_api_init', function () {
+    register_rest_route('dk/v1', '/search', array(
+        'methods'             => 'GET',
+        'permission_callback' => '__return_true',
+        'args'                => array('q' => array('type' => 'string', 'required' => true)),
+        'callback'            => function (WP_REST_Request $r) {
+            $q   = mb_substr(trim(sanitize_text_field((string) $r->get_param('q'))), 0, 60);
+            $out = array('q' => $q, 'total' => 0, 'products' => array(), 'cats' => array(), 'all' => '');
+            if (mb_strlen($q) < 2) return $out;
+
+            $query = new WP_Query(array(
+                'post_type'      => 'product',
+                'post_status'    => 'publish',
+                's'              => $q,
+                'posts_per_page' => 6,
+                'fields'         => 'ids',
+                'tax_query'      => array(array( // phpcs:ignore WordPress.DB.SlowDBQuery
+                    'taxonomy' => 'product_visibility',
+                    'field'    => 'name',
+                    'terms'    => array('exclude-from-search'),
+                    'operator' => 'NOT IN',
+                )),
+            ));
+            foreach ($query->posts as $id) {
+                if ($p = wc_get_product($id)) $out['products'][] = dk_search_item($p);
+            }
+            $out['total'] = (int) $query->found_posts;
+            $out['all']   = add_query_arg(array('s' => $q, 'post_type' => 'product'), home_url('/'));
+
+            $terms = get_terms(array(
+                'taxonomy'   => 'product_cat',
+                'name__like' => $q,
+                'hide_empty' => true,
+                'number'     => 4,
+                'exclude'    => array((int) get_option('default_product_cat')),
+            ));
+            if (!is_wp_error($terms)) {
+                foreach ($terms as $t) {
+                    $out['cats'][] = array('name' => html_entity_decode($t->name, ENT_QUOTES, 'UTF-8'), 'url' => get_term_link($t), 'count' => (int) $t->count);
+                }
+            }
+            return $out;
+        },
+    ));
+});
+
+// The search panel, once per page. With nothing typed: the categories, and the newest pieces.
+add_action('wp_footer', function () {
+    $cats = get_terms(array(
+        'taxonomy'   => 'product_cat',
+        'parent'     => 0,
+        'hide_empty' => true,
+        'exclude'    => array((int) get_option('default_product_cat')),
+    ));
+    $new = wc_get_products(array('limit' => 4, 'orderby' => 'date', 'order' => 'DESC', 'status' => 'publish', 'visibility' => 'catalog'));
+    $shop = get_permalink(wc_get_page_id('shop'));
+    ?>
+    <div class="dk-so" id="dkSearch" hidden role="dialog" aria-modal="true" aria-label="Search the shop">
+        <div class="dk-so-panel">
+            <form class="dk-so-bar" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <label class="screen-reader-text" for="dkSearchInput">Search</label>
+                <input type="search" id="dkSearchInput" name="s" placeholder="Search kurtis, sets…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="dkSearchList" aria-autocomplete="list" />
+                <input type="hidden" name="post_type" value="product" />
+                <button type="button" class="dk-so-close" data-dk-search-close aria-label="Close search">Esc</button>
+            </form>
+            <div class="dk-so-body">
+                <div class="dk-so-side">
+                    <p class="dk-so-h">Categories</p>
+                    <div class="dk-so-cats" id="dkSearchCats">
+                        <?php if (!is_wp_error($cats)) : foreach ($cats as $c) : ?>
+                            <a href="<?php echo esc_url(get_term_link($c)); ?>"><b><?php echo esc_html(html_entity_decode($c->name, ENT_QUOTES, 'UTF-8')); ?></b> · <?php echo (int) $c->count; ?></a>
+                        <?php endforeach; endif; ?>
+                        <a href="<?php echo esc_url(add_query_arg('orderby', 'date', $shop)); ?>"><b>New arrivals</b></a>
+                    </div>
+                </div>
+                <div class="dk-so-res">
+                    <p class="dk-so-h" id="dkSearchCount" aria-live="polite">Just in</p>
+                    <div class="dk-so-list" id="dkSearchList" role="listbox" aria-label="Results">
+                        <?php foreach ($new as $p) : $i = dk_search_item($p); ?>
+                            <a class="dk-so-item" role="option" href="<?php echo esc_url($i['url']); ?>">
+                                <img src="<?php echo esc_url($i['img']); ?>" alt="" loading="lazy" width="48" height="62" />
+                                <span class="dk-so-name"><?php echo esc_html($i['name']); ?><small><?php echo esc_html($i['cat']); ?></small></span>
+                                <span class="dk-so-price"><?php echo esc_html($i['price']); ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                    <a class="dk-so-all" id="dkSearchAll" href="<?php echo esc_url($shop); ?>">See everything</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php
+}, 5);
 
 /* ============================================================
    CART + CHECKOUT (Day 6)

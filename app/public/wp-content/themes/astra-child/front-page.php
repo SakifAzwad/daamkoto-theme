@@ -152,6 +152,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
                 $created    = $product->get_date_created();
                 $is_new     = $created && (time() - $created->getTimestamp()) < 30 * DAY_IN_SECONDS;
         ?>
+        <div class="dk-wl-wrap"><?php echo dk_wl_button($product); // Wishlist heart (Day 11), outside the link ?>
         <a href="<?php echo esc_url($product->get_permalink()); ?>" class="dk-product-card">
     <div class="dk-product-img">
         <?php if ($is_on_sale) : ?>
@@ -191,7 +192,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         }
         ?>
     </div>
-</a>
+</a></div>
         <?php endforeach; else : ?>
         <p style="color:var(--dk-text-dim);font-family:'DM Sans',sans-serif;">No products yet. Add products in WooCommerce to see them here.</p>
         <?php endif; ?>

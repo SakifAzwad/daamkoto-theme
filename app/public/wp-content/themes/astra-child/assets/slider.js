@@ -318,6 +318,224 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 /* =====================================================
+   WISHLIST (Day 11): hearts (.dk-wl-btn[data-wl]) on the cards, the home page's New
+   arrivals and the product page; ✕ (.is-remove) on the wishlist page. The list is the
+   cookie dk_wl ("12.34.56", newest first), so it works without an account. Logged in,
+   each change is also saved to the account (admin-ajax dk_wl_save; functions.php keeps
+   the cookie in step). Header count: .dk-wl-count. Pages may be cached, so the hearts
+   and the count are painted here, from the cookie.
+===================================================== */
+(function initWishlist() {
+  var cfg = window.dkSite || {};
+  var read = function () {
+    var m = document.cookie.match(/(?:^|;\s*)dk_wl=([^;]*)/);
+    if (!m) return [];
+    return decodeURIComponent(m[1]).split(".").map(function (x) {
+      return parseInt(x, 10);
+    }).filter(function (x, i, a) {
+      return x > 0 && a.indexOf(x) === i;
+    });
+  };
+  var write = function (ids) {
+    var v = ids.slice(0, 60).join(".");
+    document.cookie = "dk_wl=" + v + "; path=/; max-age=" + (v ? 31536000 : 0) + "; SameSite=Lax" +
+      (location.protocol === "https:" ? "; Secure" : "");
+  };
+  var save = function (ids) {
+    if (!cfg.loggedIn || !cfg.wlNonce || !window.fetch) return;
+    var body = new URLSearchParams();
+    body.append("action", "dk_wl_save");
+    body.append("nonce", cfg.wlNonce);
+    body.append("ids", ids.join("."));
+    fetch(cfg.ajaxUrl, { method: "POST", body: body, credentials: "same-origin", keepalive: true }).catch(function () {});
+  };
+  var paint = function () {
+    var ids = read();
+    document.querySelectorAll(".dk-wl-btn[data-wl]:not(.is-remove)").forEach(function (b) {
+      var on = ids.indexOf(parseInt(b.getAttribute("data-wl"), 10)) > -1;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var label = b.querySelector("span");
+      if (label) label.textContent = on ? "Saved" : "Save for later";
+    });
+    document.querySelectorAll(".dk-wl-count").forEach(function (c) {
+      c.textContent = ids.length;
+      c.hidden = !ids.length;
+    });
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".dk-wl-btn[data-wl]") : null;
+    if (!b) return;
+    e.preventDefault();
+    var id = parseInt(b.getAttribute("data-wl"), 10);
+    var ids = read();
+    var at = ids.indexOf(id);
+    var removing = b.classList.contains("is-remove");
+    if (at > -1) ids.splice(at, 1);
+    else if (!removing) ids.unshift(id);
+    write(ids);
+    save(ids);
+    paint();
+    if (removing) {
+      // Wishlist page: the card goes, the count follows; empty → the empty note.
+      var li = b.closest("li");
+      if (li) li.parentNode.removeChild(li);
+      var grid = document.getElementById("dkWlGrid");
+      var left = grid ? grid.children.length : 0;
+      var count = document.getElementById("dkWlCount");
+      if (count) count.textContent = left === 1 ? "1 piece" : left + " pieces";
+      if (!left) {
+        var empty = document.getElementById("dkWlEmpty");
+        if (empty) empty.hidden = false;
+        document.querySelectorAll(".dk-wl-note").forEach(function (n) { n.hidden = true; });
+      }
+    } else if (at < 0) {
+      b.classList.remove("is-pop");
+      b.offsetWidth;
+      b.classList.add("is-pop");
+    }
+  });
+  paint();
+  window.addEventListener("pageshow", paint); // Back: another page may have changed it
+})();
+
+/* =====================================================
+   SEARCH (Day 11): the header's box / icon ([data-dk-search-open]) opens #dkSearch
+   (functions.php prints it in the footer). From the 2nd letter, results come from
+   dkSite.searchUrl (?q=), 180 ms after the last key, the last 30 kept. ↑ ↓ move,
+   Enter opens the marked one (else the full results page), Esc / ✕ / outside closes.
+===================================================== */
+(function initSearch() {
+  var box = document.getElementById("dkSearch");
+  var cfg = window.dkSite || {};
+  if (!box || !cfg.searchUrl) return;
+  var form = box.querySelector("form");
+  var input = document.getElementById("dkSearchInput");
+  var list = document.getElementById("dkSearchList");
+  var count = document.getElementById("dkSearchCount");
+  var cats = document.getElementById("dkSearchCats");
+  var all = document.getElementById("dkSearchAll");
+  var start = { list: list.innerHTML, count: count.textContent, cats: cats.innerHTML, all: all.textContent, allHref: all.getAttribute("href") };
+  var cache = {};
+  var keys = [];
+  var timer = null;
+  var ctrl = null;
+  var active = -1;
+  var back = null;
+
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  // The typed words in amber: split the plain text, escape every piece.
+  var mark = function (text, q) {
+    var words = q.split(/\s+/).filter(function (w) { return w.length > 1; }).map(function (w) {
+      return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    });
+    if (!words.length) return esc(text);
+    return String(text).split(new RegExp("(" + words.join("|") + ")", "gi")).map(function (part, i) {
+      return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
+    }).join("");
+  };
+  var items = function () { return list.querySelectorAll(".dk-so-item"); };
+  var setActive = function (i) {
+    var els = items();
+    els.forEach(function (el) { el.classList.remove("is-active"); el.setAttribute("aria-selected", "false"); });
+    active = els.length ? (i + els.length) % els.length : -1;
+    if (active > -1) {
+      els[active].classList.add("is-active");
+      els[active].setAttribute("aria-selected", "true");
+      els[active].scrollIntoView({ block: "nearest" });
+    }
+  };
+  var reset = function () {
+    list.innerHTML = start.list;
+    count.textContent = start.count;
+    cats.innerHTML = start.cats;
+    all.textContent = start.all;
+    all.setAttribute("href", start.allHref);
+    all.hidden = false;
+    active = -1;
+  };
+  var render = function (d) {
+    var q = d.q || "";
+    list.innerHTML = d.products.length
+      ? d.products.map(function (p) {
+          return '<a class="dk-so-item' + (p.out ? " is-out" : "") + '" role="option" aria-selected="false" href="' + esc(p.url) + '">' +
+            '<img src="' + esc(p.img) + '" alt="" loading="lazy" width="48" height="62" />' +
+            '<span class="dk-so-name">' + mark(p.name, q) + "<small>" + esc(p.cat) + (p.out ? " · Sold out" : "") + "</small></span>" +
+            '<span class="dk-so-price">' + esc(p.price) + "</span></a>";
+        }).join("")
+      : '<p class="dk-so-none">Nothing for “' + esc(q) + '”. Try another word, or pick a category.</p>';
+    count.textContent = d.total ? (d.total === 1 ? "1 piece" : d.total + " pieces") : "No pieces";
+    cats.innerHTML = d.cats.length
+      ? d.cats.map(function (c) {
+          return '<a href="' + esc(c.url) + '"><b>' + mark(c.name, q) + "</b> · " + c.count + "</a>";
+        }).join("")
+      : start.cats;
+    all.hidden = !d.total;
+    all.textContent = d.total > d.products.length ? "See all " + d.total + " results" : "See them on one page";
+    all.setAttribute("href", d.all);
+    active = -1;
+  };
+  var run = function (q) {
+    if (cache[q]) { render(cache[q]); return; }
+    if (ctrl && ctrl.abort) ctrl.abort();
+    ctrl = window.AbortController ? new AbortController() : null;
+    box.classList.add("is-busy");
+    fetch(cfg.searchUrl + (cfg.searchUrl.indexOf("?") > -1 ? "&" : "?") + "q=" + encodeURIComponent(q), ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.products) return;
+        cache[q] = d;
+        keys.push(q);
+        if (keys.length > 30) delete cache[keys.shift()];
+        if (input.value.trim() === q) render(d);
+      })
+      .catch(function () {})
+      .then(function () { box.classList.remove("is-busy"); });
+  };
+  var open = function () {
+    back = document.activeElement;
+    box.hidden = false;
+    document.documentElement.classList.add("dk-so-open");
+    setTimeout(function () { input.focus(); input.select(); }, 30);
+  };
+  var close = function () {
+    box.hidden = true;
+    document.documentElement.classList.remove("dk-so-open");
+    if (back && back.focus) back.focus();
+  };
+
+  document.querySelectorAll("[data-dk-search-open]").forEach(function (b) {
+    b.addEventListener("click", function (e) { e.preventDefault(); open(); });
+  });
+  box.querySelectorAll("[data-dk-search-close]").forEach(function (b) { b.addEventListener("click", close); });
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !box.hidden) close();
+  });
+  input.addEventListener("input", function () {
+    clearTimeout(timer);
+    var q = input.value.trim();
+    if (q.length < 2) { reset(); return; }
+    timer = setTimeout(function () { run(q); }, 180);
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter" && active > -1) {
+      e.preventDefault();
+      window.location.href = items()[active].getAttribute("href");
+    }
+  });
+  form.addEventListener("submit", function (e) {
+    if (!input.value.trim()) e.preventDefault();
+  });
+})();
+
+/* =====================================================
    PAGE LOADER (Day 6): a stitch runs across the top of the screen, pulled by a needle,
    while the next page loads (styles: site.css "LOADERS"). Shown only if the page takes
    longer than 0.25 s; never covers the page or blocks a click; cleared on Back (pageshow).

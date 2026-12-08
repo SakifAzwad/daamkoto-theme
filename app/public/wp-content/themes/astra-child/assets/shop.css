@@ -481,3 +481,38 @@
   .dk-sp-tag,
   .dk-sp-tag:nth-child(n) { transform: none; }
 }
+
+
+/* ── Wishlist page (page-wishlist.php, Day 11) ── */
+.dk-wl .dk-wl-note {
+  margin: 0 0 26px;
+  padding: 14px 16px;
+  border: 1px dashed #4a453f;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--dk-text-soft);
+}
+.dk-wl .dk-wl-note a { color: var(--dk-cream); -webkit-text-fill-color: currentColor; border-bottom: 1px solid var(--dk-amber); text-decoration: none !important; }
+.dk-wl .dk-wl-note[hidden] { display: none; }
+
+.dk-wl-empty { padding: 10px 0 30px; }
+.dk-wl-empty[hidden] { display: none; }
+.dk-wl-empty p { margin: 0 0 18px !important; font-size: 16px; color: var(--dk-text-soft); }
+.dk-wl .dk-wl-shop,
+.dk-wl .dk-wl-shop:visited {
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 26px;
+  background: var(--dk-amber);
+  color: var(--dk-black);
+  -webkit-text-fill-color: var(--dk-black);
+  font: 600 14px 'DM Sans', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+}
+.dk-wl .dk-wl-shop:hover { background: #e6a640; }
+
+body .dk-wl-btn.is-remove svg { width: 16px; height: 16px; }
+.dk-wl .dk-sp-head { margin-bottom: 28px; padding-bottom: 26px; }

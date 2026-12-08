@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 10, 8 Dec 2026).
+delivered (last: Day 11, 9 Dec 2026).
 
 ## Settled
 
@@ -34,7 +34,7 @@ comes first.
 | 9 ✅ | **First real products** (8): price options as variations (Set / Length / Sleeve inner), Body size 32–54 and Pant size S–XL picked on the product page and saved on the order, per-product size guide, `scripts/day09-products.php` | — |
 | 10 ✅ | **Accounts + order tracking:** log in / sign up (name, phone, email, password), past guest orders join, My account (overview, orders, one order with Order again, address, details), Create an account at checkout, status **On the way** + its email, Track your order page (number + phone) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
-| 11 | **Wishlist + live search** (heart on cards and product page, wishlist in My account; search with suggestions) | — |
+| 11 ✅ | **Wishlist + live search:** hearts on cards, home and product page (no login needed; joins the account on log in), `/wishlist/`, header heart + count; search panel with results as you type (`/wp-json/dk/v1/search`) | — |
 | 12 | **Her admin:** her own "Add a product" screen (name, category, photos, text, options with prices, sizes, size guide → the Day 9 setup behind it), Shop Manager login with a trimmed menu, a 3-button dashboard (Add a product · Orders · My products); orders on the Woo phone app | — |
 | 13 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
 | 14 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails (WooCommerce 11 has its own), invoice / packing slip to print, Facebook Pixel + product catalog for FB/Instagram | — |
