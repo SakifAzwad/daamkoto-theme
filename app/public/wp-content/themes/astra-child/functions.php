@@ -553,6 +553,9 @@ add_action('wp_enqueue_scripts', function() {
     if (is_page('about-us')) {
         wp_enqueue_style('dk-about', get_stylesheet_directory_uri() . '/assets/about.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/about.css'));
     }
+    if (is_page(array_keys(dk_policy_pages()))) {
+        wp_enqueue_style('dk-policy', get_stylesheet_directory_uri() . '/assets/policy.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/policy.css'));
+    }
     if (is_page('contact-us')) {
         wp_enqueue_style('dk-contact', get_stylesheet_directory_uri() . '/assets/contact.css', array('dk-site'), filemtime(get_stylesheet_directory() . '/assets/contact.css'));
     }
@@ -887,3 +890,26 @@ function dk_contact() {
         'messenger' => 'https://m.me/daamkoto001',
     );
 }
+
+
+/* ============================================================
+   POLICY PAGES (Day 8): one template, page-policy.php, for the four policies, picked by slug.
+   The pages keep WordPress's default template, so the client edits their text in the editor as usual.
+   Text: scripts/day08-policies.php. Styles: assets/policy.css.
+============================================================ */
+function dk_policy_pages() {
+    return array( // slug => label in the side menu
+        'delivery-policy'        => 'Delivery',
+        'return-exchange-policy' => 'Return and exchange',
+        'privacy-policy'         => 'Privacy',
+        'terms-conditions'       => 'Terms and conditions',
+    );
+}
+
+add_filter('template_include', function ($template) {
+    if (is_page(array_keys(dk_policy_pages()))) {
+        $policy = locate_template('page-policy.php');
+        if ($policy) return $policy;
+    }
+    return $template;
+}, 99);

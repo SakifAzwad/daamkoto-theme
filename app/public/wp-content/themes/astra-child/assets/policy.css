@@ -1,0 +1,237 @@
+/* ============================================================
+   DAAM KOTO — POLICY PAGES (assets/policy.css), Day 8
+   page-policy.php: Delivery, Return and exchange, Privacy, Terms. Fresh .dk-pol-* classes.
+   The text comes from the editor (plain HTML), so .dk-pol-body styles bare h2/p/ul/ol/table.
+   .dk-ph marks a placeholder the client must confirm: outlined for admins only.
+============================================================ */
+
+.dk-pol {
+  --dk-pol-pad: clamp(18px, 5vw, 66px);
+  --dk-pol-seam: #4a453f;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--dk-pol-pad) clamp(56px, 7vw, 96px);
+  background: var(--dk-black);
+  color: var(--dk-cream);
+  font-family: 'DM Sans', var(--dk-bn), sans-serif;
+}
+
+.dk-pol a,
+.dk-pol a:visited {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  text-decoration: none !important;
+}
+
+/* ── Head ── */
+.dk-pol-head { padding: clamp(28px, 4vw, 48px) 0 clamp(24px, 3vw, 34px); border-bottom: 1px solid var(--dk-border); }
+
+.dk-pol-crumbs { display: flex; flex-wrap: wrap; font-size: 13px; color: var(--dk-text-dim); margin-bottom: 14px; }
+.dk-pol-crumbs span[aria-hidden] { margin: 0 8px; }
+.dk-pol .dk-pol-crumbs a:hover { color: var(--dk-cream); }
+
+.dk-pol .dk-pol-title {
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-size: clamp(34px, 4.4vw, 52px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--dk-cream) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.dk-pol .dk-pol-date { margin: 10px 0 0 !important; font-size: 14px; color: var(--dk-text-dim); }
+
+/* ── Layout: menu + ask box on the left, text on the right; on phones menu, text, ask box ── */
+.dk-pol-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 720px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "nav body" "ask body";
+  column-gap: clamp(32px, 6vw, 88px);
+  padding-top: clamp(28px, 4vw, 44px);
+}
+
+.dk-pol-side { display: contents; }
+.dk-pol-nav { grid-area: nav; }
+.dk-pol-ask { grid-area: ask; align-self: start; }
+.dk-pol-body { grid-area: body; }
+
+.dk-pol-nav a {
+  display: block;
+  padding: 10px 0 10px 16px;
+  border-left: 1px dashed var(--dk-pol-seam);
+  font-size: 15px;
+  color: var(--dk-text-soft);
+  transition: color .2s;
+}
+
+.dk-pol .dk-pol-nav a:hover { color: var(--dk-cream); }
+.dk-pol .dk-pol-nav a[aria-current="page"] { padding-left: 15px; border-left: 2px solid var(--dk-amber); color: var(--dk-cream); }
+
+.dk-pol-ask { margin-top: 28px; padding: 18px; background: var(--dk-dark); border: 1px solid var(--dk-border); }
+.dk-pol-ask p { margin: 0 0 14px !important; font-size: 14px; line-height: 1.55; color: var(--dk-text-dim); }
+.dk-pol .dk-pol-ask .dk-pol-ask-title { margin-bottom: 4px !important; font-size: 16px; color: var(--dk-cream); }
+
+.dk-pol a.dk-pol-btn,
+.dk-pol a.dk-pol-btn:visited {
+  display: block;
+  padding: 11px 14px;
+  background: var(--dk-amber);
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black);
+  text-align: center;
+  font: 600 13px 'DM Sans', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background .2s;
+}
+
+.dk-pol a.dk-pol-btn:hover { background: #e6a640; }
+
+.dk-pol a.dk-pol-more { display: inline-block; margin-top: 12px; font-size: 14px; color: var(--dk-text-soft); border-bottom: 1px solid var(--dk-amber); }
+.dk-pol a.dk-pol-more:hover { color: var(--dk-amber); }
+
+/* ── The text (from the editor) ── */
+.dk-pol-body { font-size: 16px; line-height: 1.75; color: var(--dk-text-soft); }
+
+.dk-pol-body > :first-child { margin-top: 0 !important; }
+.dk-pol-body > p:first-child { font-size: 18px; color: var(--dk-cream); }
+
+.dk-pol-body p { margin: 0 0 14px !important; }
+
+.dk-pol-body h2,
+.dk-pol-body h3 {
+  font-family: 'Playfair Display', var(--dk-bn), serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--dk-cream) !important;
+  padding: 0 0 10px !important;
+  border-bottom: 1px dashed var(--dk-pol-seam);
+}
+
+.dk-pol-body h2 { font-size: 24px !important; line-height: 1.25 !important; margin: 38px 0 14px !important; }
+.dk-pol-body h3 { font-size: 19px !important; line-height: 1.3 !important; margin: 28px 0 10px !important; border-bottom: 0; }
+
+.dk-pol-body strong { color: var(--dk-cream); font-weight: 500; }
+
+.dk-pol .dk-pol-body a { color: var(--dk-cream); border-bottom: 1px solid var(--dk-amber); }
+.dk-pol .dk-pol-body a:hover { color: var(--dk-amber); }
+
+/* Lists: an amber dash; numbered steps in amber rings (like the thank-you page) */
+.dk-pol-body ul,
+.dk-pol-body ol { list-style: none !important; margin: 0 0 14px !important; padding: 0 !important; }
+
+.dk-pol-body li { position: relative; margin: 0 !important; padding: 5px 0 5px 26px; }
+
+.dk-pol-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 18px;
+  width: 12px;
+  border-top: 1px solid var(--dk-amber);
+}
+
+.dk-pol-body ol { counter-reset: dk-pol; }
+.dk-pol-body ol > li { counter-increment: dk-pol; padding-left: 40px; }
+.dk-pol-body ol > li::before {
+  content: counter(dk-pol);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 25px;
+  height: 25px;
+  box-sizing: border-box;
+  border: 1px solid var(--dk-amber);
+  border-radius: 50%;
+  color: var(--dk-amber);
+  font-size: 12px;
+  line-height: 23px;
+  text-align: center;
+}
+
+/* Tables (the delivery charges): a card, prices on the right in Playfair amber */
+.dk-pol-body table,
+.dk-pol-body .wp-block-table table {
+  width: 100%;
+  margin: 22px 0 8px !important;
+  border-collapse: collapse;
+  border: 1px solid var(--dk-border) !important;
+  background: var(--dk-dark);
+  font-size: 15px;
+}
+
+.dk-pol-body .wp-block-table { margin: 0; }
+
+.dk-pol-body th,
+.dk-pol-body td {
+  padding: 13px 16px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--dk-border) !important;
+  text-align: left;
+  vertical-align: baseline;
+  background: none !important;
+}
+
+.dk-pol-body thead th { border-top: 0 !important; font-size: 13px; font-weight: 400; color: var(--dk-text-dim) !important; }
+.dk-pol-body td { color: var(--dk-text-soft) !important; }
+.dk-pol-body td:first-child { color: var(--dk-cream) !important; }
+.dk-pol-body th:last-child,
+.dk-pol-body td:last-child { text-align: right; }
+.dk-pol-body tbody td:last-child { font: 400 19px 'Playfair Display', var(--dk-bn), serif; color: var(--dk-amber) !important; white-space: nowrap; }
+
+/* Placeholders: only admins (who see the admin bar) see them marked */
+.admin-bar .dk-ph {
+  outline: 1px dashed var(--dk-amber);
+  outline-offset: 2px;
+  color: var(--dk-cream);
+  cursor: help;
+}
+
+/* ── Tablet + phone ── */
+@media (max-width: 900px) {
+  .dk-pol-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "nav" "body" "ask";
+  }
+
+  .dk-pol-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--dk-pol-pad)) 28px;
+    padding: 0 var(--dk-pol-pad);
+    scrollbar-width: none;
+  }
+
+  .dk-pol-nav::-webkit-scrollbar { display: none; }
+
+  .dk-pol-nav a,
+  .dk-pol .dk-pol-nav a[aria-current="page"] {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--dk-border);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .dk-pol .dk-pol-nav a[aria-current="page"] { border-color: var(--dk-amber); }
+
+  .dk-pol-ask { margin-top: 36px; }
+}
+
+@media (max-width: 520px) {
+  .dk-pol-body { font-size: 15px; }
+  .dk-pol-body > p:first-child { font-size: 17px; }
+  .dk-pol-body h2 { font-size: 22px !important; }
+  .dk-pol-body th,
+  .dk-pol-body td { padding: 11px 10px !important; font-size: 14px; }
+}

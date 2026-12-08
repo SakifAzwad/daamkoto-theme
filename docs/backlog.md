@@ -30,7 +30,7 @@ comes first.
 | 5 ✅ | **Product page**: price as the paper tag, sizes in order with sold-out marked, live payment line, Details/Size guide/Delivery/Reviews sections, More like this from the same category, notices | — |
 | 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email required, BD phone check), thank-you page, delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,206 lines | — |
 | 7 | **About** ✅ (500+ customers, real facts) **+ Contact** ✅ (no form, details placeholders) | — |
-| 8 | **Policy pages (one shared template)** (thank-you page done in Day 6 v11) | — |
+| 8 ✅ | **Policy pages**: one template (side menu, Questions box, Last updated), text rewritten with marked placeholders (`scripts/day08-policies.php`); `docs/client-info.md` started; thank-you page was done in Day 6 v11 | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 9 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |
 | 10 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text (Customizer), Shop Manager login, WP Mail SMTP, My Account, 404, search | — |

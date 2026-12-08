@@ -28,7 +28,9 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 7** (About + Contact): `page-about-us.php` + `assets/about.css` (`.dk-ab-*`); `page-contact-us.php` +
   `assets/contact.css` (`.dk-ct-*`), no form (WPForms deactivated). Shop details in `dk_contact()` (functions.php):
   **phone, email, studio, hours are placeholders, replace before handover.** `docs/day-07.md`.
-- **Next: Day 8, policy pages.** Then the client sees the whole site, then bKash.
+- **Day 8** (policies): `page-policy.php` + `assets/policy.css` (`.dk-pol-*`) for the four policy pages, text from
+  `scripts/day08-policies.php`, placeholders as `<span class="dk-ph">`. `docs/day-08.md`.
+- **Next:** the client sees the whole site (answers go into `docs/client-info.md`), then Day 9: bKash.
 
 ## Repo
 

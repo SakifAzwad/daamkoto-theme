@@ -32,8 +32,8 @@ WhatsApp icon, the thank-you page, and the policy pages.
 | 8 | ৳70 for the **whole Chittagong district**, or only the city? | ৳70 district-wide (shipping zones, everywhere) | ❓ |
 | 9 | Delivery days | 1–3 days Chittagong district, 3–7 elsewhere (home, product, checkout, thank-you, contact, policy) | ❓ |
 | 10 | How soon an order is sent out | "within 24 hours" (Delivery policy) | ❓ |
-| 11 | Courier she uses (Pathao, Steadfast, RedX…) | "our delivery partner" (Delivery policy) | ❓ |
-| 12 | Does she call/SMS to confirm orders, and send tracking? | "we may call to confirm" (Delivery policy) | ❓ |
+| 11 | Courier she uses (Pathao, Steadfast, RedX…) | "our courier" (Delivery and Privacy policies) | ❓ |
+| 12 | Does the rider call before coming? Does she call/SMS to confirm orders, or send tracking? | "The rider calls you before coming" (Delivery policy); no confirmation call promised anywhere | ❓ |
 
 ## Payment
 
@@ -48,7 +48,7 @@ WhatsApp icon, the thank-you page, and the policy pages.
 |---|---|---|---|
 | 15 | How many days to ask for an exchange | 3 days (home hero, product page, Return policy) | ❓ confirm |
 | 16 | Conditions | unworn, unwashed, tags on (product page, Return policy) | ❓ confirm |
-| 17 | Exchange only, or refunds too? How are refunds paid, how fast? | exchange or refund; refund by bKash in 3–5 days (Return policy) | ❓ |
+| 17 | Exchange only, or refunds too? How are refunds paid, how fast? | refunds only for damaged/wrong items, by bKash in 3–5 working days (Return policy) | ❓ |
 | 18 | Who pays delivery for an exchange (size swap vs her mistake) | customer for a size swap, shop for a wrong/damaged item | ❓ |
 | 19 | Items she won't take back (sale, homewear, altered…) | "Final sale" and altered items | ❓ |
 
@@ -73,6 +73,7 @@ WhatsApp icon, the thank-you page, and the policy pages.
 | 29 | Business name as on the trade licence (for Terms) | "Daam Koto" | ❓ |
 | 30 | Domain + hosting in **her** name (ExonHost Starter, `daamkotobd.com`) | LocalWP only | ❓ by Day 10 |
 | 31 | Email address the shop's order emails come from | WordPress default | ❓ |
+| 32 | How fast she answers a privacy request (see / correct / delete details) | 48 hours (Privacy policy) | ❓ |
 
 ## Before handover (not questions, jobs)
 
