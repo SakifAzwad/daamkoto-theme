@@ -86,9 +86,7 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 
 ## Waiting on the client
 
-Real product photos (the current ones are AI images with Gemini's sparkle watermark), product descriptions,
-About copy, contact details (WhatsApp, email, address, hours, map), real customer messages, a packaging photo,
-bKash PGW credentials, domain + hosting in her name. Confirm: "64 districts", "Exchange within 3 days".
+All in **`docs/client-info.md`**: every question for the client and every placeholder on the site. Keep it current.
 
 ## Commands
 

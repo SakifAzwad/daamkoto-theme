@@ -5,25 +5,16 @@ delivered (last: Day 6, 7 Dec 2026).
 
 ## Settled
 
-- **Shipping:** inside Chattogram **city** ৳70, outside the city ৳150. **No free-delivery offer** (the ৳999+
-  promise is dropped everywhere).
+- **Shipping:** ৳70 in Chittagong district, ৳150 elsewhere (two zones, Day 6; whole district vs city is still a
+  client question). **No free-delivery offer** (the ৳999+ promise is dropped everywhere).
 - **Revisions:** there's no written list from the client. Sakif and Claude go through each page together and
   change what's needed (Days 3–8, one page per Day).
 
-## Waiting on the client (ask now: these have the longest lead times)
+## Waiting on the client
 
-| What | Why it matters |
-|---|---|
-| **bKash PGW API credentials** (App Key, App Secret, Username, Password; sandbox first). She has a merchant account and a trade licence (confirmed 3 Dec); online-payment (PGW) access is a separate request to bKash, so she should ask now | bKash's approval can take days to weeks |
-| Real product photos, product descriptions | Everything is placeholder (logo received 5 Dec) |
-| Real customer reviews she has permission to use, or none | The homepage ones are invented |
-| **Before handover:** phone/WhatsApp, email, studio address, hours (all placeholders) | All in `dk_contact()` + `DK_SHOP_PHONE` in functions.php: Contact page, footer, thank-you page. Facebook + Instagram are real |
-| What should "Sale" show? | Linked from 3 places, goes nowhere |
-| Midi dress: Fusion or a Dress category? Dupattas: sold or not? | Category tree (Day 4) |
-| Size guide measurements (per category if they differ); delivery days; exchange terms | Product page shows placeholders (Day 5) |
-| Reviews: wanted? Guests can't review while WooCommerce allows verified owners only | Reviews hidden until a product has one (Day 5) |
-| Delivery ৳70 for the whole Chittagong district (not just the city)? | Day 6 |
-| Domain + hosting (ExonHost Starter, `daamkotobd.com`) in **her** name | Needed by Day 10 |
+Moved to **`docs/client-info.md`** (8 Dec 2026): one list of every question for the client and every placeholder
+on the site, with where it's used. Ask now for the slow ones: **bKash PGW credentials** and the **domain +
+hosting in her name**.
 
 ## Days
 
