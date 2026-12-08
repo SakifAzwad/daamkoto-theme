@@ -212,12 +212,21 @@
   border-top: 1px solid var(--dk-border);
 }
 
-.dk-pp-sizehead {
+/* Options (Day 9): one .dk-pp-opt per row: Set / Length / Sleeve inner (boxes),
+   the old Size (chips), Body size (6 a row), Pant size (with its waist). */
+.dk-pp-opt { margin-bottom: 22px; }
+.dk-pp-opt[hidden] { display: none; }
+
+.dk-pp-opthead {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   margin-bottom: 12px;
 }
+
+.dk-pp-opthint { font-size: 12px; color: var(--dk-text-dim); }
+.dk-pp-opthint .dk-pp-guide-link { margin-left: 2px; }
 
 .dk-pp-label {
   font-size: 12px;
@@ -280,11 +289,77 @@
   cursor: not-allowed;
 }
 
-.dk-pp-size:focus-visible { outline: 2px solid var(--dk-amber); outline-offset: 2px; }
+.dk-pp-size:focus-visible,
+.dk-pp-choice:focus-visible { outline: 2px solid var(--dk-amber); outline-offset: 2px; }
+
+/* Body: two rows of six on every screen */
+.dk-pp-body { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.dk-pp .dk-pp-body .dk-pp-size { min-width: 0; padding: 0; }
+
+/* Pant: four across, the waist under the size */
+.dk-pp-pants { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dk-pp .dk-pp-pant {
+  height: 56px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.dk-pp-pant small { font-size: 11px; color: var(--dk-text-dim); }
+.dk-pp-pant.selected small { color: #5a534a; }
+
+/* Price options: boxes two across, the price under the name */
+.dk-pp-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.dk-pp-choice {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 16px;
+  font: 500 14px 'DM Sans', var(--dk-bn), sans-serif;
+  text-align: left;
+  border: 1px solid #3a3632;
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.dk-pp-choice b { font: 400 18px 'Playfair Display', var(--dk-bn), serif; }
+
+.dk-pp .dk-pp-choice,
+.dk-pp .dk-pp-choice:hover,
+.dk-pp .dk-pp-choice:focus {
+  background-color: transparent !important;
+  color: var(--dk-cream) !important;
+  box-shadow: none !important;
+}
+.dk-pp .dk-pp-choice b { color: var(--dk-text-soft); }
+.dk-pp .dk-pp-choice:hover { border-color: var(--dk-cream); }
+
+.dk-pp .dk-pp-choice.selected,
+.dk-pp .dk-pp-choice.selected:hover,
+.dk-pp .dk-pp-choice.selected:focus {
+  background-color: var(--dk-cream) !important;
+  border-color: var(--dk-cream);
+  color: var(--dk-black) !important;
+}
+.dk-pp .dk-pp-choice.selected b { color: #1E1A16; } /* the tag's own ink */
+
+.dk-pp .dk-pp-choice.is-out,
+.dk-pp .dk-pp-choice.is-out:hover {
+  color: var(--dk-text-dim) !important;
+  border-color: var(--dk-border);
+  cursor: not-allowed;
+}
 
 .dk-pp-msg {
   min-height: 20px;
-  margin: 10px 0 18px;
+  margin: -6px 0 18px;
   font-size: 13px;
   color: var(--dk-text-dim);
 }

@@ -84,7 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
   /* =====================================================
      PRODUCT PAGE (single-product.php, Day 5). One handler of each kind.
      Ids: dkMainImgEl, dkMainImgContainer, dkZoomHint, dkQtyInput, dkVarMsg,
-     dkAtcBtn, dkVariationId, dkPriceNow/From/Save/Was/Off, dkBuy, dkStickyAtc.
+     dkAtcBtn, dkVariationId, dkPriceNow/From/Save/Was/Off, dkBuy, dkStickyAtc;
+     option rows .dk-pp-opt (Day 9).
   ===================================================== */
   /* Photos: thumbnails swap the main photo */
   var mainImg = document.getElementById("dkMainImgEl");
@@ -140,18 +141,21 @@ document.addEventListener("DOMContentLoaded", function () {
       var v = parseInt(qty.value, 10) || 1;
       qty.value = v + 1;
     });
-  /* Sizes → variation → price tag, message and button */
-  var sizeGroup = document.querySelector(".dk-pp-sizes");
+  /* Options → variation → price tag, message and button (Day 9).
+     Rows (.dk-pp-opt): data-attr = a variation attribute (Set, Length, Sleeve inner, the
+     old Size); data-pick = body / pant, saved with the cart item (functions.php).
+     The pant row shows only when every variation still possible comes with a pant. */
+  var cartForm = document.querySelector("form.dk-cart-form");
   var vmsg = document.getElementById("dkVarMsg");
   var atc = document.getElementById("dkAtcBtn");
   var vid = document.getElementById("dkVariationId");
-  var cartForm = document.querySelector("form.dk-cart-form");
   var vars = [];
   if (cartForm) {
     try {
       vars = JSON.parse(cartForm.getAttribute("data-product_variations") || "[]");
     } catch (e) {}
   }
+  var optRows = cartForm ? [].slice.call(cartForm.querySelectorAll(".dk-pp-opt")) : [];
   var taka = function (n) {
     return "৳" + Math.round(n).toLocaleString("en-US");
   };
@@ -160,7 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
     vmsg.className = "dk-pp-msg" + (state ? " " + state : "");
     vmsg.textContent = text;
   };
-  var priceStart = null; // the tag as the page drew it, restored when no size is picked
+  var priceStart = null; // the tag as the page drew it, restored when nothing decides the price
   var setPrice = function (v) {
     var now = document.getElementById("dkPriceNow");
     var from = document.getElementById("dkPriceFrom");
@@ -196,75 +200,98 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
   };
-  if (sizeGroup && vars.length) {
-    var attr = sizeGroup.getAttribute("data-attr");
-    var hidden = attr ? document.getElementById(attr) : null;
-    sizeGroup.querySelectorAll(".dk-pp-size").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (this.classList.contains("is-out")) {
-          var cur = sizeGroup.querySelector(".dk-pp-size.selected");
-          setMsg(
-            "Size " + this.getAttribute("data-label") + " is sold out" +
-              (cur ? ". Size " + cur.getAttribute("data-label") + " is still selected" : ""),
-            "error"
-          );
-          return;
-        }
-        var picked = !this.classList.contains("selected");
-        sizeGroup.querySelectorAll(".dk-pp-size").forEach(function (b) {
-          b.classList.remove("selected");
-          b.setAttribute("aria-pressed", "false");
-        });
-        var val = "";
-        if (picked) {
-          this.classList.add("selected");
-          this.setAttribute("aria-pressed", "true");
-          val = this.getAttribute("data-value");
-        }
-        if (hidden) hidden.value = val;
-        var m = null;
-        if (val) {
-          for (var i = 0; i < vars.length; i++) {
-            var va = (vars[i].attributes && vars[i].attributes[attr]) || "";
-            if (va === "" || va.toLowerCase() === val.toLowerCase()) {
-              m = vars[i];
-              break;
-            }
-          }
-        }
-        if (!m) {
-          if (vid) vid.value = "";
-          setPrice(null);
-          setMsg("Pick a size");
-          if (atc) {
-            atc.disabled = true;
-            atc.textContent = "Select a size";
-          }
-          return;
-        }
-        var ok = m.is_purchasable && m.is_in_stock;
-        if (vid) vid.value = ok ? m.variation_id : "";
-        setMsg(
-          ok ? "Size " + this.getAttribute("data-label") : "Size " + this.getAttribute("data-label") + " is sold out",
-          ok ? "success" : "error"
-        );
-        if (atc) {
-          atc.disabled = !ok;
-          atc.textContent = ok ? "Add to cart" : "Sold out";
-        }
-        setPrice(m);
+  var pickedIn = function (row) {
+    return row.querySelector("button.selected");
+  };
+  var fits = function (v, attr, val) {
+    var va = (v.attributes && v.attributes[attr]) || "";
+    return va === "" || va.toLowerCase() === val.toLowerCase();
+  };
+  var firstMissing = null;
+  var updateOptions = function () {
+    var attrRows = optRows.filter(function (r) {
+      return r.hasAttribute("data-attr");
+    });
+    // Variations that still fit what is picked so far
+    var cands = vars.filter(function (v) {
+      return attrRows.every(function (r) {
+        var b = pickedIn(r);
+        return !b || fits(v, r.getAttribute("data-attr"), b.getAttribute("data-value"));
       });
     });
-  }
-  /* Submit: a variable product needs a size */
-  if (cartForm && sizeGroup) {
+    var pantRow = cartForm.querySelector('.dk-pp-opt[data-pick="pant"]');
+    if (pantRow && vars.length) {
+      pantRow.hidden = !(cands.length && cands.every(function (v) { return v.dk_pant; }));
+    }
+    var all = attrRows.every(function (r) { return pickedIn(r); });
+    var m = vars.length && all ? cands[0] || null : null;
+    // The price: the variation, or what every remaining one costs
+    var same = cands.length && cands.every(function (v) { return v.display_price === cands[0].display_price; });
+    setPrice(m || (attrRows.length && same && cands.length < vars.length ? cands[0] : null));
+
+    var parts = [];
+    firstMissing = null;
+    optRows.forEach(function (r) {
+      var b = pickedIn(r);
+      var inp = r.querySelector('input[type="hidden"]');
+      if (inp) inp.value = b && !r.hidden ? b.getAttribute("data-value") : "";
+      if (r.hidden) return;
+      if (b) parts.push(b.getAttribute("data-sum"));
+      else if (!firstMissing) firstMissing = r;
+    });
+    var ok = !firstMissing && (!vars.length || (m && m.is_purchasable && m.is_in_stock));
+    if (vid) vid.value = ok && m ? m.variation_id : "";
+    if (firstMissing) {
+      var label = firstMissing.getAttribute("data-label").toLowerCase();
+      setMsg(parts.length ? parts.join(" · ") : "Pick your " + label);
+      if (atc) {
+        atc.disabled = true;
+        atc.textContent = "Select " + label;
+      }
+    } else if (!ok) {
+      setMsg(parts.join(" · ") + " is sold out", "error");
+      if (atc) {
+        atc.disabled = true;
+        atc.textContent = "Sold out";
+      }
+    } else {
+      setMsg(parts.join(" · "), "success");
+      if (atc) {
+        atc.disabled = false;
+        atc.textContent = "Add to cart";
+      }
+    }
+  };
+  if (cartForm && optRows.length) {
+    optRows.forEach(function (row) {
+      row.querySelectorAll("button[data-value]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (this.classList.contains("is-out")) {
+            setMsg(this.getAttribute("data-sum") + " is sold out", "error");
+            return;
+          }
+          row.querySelectorAll("button[data-value]").forEach(function (b) {
+            b.classList.remove("selected");
+            b.setAttribute("aria-pressed", "false");
+          });
+          this.classList.add("selected");
+          this.setAttribute("aria-pressed", "true");
+          updateOptions();
+        });
+      });
+    });
+    updateOptions();
+    /* Submit: every row picked */
     cartForm.addEventListener("submit", function (e) {
-      if (vid && !vid.value) {
+      updateOptions();
+      if (firstMissing || (vid && !vid.value)) {
         e.preventDefault();
-        setMsg("Pick a size first", "error");
-        sizeGroup.style.animation = "none";
-        sizeGroup.offsetHeight;
-        sizeGroup.style.animation = "dkShake 0.4s ease";
+        var g = (firstMissing || cartForm).querySelector("[role=group]");
+        if (g) {
+          g.style.animation = "none";
+          g.offsetHeight;
+          g.style.animation = "dkShake 0.4s ease";
+        }
       }
     });
   }

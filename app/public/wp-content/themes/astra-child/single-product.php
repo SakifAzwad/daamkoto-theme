@@ -3,13 +3,16 @@
  * Daam Koto — Single product (Day 5).
  *
  * Crumbs → gallery | info (category, title, the paper price tag, short description,
- * sizes, qty + add to cart, delivery/payment/exchange with policy links, Details /
+ * options, qty + add to cart, delivery/payment/exchange with policy links, Details /
  * Size guide / Reviews (only when there are some)) → More like this. Phones: sticky buy bar.
+ * Options (Day 9): each variation attribute is a row (Set, Length, Sleeve inner as boxes,
+ * the old Size as chips); then Body size and Pant size, plain attributes picked here and
+ * saved with the cart item (functions.php, PRODUCT OPTIONS).
  * Styles: assets/product.css (.dk-pp-*); the related cards reuse shop.css (.dk-sp-*).
  * JS: assets/slider.js, "PRODUCT PAGE" (ids dkMainImgEl, dkQtyInput, dkAtcBtn, …).
  *
  * Rules from past bugs: the form is class="cart dk-cart-form", NEVER variations_form
- * (WooCommerce hides that until its own JS runs). One size selector, one #dkVarMsg.
+ * (WooCommerce hides that until its own JS runs). One form, one #dkVarMsg.
  * The footer comes from get_footer() only.
  */
 get_header();
@@ -51,37 +54,68 @@ while (have_posts()) : the_post();
     $on_sale = $product->is_on_sale() && $reg > $now;
     $tk = function ($n) { return '৳' . number_format((float) $n, 0); };
 
-    // ── Sizes: in the order set in Products → Attributes → Size; sold-out sizes marked
+    // ── Options. Variation attributes, each a row: values in the order set in Products →
+    // Attributes, sold-out ones marked, a price on each box when the prices tell them apart.
     $variations = $is_variable ? $product->get_available_variations() : array();
-    $attrs      = $is_variable ? $product->get_variation_attributes() : array();
-    $sizes      = array();
-    $attr_key   = '';
-    if ($is_variable && $attrs && $variations) {
-        $attr_name = isset($attrs['pa_size']) ? 'pa_size' : array_key_first($attrs);
-        $attr_key  = 'attribute_' . sanitize_title($attr_name);
-        $values    = $attrs[$attr_name];
-        if (taxonomy_exists($attr_name)) {
-            $terms  = wc_get_product_terms($pid, $attr_name, array('fields' => 'all'));
-            $labels = array();
-            foreach ($terms as $t) {
-                if (in_array($t->slug, $values, true)) $labels[$t->slug] = $t->name;
-            }
-        } else {
-            $labels = array_combine($values, $values);
-        }
-        foreach ($labels as $slug => $label) {
-            $in = false;
-            foreach ($variations as $v) {
-                $va = isset($v['attributes'][$attr_key]) ? $v['attributes'][$attr_key] : '';
-                if (($va === '' || $va === $slug) && $v['is_in_stock'] && $v['is_purchasable']) {
-                    $in = true;
-                    break;
+    $rows       = array();
+    if ($is_variable && $variations) {
+        $defaults = $product->get_default_attributes();
+        foreach ($product->get_variation_attributes() as $attr_name => $values) {
+            $key = 'attribute_' . sanitize_title($attr_name);
+            if (taxonomy_exists($attr_name)) {
+                $labels = array();
+                foreach (wc_get_product_terms($pid, $attr_name, array('fields' => 'all')) as $t) {
+                    if (in_array($t->slug, $values, true)) $labels[$t->slug] = $t->name;
                 }
+            } else {
+                $labels = array_combine($values, $values);
             }
-            $sizes[] = array('slug' => $slug, 'label' => strtoupper($label), 'in' => $in);
+            $opts   = array();
+            $prices = array();
+            foreach ($labels as $slug => $label) {
+                $in = false;
+                $p  = array();
+                foreach ($variations as $v) {
+                    $va = isset($v['attributes'][$key]) ? $v['attributes'][$key] : '';
+                    if ($va !== '' && strtolower($va) !== strtolower($slug)) continue;
+                    $p[(string) $v['display_price']] = true;
+                    if ($v['is_in_stock'] && $v['is_purchasable']) $in = true;
+                }
+                $price  = count($p) === 1 ? (float) array_keys($p)[0] : null;
+                $opts[] = array('slug' => $slug, 'label' => $label, 'in' => $in, 'price' => $price);
+                $prices[(string) $price] = true;
+            }
+            $chips = ($attr_name === 'pa_size');
+            $show_price = !$chips && count($prices) > 1 && !isset($prices['']);
+            $def = isset($defaults[sanitize_title($attr_name)]) ? $defaults[sanitize_title($attr_name)] : '';
+            $rows[] = array(
+                'key'     => $key,
+                'label'   => wc_attribute_label($attr_name, $product),
+                'opts'    => $opts,
+                'chips'   => $chips,
+                'prices'  => $show_price,
+                'default' => $def,
+            );
         }
     }
-    $has_sizes = (bool) $sizes;
+    // Body and pant sizes (pa_body, pa_pant): picked here, not variations. The pant row
+    // shows for the variations ticked "Comes with a pant" (slider.js decides).
+    $picks     = dk_pick_terms($pid);
+    $has_opts  = $rows || $picks;
+
+    // ── Size guide: the product's own numbers (Product data → Size guide), the body range
+    // and the pant sizes' waists (Products → Attributes → Pant size → description).
+    $sg_sleeve = trim((string) $product->get_meta('_dk_sg_sleeve'));
+    $sg_length = trim((string) $product->get_meta('_dk_sg_length'));
+    $sg_pant   = trim((string) $product->get_meta('_dk_sg_pant_length'));
+    $sg_chest  = '';
+    if (!empty($picks['body'])) {
+        $first    = reset($picks['body'])->name;
+        $last     = end($picks['body'])->name;
+        $sg_chest = $first === $last ? $first : $first . '–' . $last;
+    }
+    $has_top_guide = ($sg_chest !== '' || $sg_sleeve !== '' || $sg_length !== '');
+    $has_guide     = $has_top_guide || !empty($picks['pant']);
 
     // ── Payment: the methods switched on in WooCommerce → Settings → Payments (today: Cash on
     // delivery; bKash from Day 9). Not get_available_payment_gateways(): with an empty cart COD
@@ -187,50 +221,74 @@ while (have_posts()) : the_post();
             <?php if (!$product->is_in_stock()) : ?>
                 <p class="dk-pp-soldout">Sold out. New pieces arrive every week.</p>
 
-            <?php elseif ($has_sizes) : ?>
-                <div class="dk-pp-sizehead">
-                    <span class="dk-pp-label" id="dkSizeLabel">Size</span>
-                    <a class="dk-pp-guide-link" href="#dkSizeGuide" data-dk-open="dkSizeGuide">Size guide</a>
-                </div>
-                <div class="dk-pp-sizes" role="group" aria-labelledby="dkSizeLabel" data-attr="<?php echo esc_attr($attr_key); ?>">
-                    <?php foreach ($sizes as $s) : ?>
-                    <button type="button" class="dk-pp-size<?php echo $s['in'] ? '' : ' is-out'; ?>" data-value="<?php echo esc_attr($s['slug']); ?>" data-label="<?php echo esc_attr($s['label']); ?>" aria-pressed="false"<?php echo $s['in'] ? '' : ' aria-disabled="true" title="Sold out"'; ?>><?php echo esc_html($s['label']); ?></button>
-                    <?php endforeach; ?>
-                </div>
-                <p class="dk-pp-msg" id="dkVarMsg" aria-live="polite">Pick a size</p>
-
+            <?php else : ?>
                 <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>"
                       data-product_id="<?php echo absint($pid); ?>"
                       data-product_variations="<?php echo esc_attr(wp_json_encode($variations)); ?>">
-                    <select name="<?php echo esc_attr($attr_key); ?>" id="<?php echo esc_attr($attr_key); ?>" hidden style="display:none !important;">
-                        <option value="">Choose</option>
-                        <?php foreach ($sizes as $s) : ?>
-                        <option value="<?php echo esc_attr($s['slug']); ?>"><?php echo esc_html($s['label']); ?></option>
-                        <?php endforeach; ?>
-                    </select>
+
+                    <?php foreach ($rows as $i => $r) : ?>
+                    <div class="dk-pp-opt" data-attr="<?php echo esc_attr($r['key']); ?>" data-label="<?php echo esc_attr($r['label']); ?>">
+                        <div class="dk-pp-opthead">
+                            <span class="dk-pp-label" id="dkOpt<?php echo (int) $i; ?>"><?php echo esc_html($r['label']); ?></span>
+                            <?php if ($r['chips'] && $has_guide) : ?><a class="dk-pp-guide-link" href="#dkSizeGuide" data-dk-open="dkSizeGuide">Size guide</a><?php endif; ?>
+                        </div>
+                        <div class="<?php echo $r['chips'] ? 'dk-pp-sizes' : 'dk-pp-choices'; ?>" role="group" aria-labelledby="dkOpt<?php echo (int) $i; ?>">
+                            <?php foreach ($r['opts'] as $o) :
+                                $sel  = $o['in'] && strtolower($r['default']) === strtolower($o['slug']);
+                                $name = $r['chips'] ? strtoupper($o['label']) : $o['label'];
+                                $sum  = $r['chips'] ? 'Size ' . $name : $name; ?>
+                            <button type="button" class="<?php echo $r['chips'] ? 'dk-pp-size' : 'dk-pp-choice'; ?><?php echo $o['in'] ? '' : ' is-out'; ?><?php echo $sel ? ' selected' : ''; ?>" data-value="<?php echo esc_attr($o['slug']); ?>" data-label="<?php echo esc_attr($name); ?>" data-sum="<?php echo esc_attr($sum); ?>" aria-pressed="<?php echo $sel ? 'true' : 'false'; ?>"<?php echo $o['in'] ? '' : ' aria-disabled="true" title="Sold out"'; ?>><?php echo esc_html($name); ?><?php if ($r['prices']) : ?><b><?php echo esc_html($tk($o['price'])); ?></b><?php endif; ?></button>
+                            <?php endforeach; ?>
+                        </div>
+                        <input type="hidden" name="<?php echo esc_attr($r['key']); ?>" value="" />
+                    </div>
+                    <?php endforeach; ?>
+
+                    <?php if (!empty($picks['body'])) : ?>
+                    <div class="dk-pp-opt" data-pick="body" data-label="Body size">
+                        <div class="dk-pp-opthead">
+                            <span class="dk-pp-label" id="dkOptBody">Body size</span>
+                            <span class="dk-pp-opthint">Chest, inches<?php if ($has_guide) : ?> · <a class="dk-pp-guide-link" href="#dkSizeGuide" data-dk-open="dkSizeGuide">Size guide</a><?php endif; ?></span>
+                        </div>
+                        <div class="dk-pp-sizes dk-pp-body" role="group" aria-labelledby="dkOptBody">
+                            <?php foreach ($picks['body'] as $t) : ?>
+                            <button type="button" class="dk-pp-size" data-value="<?php echo esc_attr($t->slug); ?>" data-label="<?php echo esc_attr($t->name); ?>" data-sum="<?php echo esc_attr('Body ' . $t->name); ?>" aria-pressed="false"><?php echo esc_html($t->name); ?></button>
+                            <?php endforeach; ?>
+                        </div>
+                        <input type="hidden" name="dk_body" value="" />
+                    </div>
+                    <?php endif; ?>
+
+                    <?php if (!empty($picks['pant'])) : ?>
+                    <div class="dk-pp-opt" data-pick="pant" data-label="Pant size"<?php echo $is_variable ? ' hidden' : ''; ?>>
+                        <div class="dk-pp-opthead">
+                            <span class="dk-pp-label" id="dkOptPant">Pant size</span>
+                            <span class="dk-pp-opthint">Waist, inches</span>
+                        </div>
+                        <div class="dk-pp-sizes dk-pp-pants" role="group" aria-labelledby="dkOptPant">
+                            <?php foreach ($picks['pant'] as $t) : ?>
+                            <button type="button" class="dk-pp-size dk-pp-pant" data-value="<?php echo esc_attr($t->slug); ?>" data-label="<?php echo esc_attr($t->name); ?>" data-sum="<?php echo esc_attr('Pant ' . $t->name); ?>" aria-pressed="false"><?php echo esc_html($t->name); ?><?php if ($t->description) : ?><small><?php echo esc_html($t->description); ?></small><?php endif; ?></button>
+                            <?php endforeach; ?>
+                        </div>
+                        <input type="hidden" name="dk_pant" value="" />
+                    </div>
+                    <?php endif; ?>
+
+                    <?php if ($has_opts) : ?><p class="dk-pp-msg" id="dkVarMsg" aria-live="polite"></p><?php endif; ?>
+
                     <div class="dk-pp-row">
                         <div class="dk-pp-qty">
                             <button type="button" class="dk-qty-minus" aria-label="One less">&minus;</button>
                             <input type="number" name="quantity" value="1" min="1" id="dkQtyInput" aria-label="Quantity" />
                             <button type="button" class="dk-qty-plus" aria-label="One more">+</button>
                         </div>
-                        <button type="submit" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn" disabled>Select a size</button>
+                        <button type="submit" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn"<?php echo $has_opts ? ' disabled' : ''; ?>><?php echo $has_opts ? 'Select a size' : 'Add to cart'; ?></button>
                     </div>
                     <input type="hidden" name="add-to-cart" value="<?php echo absint($pid); ?>" />
+                    <?php if ($is_variable) : ?>
                     <input type="hidden" name="product_id" value="<?php echo absint($pid); ?>" />
                     <input type="hidden" name="variation_id" id="dkVariationId" value="" />
-                </form>
-
-            <?php else : ?>
-                <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>">
-                    <div class="dk-pp-row">
-                        <div class="dk-pp-qty">
-                            <button type="button" class="dk-qty-minus" aria-label="One less">&minus;</button>
-                            <input type="number" name="quantity" value="1" min="1" id="dkQtyInput" aria-label="Quantity" />
-                            <button type="button" class="dk-qty-plus" aria-label="One more">+</button>
-                        </div>
-                        <button type="submit" name="add-to-cart" value="<?php echo absint($pid); ?>" class="dk-pp-atc single_add_to_cart_button" id="dkAtcBtn">Add to cart</button>
-                    </div>
+                    <?php endif; ?>
                 </form>
             <?php endif; ?>
             </div>
@@ -257,21 +315,26 @@ while (have_posts()) : the_post();
                 </details>
                 <?php endif; ?>
 
-                <?php if ($has_sizes) : ?>
+                <?php if ($has_guide) : ?>
                 <details id="dkSizeGuide">
                     <summary><span>Size guide</span></summary>
                     <div class="dk-pp-panel">
-                        <?php /* PLACEHOLDER measurements: replace with the client's real ones (docs/backlog.md). */ ?>
+                        <?php if ($has_top_guide) : ?>
                         <table class="dk-pp-table">
-                            <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Length</th><th>Sleeve</th></tr></thead>
+                            <thead><tr><th>Top</th><th>Chest</th><th>Sleeve</th><th>Length</th></tr></thead>
+                            <tbody><tr><td>All sizes</td><td><?php echo esc_html($sg_chest ?: '—'); ?></td><td><?php echo esc_html($sg_sleeve ?: '—'); ?></td><td><?php echo esc_html($sg_length ?: '—'); ?></td></tr></tbody>
+                        </table>
+                        <?php endif; ?>
+                        <?php if (!empty($picks['pant'])) : ?>
+                        <table class="dk-pp-table">
+                            <thead><tr><th>Pant</th><th>Waist</th><th>Length</th></tr></thead>
                             <tbody>
-                                <tr><td>S</td><td>36</td><td>30</td><td>42</td><td>22</td></tr>
-                                <tr><td>M</td><td>38</td><td>32</td><td>43</td><td>22.5</td></tr>
-                                <tr><td>L</td><td>40</td><td>34</td><td>44</td><td>23</td></tr>
-                                <tr><td>XL</td><td>42</td><td>36</td><td>45</td><td>23.5</td></tr>
-                                <tr><td>XXL</td><td>44</td><td>38</td><td>46</td><td>24</td></tr>
+                                <?php foreach ($picks['pant'] as $t) : ?>
+                                <tr><td><?php echo esc_html($t->name); ?></td><td><?php echo esc_html($t->description ?: '—'); ?></td><td><?php echo esc_html($sg_pant ?: '—'); ?></td></tr>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
+                        <?php endif; ?>
                         <p class="dk-pp-note">Inches. Between two sizes? Take the larger one.</p>
                     </div>
                 </details>
@@ -307,7 +370,7 @@ while (have_posts()) : the_post();
 <!-- PHONES: sticky buy bar (slider.js shows it once the photo scrolls away) -->
 <div class="dk-pp-bar" id="dkStickyAtc">
     <div class="dk-pp-bar-name"><?php echo esc_html($product->get_name()); ?><b><?php echo esc_html(($max > $now ? 'From ' : '') . $tk($now)); ?></b></div>
-    <a class="dk-pp-bar-btn" href="#dkBuy"><?php echo $product->is_in_stock() ? ($has_sizes ? 'Select size' : 'Add to cart') : 'Sold out'; ?></a>
+    <a class="dk-pp-bar-btn" href="#dkBuy"><?php echo $product->is_in_stock() ? ($has_opts ? 'Select size' : 'Add to cart') : 'Sold out'; ?></a>
 </div>
 
 <?php endwhile;

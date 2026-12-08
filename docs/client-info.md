@@ -30,7 +30,7 @@ WhatsApp icon, the thank-you page, and the policy pages.
 | | What | Placeholder now (where) | Status |
 |---|---|---|---|
 | 8 | ৳70 for the **whole Chittagong district**, or only the city? | ৳70 district-wide (shipping zones, everywhere) | ❓ |
-| 9 | Delivery days | 1–3 days Chittagong district, 3–7 elsewhere (home, product, checkout, thank-you, contact, policy) | ❓ |
+| 9 | Delivery days | 1–3 days Chittagong district, 3–7 elsewhere (home, product, checkout, thank-you, contact, policy). Her Facebook posts say 15–25 days; stock is ready now (Sakif, 8 Dec), terms unchanged for now | ❓ |
 | 10 | How soon an order is sent out | "within 24 hours" (Delivery policy) | ❓ |
 | 11 | Courier she uses (Pathao, Steadfast, RedX…) | "our courier" (Delivery and Privacy policies) | ❓ |
 | 12 | Does the rider call before coming? Does she call/SMS to confirm orders, or send tracking? | "The rider calls you before coming" (Delivery policy); no confirmation call promised anywhere | ❓ |
@@ -56,8 +56,9 @@ WhatsApp icon, the thank-you page, and the policy pages.
 
 | | What | Placeholder now (where) | Status |
 |---|---|---|---|
-| 20 | Real product photos + descriptions | 14 demo products (`dk-demo`), AI images with a watermark | ❓ |
-| 21 | Size guide measurements (per category if they differ) | invented numbers (product page) | ❓ |
+| 20 | Real product photos + descriptions | 8 real products added (Day 9); 14 demo products (`dk-demo`) still there; send the rest the same way (photos + post) | ❓ the rest |
+| 21 | Size guide measurements (per category if they differ) | from her posts, per product (Day 9: Size guide tab) | ✅ 8 Dec |
+| 21a | "Body 32–54" is the chest in inches? | product page says "Chest, inches" | ❓ confirm |
 | 22 | Midi dress: Fusion or its own Dress category? Dupattas: a category? | not in the tree | ❓ |
 | 23 | What should "Sale" show? | links to the whole shop | ❓ |
 | 24 | Reviews: wanted? | hidden until a product has one | ❓ |

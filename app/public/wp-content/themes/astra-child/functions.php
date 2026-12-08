@@ -259,18 +259,8 @@ function dk_custom_cart() {
                     $link   = $product->is_visible() ? $product->get_permalink($item) : '';
                     $parent = wc_get_product($product->is_type('variation') ? $product->get_parent_id() : $item['product_id']);
                     $name   = $parent ? $parent->get_name() : $product->get_name(); // never "Name - XXL"
-                    $meta   = array();
-                    if (!empty($item['variation']) && is_array($item['variation'])) {
-                        foreach ($item['variation'] as $attr_key => $val) {
-                            if ($val === '') continue;
-                            $tax = str_replace('attribute_', '', $attr_key);
-                            if (taxonomy_exists($tax)) {
-                                $t = get_term_by('slug', $val, $tax);
-                                if ($t && !is_wp_error($t)) $val = $t->name;
-                            }
-                            $meta[] = wc_attribute_label($tax) . ' ' . strtoupper($val);
-                        }
-                    }
+                    $meta   = dk_line_meta(isset($item['variation']) ? $item['variation'] : array(),
+                        isset($item['dk_body']) ? $item['dk_body'] : '', isset($item['dk_pant']) ? $item['dk_pant'] : '');
                 ?>
                     <li class="dk-ca-item" data-key="<?php echo esc_attr($key); ?>">
                         <a class="dk-ca-thumb" href="<?php echo esc_url($link ?: '#'); ?>" tabindex="-1" aria-hidden="true"><?php echo $product->get_image('woocommerce_thumbnail'); ?></a>
@@ -382,10 +372,17 @@ add_filter('loop_shop_per_page', function() {
     return 12;
 }, 30);
 
-// "S–XXL": first and last size that has a variation, in the order set in
-// Products → Attributes → Size (get_variation_attributes() ignores that order).
+// "32–54" (Body size, Day 9) or "S–XXL": first and last size, in the order set in
+// Products → Attributes (get_variation_attributes() ignores that order).
 function dk_size_range($product) {
-    if (!$product || !$product->is_type('variable')) return '';
+    if (!$product) return '';
+    $picks = dk_pick_terms($product->get_id());
+    if (!empty($picks['body'])) {
+        $first = reset($picks['body'])->name;
+        $last  = end($picks['body'])->name;
+        return ($first === $last) ? $first : $first . '–' . $last;
+    }
+    if (!$product->is_type('variable')) return '';
     $attributes = $product->get_variation_attributes();
     if (empty($attributes['pa_size'])) return '';
     $ordered = wc_get_product_terms($product->get_id(), 'pa_size', array('fields' => 'slugs'));
@@ -535,6 +532,139 @@ function dk_sp_card($product) {
 
 
 /* ============================================================
+   PRODUCT OPTIONS (Day 9)
+   Price options are variations: Set (Full set / Single top), Length (Short / Long),
+   Sleeve inner. Body size (pa_body, 32–54) and Pant size (pa_pant, S–XL) are plain
+   attributes, NOT used for variations: one row of prices per product instead of 60.
+   The shopper picks them on the product page (single-product.php); they ride with the
+   cart item (dk_body / dk_pant) and are saved on the order line as "Body size" and
+   "Pant size" (shown in wp-admin, emails, thank-you). A variation's "Comes with a pant"
+   box decides whether the pant row shows. Size guide numbers: Product data → Size guide;
+   each pant size's waist: Products → Attributes → Pant size → the term's description.
+   Products themselves: scripts/day09-products.php.
+============================================================ */
+
+// The product's body and pant sizes, in the order set in Products → Attributes.
+function dk_pick_terms($product_id) {
+    $out = array();
+    foreach (array('body' => 'pa_body', 'pant' => 'pa_pant') as $pick => $tax) {
+        if (!taxonomy_exists($tax)) continue;
+        $terms = wc_get_product_terms($product_id, $tax, array('fields' => 'all'));
+        if ($terms && !is_wp_error($terms)) $out[$pick] = array_values($terms);
+    }
+    return $out;
+}
+
+// Does this pick of the product come with a pant? A simple product with pant sizes always does.
+function dk_needs_pant($variation_id) {
+    return $variation_id ? get_post_meta($variation_id, '_dk_has_pant', true) === 'yes' : true;
+}
+
+// The picked term's name, or '' when the posted value isn't one of the product's sizes.
+function dk_posted_pick($pick, $terms) {
+    $val = isset($_REQUEST['dk_' . $pick]) ? sanitize_title(wp_unslash($_REQUEST['dk_' . $pick])) : '';
+    foreach ($terms as $t) {
+        if ($val !== '' && $t->slug === $val) return $t->name;
+    }
+    return '';
+}
+
+// "Full set", "With sleeve inner", "Size L", then "Body 38", "Pant M": the cart, checkout
+// and thank-you lines.
+function dk_line_meta($variation, $body = '', $pant = '') {
+    $out = array();
+    foreach ((array) $variation as $attr_key => $val) {
+        if ($val === '' || $val === null) continue;
+        $tax  = str_replace('attribute_', '', $attr_key);
+        $name = $val;
+        if (taxonomy_exists($tax)) {
+            $t = get_term_by('slug', $val, $tax);
+            if ($t && !is_wp_error($t)) $name = $t->name;
+        }
+        $out[] = ($tax === 'pa_size') ? 'Size ' . strtoupper($name) : $name;
+    }
+    if ($body !== '') $out[] = 'Body ' . $body;
+    if ($pant !== '') $out[] = 'Pant ' . $pant;
+    return $out;
+}
+
+// No adding to the cart without the sizes (the page's button already waits for them).
+add_filter('woocommerce_add_to_cart_validation', function ($passed, $product_id, $qty, $variation_id = 0) {
+    if (!$passed) return $passed;
+    foreach (dk_pick_terms($product_id) as $pick => $terms) {
+        if ($pick === 'pant' && !dk_needs_pant($variation_id)) continue;
+        if (dk_posted_pick($pick, $terms) === '') {
+            wc_add_notice($pick === 'body' ? 'Pick your body size.' : 'Pick your pant size.', 'error');
+            return false;
+        }
+    }
+    return $passed;
+}, 10, 4);
+
+// The picks ride with the cart item (a different size is a different line).
+add_filter('woocommerce_add_cart_item_data', function ($data, $product_id, $variation_id) {
+    foreach (dk_pick_terms($product_id) as $pick => $terms) {
+        if ($pick === 'pant' && !dk_needs_pant($variation_id)) continue;
+        $name = dk_posted_pick($pick, $terms);
+        if ($name !== '') $data['dk_' . $pick] = $name;
+    }
+    return $data;
+}, 10, 3);
+
+// WooCommerce's own lists (mini cart, anything not rewritten by the theme).
+add_filter('woocommerce_get_item_data', function ($data, $item) {
+    if (!empty($item['dk_body'])) $data[] = array('key' => 'Body size', 'value' => $item['dk_body']);
+    if (!empty($item['dk_pant'])) $data[] = array('key' => 'Pant size', 'value' => $item['dk_pant']);
+    return $data;
+}, 10, 2);
+
+// On the order line: wp-admin, the emails and the thank-you page read these.
+add_action('woocommerce_checkout_create_order_line_item', function ($item, $key, $values) {
+    if (!empty($values['dk_body'])) $item->add_meta_data('Body size', $values['dk_body'], true);
+    if (!empty($values['dk_pant'])) $item->add_meta_data('Pant size', $values['dk_pant'], true);
+}, 10, 3);
+
+// slider.js shows the pant row only for variations that come with a pant.
+add_filter('woocommerce_available_variation', function ($data, $product, $variation) {
+    $data['dk_pant'] = $variation->get_meta('_dk_has_pant') === 'yes';
+    return $data;
+}, 10, 3);
+
+// wp-admin → Variations: a "Comes with a pant" box next to Enabled / Virtual.
+add_action('woocommerce_variation_options', function ($loop, $variation_data, $variation) {
+    $on = get_post_meta($variation->ID, '_dk_has_pant', true) === 'yes';
+    printf(
+        '<label class="tips" data-tip="%s">Comes with a pant <input type="checkbox" class="checkbox" name="dk_has_pant[%d]"%s /></label>',
+        esc_attr('Shows the Pant size row on the product page'),
+        (int) $loop,
+        checked($on, true, false)
+    );
+}, 10, 3);
+add_action('woocommerce_save_product_variation', function ($variation_id, $i) {
+    update_post_meta($variation_id, '_dk_has_pant', isset($_POST['dk_has_pant'][$i]) ? 'yes' : 'no'); // phpcs:ignore
+}, 10, 2);
+
+// wp-admin → Product data → "Size guide" tab (the General tab is hidden on variable products).
+add_filter('woocommerce_product_data_tabs', function ($tabs) {
+    $tabs['dk_size_guide'] = array('label' => 'Size guide', 'target' => 'dk_size_guide_data', 'class' => array(), 'priority' => 65);
+    return $tabs;
+});
+add_action('woocommerce_product_data_panels', function () {
+    echo '<div id="dk_size_guide_data" class="panel woocommerce_options_panel hidden"><div class="options_group">';
+    woocommerce_wp_text_input(array('id' => '_dk_sg_sleeve', 'label' => 'Sleeve (inches)', 'placeholder' => '21'));
+    woocommerce_wp_text_input(array('id' => '_dk_sg_length', 'label' => 'Top length (inches)', 'placeholder' => '38, or Short 30 · Long 34'));
+    woocommerce_wp_text_input(array('id' => '_dk_sg_pant_length', 'label' => 'Pant length (inches)', 'placeholder' => '39'));
+    echo '<p class="form-field"><span class="description">Chest comes from the Body sizes in the Attributes tab. Each pant size&#8217;s waist: Products &rarr; Attributes &rarr; Pant size. Empty fields show a dash.</span></p>';
+    echo '</div></div>';
+});
+add_action('woocommerce_admin_process_product_object', function ($product) {
+    foreach (array('_dk_sg_sleeve', '_dk_sg_length', '_dk_sg_pant_length') as $k) {
+        if (isset($_POST[$k])) $product->update_meta_data($k, sanitize_text_field(wp_unslash($_POST[$k]))); // phpcs:ignore
+    }
+});
+
+
+/* ============================================================
    CART + CHECKOUT (Day 6)
    Classic checkout: the Checkout page holds [woocommerce_checkout];
    page-checkout.php wraps it in .dk-co (assets/checkout.css).
@@ -674,20 +804,14 @@ add_filter('woocommerce_cart_shipping_method_full_label', function($label, $meth
     return '<span class="dk-co-rate">' . esc_html($method->get_label()) . '</span> ' . wc_price($method->cost + $method->get_shipping_tax());
 }, 10, 2);
 
-// Order lines on the checkout: photo, the parent name, "Size L · Qty 1".
+// Order lines on the checkout: photo, the parent name, "Full set · Body 38 · Pant M · Qty 1".
 add_filter('woocommerce_cart_item_name', function($name, $item, $key) {
     if (!is_checkout() || is_wc_endpoint_url()) return $name;
     $product = $item['data'];
     $parent  = wc_get_product($product->is_type('variation') ? $product->get_parent_id() : $item['product_id']);
-    $meta    = array();
-    if (!empty($item['variation'])) {
-        foreach ($item['variation'] as $attr_key => $val) {
-            if ($val === '') continue;
-            $tax = str_replace('attribute_', '', $attr_key);
-            $meta[] = wc_attribute_label($tax) . ' ' . strtoupper($val);
-        }
-    }
-    $meta[] = 'Qty ' . (int) $item['quantity'];
+    $meta    = dk_line_meta(isset($item['variation']) ? $item['variation'] : array(),
+        isset($item['dk_body']) ? $item['dk_body'] : '', isset($item['dk_pant']) ? $item['dk_pant'] : '');
+    $meta[]  = 'Qty ' . (int) $item['quantity'];
     return '<span class="dk-co-thumb">' . $product->get_image('thumbnail') . '</span>'
         . '<span class="dk-co-line">' . esc_html($parent ? $parent->get_name() : $product->get_name())
         . '<small>' . esc_html(implode(' · ', $meta)) . '</small></span>';
@@ -823,14 +947,9 @@ function dk_thankyou_body($order_id) {
                 <?php foreach ($order->get_items() as $item) :
                     $product = $item->get_product();
                     $parent  = ($product && $product->is_type('variation')) ? wc_get_product($product->get_parent_id()) : $product;
-                    $meta    = array();
-                    if ($product && $product->is_type('variation')) {
-                        foreach ($product->get_variation_attributes() as $key => $val) {
-                            if ($val === '') continue;
-                            $meta[] = wc_attribute_label(str_replace('attribute_', '', $key)) . ' ' . strtoupper($val);
-                        }
-                    }
-                    $meta[] = 'Qty ' . (int) $item->get_quantity();
+                    $meta    = dk_line_meta(($product && $product->is_type('variation')) ? $product->get_variation_attributes() : array(),
+                        (string) $item->get_meta('Body size'), (string) $item->get_meta('Pant size'));
+                    $meta[]  = 'Qty ' . (int) $item->get_quantity();
                     $link   = ($parent && $parent->is_visible()) ? $parent->get_permalink() : '';
                     ?>
                     <li>

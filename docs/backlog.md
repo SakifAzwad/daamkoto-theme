@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 6, 7 Dec 2026).
+delivered (last: Day 9, 8 Dec 2026).
 
 ## Settled
 
@@ -29,14 +29,15 @@ comes first.
 | 4 ✅ | **Shop**: client's category tree (Ethnic / Fusion / Saree / Homewear), দাম কতো? price tags, cards like New arrivals, tailor's-sketch placeholders, 14 demo products (`dk-demo`); homepage fixes (sizes, scroll-to-top, footer links, messages, 4 category tiles) | — |
 | 5 ✅ | **Product page**: price as the paper tag, sizes in order with sold-out marked, live payment line, Details/Size guide/Delivery/Reviews sections, More like this from the same category, notices | — |
 | 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email required, BD phone check), thank-you page, delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,206 lines | — |
-| 7 | **About** ✅ (500+ customers, real facts) **+ Contact** ✅ (no form, details placeholders) | — |
+| 7 ✅ | **About** (500+ customers, real facts) **+ Contact** (no form, details placeholders) | — |
 | 8 ✅ | **Policy pages**: one template (side menu, Questions box, Last updated), text rewritten with marked placeholders (`scripts/day08-policies.php`); `docs/client-info.md` started; thank-you page was done in Day 6 v11 | — |
+| 9 ✅ | **First real products** (8): price options as variations (Set / Length / Sleeve inner), Body size 32–54 and Pant size S–XL picked on the product page and saved on the order, per-product size guide, `scripts/day09-products.php` | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
-| 9 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |
-| 10 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text (Customizer), Shop Manager login, WP Mail SMTP, My Account, 404, search | — |
-| 11 | **Real content swap:** photos, copy, contact details, reviews, packaging photo, logo | Client content |
-| 12 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console | Domain + hosting |
-| 13 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
+| 10 | **bKash:** block vs classic checkout, gateway plugin, sandbox flow, payment wording everywhere | PGW sandbox credentials |
+| 11 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text (Customizer), Shop Manager login, WP Mail SMTP, My Account, 404, search | — |
+| 12 | **Real content swap:** the rest of her products (same setup as Day 9), copy, contact details, reviews, packaging photo | Client content |
+| 13 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console | Domain + hosting |
+| 14 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
 
 ## Optional (offer to the client, priced separately or after launch)
 

@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 6, 7 Dec 2026)
+# Handoff: starting a new chat (after Day 9, 8 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -30,7 +30,11 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   **phone, email, studio, hours are placeholders, replace before handover.** `docs/day-07.md`.
 - **Day 8** (policies): `page-policy.php` + `assets/policy.css` (`.dk-pol-*`) for the four policy pages, text from
   `scripts/day08-policies.php`, placeholders as `<span class="dk-ph">`. `docs/day-08.md`.
-- **Next:** the client sees the whole site (answers go into `docs/client-info.md`), then Day 9: bKash.
+- **Day 9** (real products): the client's first 8 products from `scripts/day09-products.php` (photos in `content/day09/`,
+  outside Git). Price options are variations (`pa_set`, `pa_length`, `pa_sleeve-inner`); **Body size** (`pa_body`, 32–54)
+  and **Pant size** (`pa_pant`, S–XL) are plain attributes picked on the product page and saved on the order line. A
+  variation's "Comes with a pant" box shows the pant row; Product data → **Size guide** tab holds the numbers. `docs/day-09.md`.
+- **Next:** the client sees the whole site (answers go into `docs/client-info.md`), then Day 10: bKash.
 
 ## Repo
 
@@ -81,7 +85,9 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 - Never hardcode a footer in a template: `get_footer()` only.
 - The add-to-cart form is `class="cart dk-cart-form"`, never `variations_form`.
 - Watch for duplicated blocks when patching templates.
-- Cart and checkout are block-based: `.wc-block-*` selectors can change with WooCommerce updates.
+- Cart is `[dk_cart]`, checkout is WooCommerce's classic `[woocommerce_checkout]` (since Day 6), not blocks.
+- New products: price options as variations, sizes as plain attributes (`pa_body`, `pa_pant`), never sizes as variations
+  (Day 9). Line text for cart, checkout and thank-you comes from `dk_line_meta()`.
 - `wp product list` doesn't exist: `wp post list --post_type=product`.
 - `get_variation_attributes()` keys are `pa_size`, not `attribute_pa_size`.
 - WooCommerce stores term names HTML-encoded (`Fusion &amp; Tunics`): decode before `strtoupper()`.

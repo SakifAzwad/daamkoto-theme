@@ -114,7 +114,7 @@ if ($dk_parent) {
     <?php
     // ── Filter bar ──
     $dk_bands  = dk_sp_price_bands($dk_term, $dk_keep);
-    $dk_sizes  = get_terms(array('taxonomy' => 'pa_size', 'hide_empty' => false)) ?: array(); // WooCommerce applies the custom order
+    $dk_sizes  = get_terms(array('taxonomy' => 'pa_size', 'hide_empty' => true)) ?: array(); // custom order; only sizes in use (the real products use Body size, Day 9)
     $dk_size   = isset($dk_keep['filter_pa_size']) ? $dk_keep['filter_pa_size'] : '';
     $dk_order  = isset($dk_keep['orderby']) ? $dk_keep['orderby'] : get_option('woocommerce_default_catalog_orderby', 'date');
     $dk_sorts  = array('date' => 'Newest', 'price' => 'Lowest price', 'price-desc' => 'Highest price');
