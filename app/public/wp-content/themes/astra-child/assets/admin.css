@@ -1,7 +1,7 @@
 /* ============================================================
    DAAM KOTO — HER ADMIN (assets/admin.css), Day 12, Orders Day 13
    Her pages in wp-admin (inc/shop-admin.php, inc/shop-orders.php): Dashboard, Add a product,
-   My products, Orders, Customers, Promo codes, Shop settings (.dk-adm-*, .dk-pc-*, .dk-st-*), on a warm light page so they read easily. body.dk-trim (her account,
+   My products, Categories, Orders, Customers, Promo codes, Shop settings (.dk-adm-*, .dk-cg-*, .dk-pc-*, .dk-st-*), on a warm light page so they read easily. body.dk-trim (her account,
    Shop Manager): the brand's dark menu with the logo, on every admin page.
 ============================================================ */
 
@@ -159,6 +159,7 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   font: 15px 'DM Sans', 'Tiro Bangla', sans-serif;
 }
 .dk-adm textarea.dk-adm-in { padding-top: 10px; line-height: 1.5; resize: vertical; }
+.dk-adm select.dk-adm-in { padding-right: 34px; -webkit-appearance: none; appearance: none; background: #fffdf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e1a16' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px; cursor: pointer; } /* the arrow wp-admin's own select style lost under our background */
 .dk-adm .dk-adm-in:focus { border-color: var(--dk-amber); box-shadow: 0 0 0 1px var(--dk-amber); outline: none; }
 .dk-adm-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .dk-adm-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -490,6 +491,59 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 .dk-pc-save .dk-adm-btn { width: 100%; }
 .dk-pc-save .dk-adm-cancel { justify-self: center; margin-top: 4px; }
 
+/* ── Categories (Day 13, inc/shop-cats.php) ── */
+.dk-cg-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+.dk-cg-cols.is-editing { grid-template-columns: minmax(0, 1fr) 360px; }
+.dk-cg-list { padding: 4px 20px; }
+.dk-cg-row { display: grid; grid-template-columns: 34px 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid #eee7dc; scroll-margin-top: 60px; }
+.dk-cg-row:last-child { border-bottom: 0; }
+.dk-cg-row.is-cur { background: #fbf6ee; box-shadow: -20px 0 0 #fbf6ee, 20px 0 0 #fbf6ee; }
+.dk-cg-img { display: block; width: 64px; height: 82px; background: #f3ede3; }
+.dk-cg-img img { width: 64px; height: 82px; object-fit: cover; display: block; }
+.dk-cg-move { display: flex; flex-direction: column; align-items: center; gap: 2px; color: #8a8278; font-size: 12px; }
+.dk-cg-move b { font-weight: 400; }
+.dk-cg-move a,
+.dk-cg-move .is-off { width: 30px; height: 26px; display: flex; align-items: center; justify-content: center; border: 1px solid #d9cfc0; background: #fff; color: #1e1a16; }
+.dk-cg-move a:hover { border-color: #1e1a16; }
+.dk-cg-move .is-off { opacity: .3; }
+.dk-cg-move svg { width: 16px; height: 16px; }
+.dk-adm .dk-cg-name { margin: 0; }
+.dk-cg-name b { font: 400 22px 'Playfair Display', serif; color: #1e1a16; margin-right: 10px; }
+.dk-cg-name small { color: #8a8278; font-size: 13px; }
+.dk-cg-subs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dk-adm .dk-cg-sub { display: inline-block; padding: 3px 10px; border: 1px solid #d9cfc0; background: #fffdf9; color: #3a332c; font-size: 13px; text-decoration: none; scroll-margin-top: 60px; }
+.dk-adm .dk-cg-sub:hover,
+.dk-adm .dk-cg-sub.is-on { border-color: var(--dk-amber); }
+.dk-cg-sub b { font-weight: 500; color: #8a8278; margin-left: 4px; }
+.dk-adm .dk-cg-sub.is-add { border-style: dashed; color: #9a5e08; }
+.dk-cg-panel { position: sticky; top: 50px; border-top: 3px solid var(--dk-amber); }
+.dk-cg-panel .dk-adm-in { width: 100%; }
+.dk-cg-fixed { display: flex; align-items: center; color: #6B6358 !important; background: #f6f1e9 !important; }
+.dk-adm .dk-cg-gap { margin-top: 16px; }
+.dk-adm .dk-cg-hint { margin-top: 6px !important; }
+.dk-cg-pic { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 4px; }
+.dk-cg-tile { position: relative; width: 120px; height: 160px; flex: none; background: #f3ede3; }
+.dk-cg-tile img { width: 120px; height: 160px; object-fit: cover; display: block; }
+.dk-cg-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 8px 8px; background: linear-gradient(transparent, rgba(10,10,10,.85)); color: #F5F0E8; font: 400 16px 'Playfair Display', serif; overflow-wrap: anywhere; }
+.dk-cg-picacts { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.dk-cg-picacts .dk-adm-hint { margin: 0 !important; }
+.dk-cg-save { display: flex; align-items: center; gap: 16px; margin: 20px 0 0; }
+.dk-cg-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0 !important; }
+.dk-cg-kids { margin-top: 20px; padding-top: 16px; border-top: 1px dashed #d9cfc0; }
+.dk-cg-kid { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0ebe3; scroll-margin-top: 60px; }
+.dk-cg-kid small { color: #8a8278; font-size: 13px; }
+.dk-cg-kid .dk-cg-move { flex-direction: row; gap: 4px; }
+.dk-cg-kid .dk-cg-move b { display: none; }
+.dk-cg-kid .dk-cg-move a,
+.dk-cg-kid .dk-cg-move .is-off { width: 26px; height: 24px; }
+.dk-cg-kids .dk-cg-sub.is-add { margin-top: 10px; }
+.dk-cg-del { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #d9cfc0; font-size: 14px; color: #3a332c; }
+.dk-cg-del b { display: block; color: #b0421a; font-weight: 500; }
+.dk-cg-del label { display: block; margin: 6px 0 8px; color: #6B6358; }
+.dk-adm .dk-cg-del p { margin: 6px 0 8px; color: #6B6358; }
+.dk-adm button.dk-cg-delbtn { margin-top: 10px; padding: 0; background: none; border: 0; border-bottom: 1px solid #e3c9b0; color: #b0421a; font: 500 13px 'DM Sans', sans-serif; cursor: pointer; }
+.dk-adm-catlink { margin-left: 8px; letter-spacing: 0; text-transform: none; font-size: 12px; color: #9a5e08 !important; border-bottom: 1px solid var(--dk-amber); text-decoration: none; }
+
 /* ── Shop settings (Day 13, inc/shop-settings.php) ── */
 .dk-adm-closed { margin: 0 0 18px !important; padding: 10px 16px; background: #1e1a16; color: #F5F0E8; font-size: 14px; }
 .dk-adm-closed b { color: #e6a640; font-weight: 500; }
@@ -549,6 +603,8 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm-crow .dk-adm-clast { display: none; }
   .dk-pc-rules { grid-template-columns: 170px minmax(0, 1fr); }
   .dk-st-prev { position: static; }
+  .dk-cg-cols.is-editing { grid-template-columns: minmax(0, 1fr); }
+  .dk-cg-cols.is-editing .dk-cg-panel { position: static; order: -1; } /* tapping Edit on a phone: the panel first */
 }
 @media (max-width: 782px) {
   .dk-adm { padding: 14px 4px 30px; font-size: 16px; }
@@ -617,7 +673,7 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm .dk-adm-sticky .dk-adm-ib { width: 50px; height: 48px; background: #141414; border-color: #3a3632; color: #F5F0E8; }
   .dk-adm .dk-adm-sticky .dk-adm-btn { flex: 1; height: 48px; }
   .dk-adm-headrow { display: block; }
-  .dk-adm-headrow .dk-adm-btn { display: none; }
+  .dk-adm-custpage .dk-adm-headrow .dk-adm-btn { display: none; } /* the CSV download only; New promo code stays */
   .dk-adm-obar select.dk-adm-in { max-width: none; flex: 1 1 140px; }
   .dk-adm-crow.is-head { display: none; }
   .dk-adm-crow { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; }
@@ -654,4 +710,12 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-st-save { display: none; }
   .dk-adm-settingspage { padding-bottom: 90px; }
   .dk-adm .dk-st-sticky .dk-adm-btn { flex: 1; }
+  .dk-cg-list { padding: 4px 14px; }
+  .dk-cg-row { grid-template-columns: 30px 52px minmax(0, 1fr); gap: 12px; }
+  .dk-cg-img,
+  .dk-cg-img img { width: 52px; height: 68px; }
+  .dk-adm .dk-cg-edit { grid-column: 3; justify-self: start; height: 36px; }
+  .dk-cg-row.is-cur { box-shadow: -14px 0 0 #fbf6ee, 14px 0 0 #fbf6ee; }
+  .dk-cg-name b { font-size: 20px; }
+  .dk-cg-name small { display: block; }
 }

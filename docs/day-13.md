@@ -1,4 +1,4 @@
-# Day 13: her Orders, Customers, Promo codes and Shop settings (9–10 Dec 2026)
+# Day 13: her Orders, Customers, Promo codes, Shop settings and Categories (9–10 Dec 2026)
 
 Part 1: Orders. Part 2: Customers. Part 3: Promo codes. Part 4: Shop settings (below). Day 13 is done.
 Each mockup approved ("ok go for it" / "include free delivery why not"), then built.
@@ -296,7 +296,72 @@ she would:
   → "(leave empty to hide it)"; "(optional, opens by itself)" → "(optional: the shop opens by itself on this day)";
   the Taking orders hint, the business-name note and the Delivery heading note reworded the same way.
 
+## v8 (10 Dec): found while filming the demo video
+
+- **Phones: "+ New promo code" was hidden.** The phone rule meant for the Customers "Download list (CSV)" button hid
+  every button in a page head (`.dk-adm-headrow .dk-adm-btn`); now only on Customers (`.dk-adm-custpage …`).
+- Thank-you page: the promo code shows in capitals ("Promo EID10"), like the bag and her screens.
+
+Demo video (10 Dec): `Daam Koto website demo.mp4`, 3:10, 1080×1920, no sound, filmed by Claude in its test copy
+(sketch images, stand-in Astra header): home → shop → search → product (options, sizes, wishlist, add to bag) →
+bag with EID10 → checkout (Chattogram, ৳70) → thank-you → Track your order → wishlist; then her login → Dashboard →
+Orders (the new order, copy for courier, On the way, packing slip) → Customers → Promo codes (a free-delivery code) →
+Add a product → Shop settings. Sent to the client with the Live Link.
+
+# Part 5: Categories (10 Dec, v9)
+
+Sakif: "what if the client wants to add or delete or edit or change the categories", then "include what should be there
+just like in wp admin / woocommerce". `admin.php?page=dk-cats` (`inc/shop-cats.php`), in her menu after My products.
+WooCommerce's own product categories underneath, so the shop, the product form and promo codes need nothing new.
+
+## Everything wp-admin's Products → Categories does, in her words
+
+| wp-admin / WooCommerce | Hers |
+|---|---|
+| Name | Name |
+| Parent category | **Where it goes**: Main category, or Inside {a main one}. Two levels only, like the product form (category + "Kind"). A main category that has sub-categories stays main. |
+| Thumbnail | **Picture** (its tile on your home page), main categories only. WordPress media window; Remove picture. No picture: the tile uses the newest piece's photo (`dk_cat_picture()`, also used by `front-page.php`). |
+| Description | **A line about it**: now shown under the title on its shop page (`archive-product.php`, `.dk-sp-desc` in `shop.css`). |
+| Slug | **Web address** (optional; empty = from the name, kept on edit). Shows the current link and warns that changing it breaks shared links. |
+| Drag to reorder (WooCommerce) | **↑ ↓** on each main category (home tiles, shop tabs, search panel) and on sub-categories in the panel (the buttons under a shop tab). Saves WooCommerce's `order` term meta, 1..n. |
+| Count | Pieces in the shop (published, sub-categories included: `dk_sp_cat_count()`). "the shop hides it until it has one" at 0; past the 6th: "not on the home page". **See its pieces** opens My products filtered (`&cat=ID`, sub-categories included). |
+| View | View in the shop ↗ |
+| Delete | **Delete** asks where its pieces and sub-categories go (another main category; a sub-category can also go into another one's sub-category). |
+| Make default | Not offered: "Uncategorized" stays WooCommerce's hidden default and is never listed or editable. |
+| Display type | Left out: our shop template ignores it. |
+
+## Delete, carefully
+- Its pieces (any status) get the chosen category added before the term goes, so none fall to Uncategorized.
+- Its sub-categories move inside the chosen main category, at the end. One with the same name as a sub-category already
+  there **joins it** (Ethnic › Top into Fusion › Top): its pieces and codes move, the duplicate is deleted.
+- Promo codes for it work on the chosen category instead. With nothing to move (an empty category), a code that was only
+  for it is **turned off**, never left on for the whole order. The announcement bar's link follows too (or goes to the shop).
+- After any change: `wc_term_counts` cleared and `litespeed_purge_all` (the search panel lists categories on every page).
+
+## Also
+- New or moved categories go last in their place.
+- Friendly errors: same name in the same place, a web address already used, nothing chosen for the pieces.
+- Her account is sent here from `edit-tags.php` / `term.php?taxonomy=product_cat`.
+- Product form: "Add or change ↗" next to Category (opens Categories in a new tab, so the product isn't lost).
+- My products: `&cat=ID` filter with "Showing X only. Show all".
+- Every select on her screens gets its arrow back (wp-admin's arrow was lost under our field background).
+- Phone: tapping Edit shows the panel first.
+
+## Files (part 5)
+- New: `inc/shop-cats.php`.
+- Changed: `functions.php` (require), `inc/shop-admin.php` (menu keep list, page check, tabs, My products `&cat=`, the
+  link on the product form), `front-page.php` (tile picture fallback), `archive-product.php` (the line about it),
+  `assets/admin.css` (`.dk-cg-*`, select arrow, phone rules), `assets/admin.js` (section 5), `assets/shop.css` (`.dk-sp-desc`).
+
+## Checked (part 5)
+Her account on the test copy, desktop and phone: list in order; add a main one (Dupattas) and a sub-category from the
+chip (picture hidden for subs); same-name and same-web-address errors keep what she typed; ↑ ↓ on mains and on
+sub-categories; Saree inside Ethnic and back; delete Ethnic → Fusion (4 pieces, sub-categories, NUSRAT200 now on Fusion,
+announcement link moved); Ethnic › Top joined Fusion › Top with its piece; deleting empty Saree turned SAREE20 off;
+category page shows the line; home tile without a picture shows the newest piece; wp-admin's category screen redirects
+her; no PHP notices, no JS errors.
+
 ## Next
 
-Day 13 is done. **Show the client** (master doc Part 9, including her admin on her phone), then Day 14 bKash when
+Day 13 is done (five parts). **Show the client** (master doc Part 9, including her admin on her phone), then Day 14 bKash when
 the credentials arrive.

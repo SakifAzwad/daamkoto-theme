@@ -10,6 +10,8 @@
  *                             Builds Day 9's setup: one variation per option (Set / Length / Option),
  *                             Body and Pant sizes as plain attributes, "Comes with a pant" per option.
  *   My products (dk-products)  every product: photo, price, options, stock flags; Edit / Copy / View.
+ *                             &cat=ID shows one category's pieces (from Categories).
+ *   Categories (dk-cats)        Day 13, inc/shop-cats.php.
  *   Orders (dk-orders)          Day 13, inc/shop-orders.php.
  *   Customers (dk-customers)    Day 13, inc/shop-customers.php.
  *   Promo codes (dk-promos)     Day 13, inc/shop-promos.php.
@@ -38,7 +40,7 @@ function dk_admin_page_url($page, $args = array()) {
 }
 
 function dk_is_dk_admin_page() {
-    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings'), true); // phpcs:ignore
+    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-cats', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings'), true); // phpcs:ignore
 }
 
 /* ────────────────────────────── Menu ────────────────────────────── */
@@ -63,7 +65,7 @@ add_action('admin_menu', function () {
 add_action('admin_menu', function () {
     if (!dk_admin_trimmed()) return;
     global $menu;
-    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings');
+    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-cats', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings');
     foreach ((array) $menu as $item) {
         if (!empty($item[2]) && !in_array($item[2], $keep, true)) remove_menu_page($item[2]);
     }
@@ -143,6 +145,7 @@ function dk_admin_tabs($on) {
         'dk-home'     => array('Dashboard', dk_admin_page_url('dk-home')),
         'dk-product'  => array('Add a product', dk_admin_page_url('dk-product')),
         'dk-products' => array('My products', dk_admin_page_url('dk-products')),
+        'cats'        => array('Categories', dk_admin_page_url('dk-cats')),
         'orders'      => array('Orders', dk_admin_page_url('dk-orders')),
         'customers'   => array('Customers', dk_admin_page_url('dk-customers')),
         'promos'      => array('Promo codes', dk_admin_page_url('dk-promos')),
@@ -703,7 +706,7 @@ function dk_admin_product() {
                 <h2><i>1</i>Name and category</h2>
                 <div class="dk-adm-row2">
                     <p><label class="dk-adm-l" for="dkName">Name</label><input class="dk-adm-in" id="dkName" name="dk[name]" value="<?php echo esc_attr($d['name']); ?>" placeholder="e.g. Flower Set" required /></p>
-                    <div><span class="dk-adm-l">Category</span>
+                    <div><span class="dk-adm-l">Category <a class="dk-adm-catlink" href="<?php echo esc_url(dk_admin_page_url('dk-cats')); ?>" target="_blank" rel="noopener">Add or change ↗</a></span>
                         <div class="dk-adm-seg" role="radiogroup" aria-label="Category">
                             <?php foreach ((array) $cats as $c) : if (is_wp_error($c)) continue; ?>
                                 <label><input type="radio" name="dk[cat]" value="<?php echo (int) $c->term_id; ?>"<?php checked((int) $d['cat'], (int) $c->term_id); ?> /><span><?php echo esc_html(html_entity_decode($c->name, ENT_QUOTES, 'UTF-8')); ?></span></label>
@@ -860,7 +863,11 @@ function dk_admin_top_row($key, $name, $body, $counts, $named) { ?>
 /* ────────────────────────────── My products ────────────────────────────── */
 
 function dk_admin_products() {
-    $ids = get_posts(array('post_type' => 'product', 'post_status' => array('publish', 'draft', 'pending', 'private'), 'numberposts' => 300, 'orderby' => 'date', 'order' => 'DESC', 'fields' => 'ids'));
+    // &cat=ID (from Categories): one category's pieces, its sub-categories' too.
+    $only = function_exists('dk_cat_get') ? dk_cat_get($_GET['cat'] ?? 0) : null; // phpcs:ignore
+    $q    = array('post_type' => 'product', 'post_status' => array('publish', 'draft', 'pending', 'private'), 'numberposts' => 300, 'orderby' => 'date', 'order' => 'DESC', 'fields' => 'ids');
+    if ($only) $q['tax_query'] = array(array('taxonomy' => 'product_cat', 'terms' => $only->term_id, 'include_children' => true)); // phpcs:ignore
+    $ids = get_posts($q);
     $live = 0;
     $rows = array();
     foreach ($ids as $id) {
@@ -889,12 +896,13 @@ function dk_admin_products() {
         <h1 class="dk-adm-title">My products</h1>
         <p class="dk-adm-lead"><?php echo esc_html($live . ' in the shop' . (count($rows) > $live ? ' · ' . (count($rows) - $live) . ' hidden or drafts' : '') . '.'); ?></p>
         <?php if ($done === 'trashed') : ?><p class="dk-adm-msg" role="status">Deleted. It’s in the bin for 30 days.</p><?php endif; ?>
+        <?php if ($only) : ?><p class="dk-adm-msg" role="status"><?php echo esc_html('Showing ' . dk_cat_name($only) . ' only. '); ?><a href="<?php echo esc_url(dk_admin_page_url('dk-products')); ?>">Show all</a></p><?php endif; ?>
         <div class="dk-adm-listbar">
             <input type="search" class="dk-adm-in" id="dkFind" placeholder="Find a product" aria-label="Find a product" />
             <a class="dk-adm-btn is-amber" href="<?php echo esc_url(dk_admin_page_url('dk-product')); ?>">+ Add a product</a>
         </div>
         <div class="dk-adm-card dk-adm-plist" id="dkPlist">
-            <?php if (!$rows) : ?><p class="dk-adm-empty">No products yet.</p><?php endif; ?>
+            <?php if (!$rows) : ?><p class="dk-adm-empty"><?php echo $only ? 'Nothing in this category yet.' : 'No products yet.'; ?></p><?php endif; ?>
             <?php foreach ($rows as $r) : list($p, $cat, $n, $flags) = $r; $edit = dk_admin_page_url('dk-product', array('id' => $p->get_id())); ?>
                 <div class="dk-adm-pr" data-find="<?php echo esc_attr(strtolower($p->get_name() . ' ' . $cat)); ?>">
                     <a href="<?php echo esc_url($edit); ?>" class="dk-adm-primg"><?php echo $p->get_image(array(56, 72)); // phpcs:ignore ?></a>

@@ -12,6 +12,8 @@
       the line to post.
    4. SHOP SETTINGS (Day 13): inc/shop-settings.php. Fields that follow a switch (closed message,
       announcement text, WhatsApp = phone) · the live "Where it shows" column.
+   5. CATEGORIES (Day 13): inc/shop-cats.php. The picture (WordPress media window) · the tile's name
+      as she types · Picture only for main categories. "Are you sure?" on Delete is section 2's.
 ===================================================== */
 jQuery(function ($) {
   var form = document.getElementById("dkProductForm");
@@ -325,7 +327,7 @@ jQuery(function ($) {
 
 /* ── 2. ORDERS + CUSTOMERS ── */
 (function () {
-  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage, .dk-adm-custpage, .dk-adm-promopage");
+  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage, .dk-adm-custpage, .dk-adm-promopage, .dk-adm-catspage");
   if (!page) return;
 
   // Bulk bar: count, enable the buttons, tick all.
@@ -507,4 +509,52 @@ jQuery(function ($) {
   form.addEventListener("input", paint);
   form.addEventListener("change", paint);
   paint();
+})();
+
+/* ── 5. CATEGORIES ── */
+(function () {
+  var form = document.getElementById("dkCatForm");
+  if (!form) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var tile = $("dkCtTile"), img = tile.querySelector("img"), thumb = $("dkCtThumb");
+  var pick = $("dkCtPick"), none = $("dkCtNoPic"), hint = $("dkCtPicHint");
+  var auto = tile.getAttribute("data-auto");
+
+  var show = function (url, chosen) {
+    img.hidden = !url;
+    if (url) img.src = url;
+    tile.classList.toggle("is-empty", !url);
+    pick.textContent = chosen ? "Change picture" : "Choose picture";
+    none.hidden = !chosen;
+    hint.textContent = chosen ? "" : (auto ? "Now showing the photo of its newest piece. Choose one to keep it the same." : "No picture yet. Until you choose one, the tile uses the photo of its newest piece.");
+  };
+
+  var frame = null;
+  pick.addEventListener("click", function () {
+    if (!window.wp || !wp.media) return;
+    if (!frame) {
+      frame = wp.media({ title: "Picture for the home page tile", button: { text: "Use this picture" }, library: { type: "image" }, multiple: false });
+      frame.on("select", function () {
+        var a = frame.state().get("selection").first().toJSON();
+        var size = (a.sizes && (a.sizes.woocommerce_single || a.sizes.medium_large || a.sizes.medium)) || a;
+        thumb.value = a.id;
+        show(size.url, true);
+      });
+    }
+    frame.open();
+  });
+  none.addEventListener("click", function () {
+    thumb.value = "";
+    show(auto, false);
+  });
+
+  // The tile shows the name as she types it.
+  $("dkCtName").addEventListener("input", function () {
+    $("dkCtTileName").textContent = this.value.trim() || "Name";
+  });
+
+  // Picture: main categories only (only they have a home tile).
+  $("dkCtWhere").addEventListener("change", function () {
+    form.querySelector("[data-dk-main]").hidden = this.value !== "0";
+  });
 })();

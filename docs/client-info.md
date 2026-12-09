@@ -66,7 +66,7 @@ the policy pages, Track your order and the invoice / packing slip.
 | 20 | Real product photos + descriptions | 8 real products added (Day 9); 14 demo products (`dk-demo`) still there; send the rest the same way (photos + post) | ❓ the rest |
 | 21 | Size guide measurements (per category if they differ) | from her posts, per product (Day 9: Size guide tab) | ✅ 8 Dec |
 | 21a | "Body 32–54" is the chest in inches? | product page says "Chest, inches" | ❓ confirm |
-| 22 | Midi dress: Fusion or its own Dress category? Dupattas: a category? | not in the tree | ❓ |
+| 22 | Midi dress: Fusion or its own Dress category? Dupattas: a category? | not in the tree; she can add them herself now on **Categories** (Day 13) | ❓ |
 | 23 | What should "Sale" show? | links to the whole shop | ❓ |
 | 24 | Reviews: wanted? | hidden until a product has one | ❓ |
 | 25 | Real customer messages she has permission to use | 3 invented ones (home page) | ❓ |

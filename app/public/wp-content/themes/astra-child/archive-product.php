@@ -91,6 +91,9 @@ if ($dk_parent) {
             <h1 class="dk-sp-title"><?php echo esc_html($dk_title); ?></h1>
             <p class="dk-sp-count"><?php echo esc_html($dk_found === 1 ? '1 piece' : $dk_found . ' pieces'); ?></p>
         </div>
+        <?php if ($dk_is_cat && trim($dk_term->description) !== '') : // "A line about it" on her Categories screen ?>
+        <p class="dk-sp-desc"><?php echo esc_html(wp_strip_all_tags($dk_term->description)); ?></p>
+        <?php endif; ?>
 
         <?php if ($dk_top) : ?>
         <nav class="dk-sp-cats" aria-label="Categories">

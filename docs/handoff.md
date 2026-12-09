@@ -56,6 +56,9 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 13 part 4** (her Shop settings): `admin.php?page=dk-settings` (`inc/shop-settings.php`, option `dk_shop`): taking
   orders (closed mode), announcement bar, contact details (→ `dk_contact()`), delivery charges (saved into the zones) + days,
   exchange, business name, order email recipient, running low. Every page reads them; nothing is typed into templates now.
+- **Day 13 part 5** (her Categories, v9): `admin.php?page=dk-cats` (`inc/shop-cats.php`): add, rename, move (main / inside
+  a main one), ↑ ↓ order (home tiles, shop tabs, sub-category buttons), picture, a line about it, web address, delete that
+  moves pieces, sub-categories and promo codes. `dk_cat_picture()` feeds the home tiles.
 - **Next:** show the client (her admin too); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
@@ -85,6 +88,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `inc/shop-customers.php` | Her Customers (Day 13): index from orders (transient `dk_customers_v2`), list, one customer, CSV |
 | `inc/shop-promos.php` | Her Promo codes (Day 13): list, new / edit, free-delivery rates, phone-only check |
 | `inc/shop-settings.php` | Her Shop settings (Day 13): `dk_shop()`, `dk_delivery()`, `dk_exchange()`, `dk_shop_open()`, the page |
+| `inc/shop-cats.php` | Her Categories (Day 13): list in order, panel, delete that moves things; `dk_cat_picture()` for the home tiles |
 | `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM, 4 SHOP SETTINGS |
 | `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 

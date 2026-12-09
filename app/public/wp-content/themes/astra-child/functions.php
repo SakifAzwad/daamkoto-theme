@@ -6,6 +6,7 @@ require_once get_stylesheet_directory() . '/inc/shop-admin.php';
 require_once get_stylesheet_directory() . '/inc/shop-orders.php';
 require_once get_stylesheet_directory() . '/inc/shop-customers.php';
 require_once get_stylesheet_directory() . '/inc/shop-promos.php';
+require_once get_stylesheet_directory() . '/inc/shop-cats.php';
 
 // Enqueue parent and child theme styles
 function astra_child_enqueue_styles() {
@@ -1643,7 +1644,7 @@ function dk_thankyou_body($order_id) {
 
             <div class="dk-ty-row"><span>Subtotal</span><span><?php echo wp_kses_post(dk_ty_money($order, $order->get_subtotal())); ?></span></div>
             <?php if ($order->get_total_discount() > 0) : ?>
-                <div class="dk-ty-row"><span>Promo<?php echo $order->get_coupon_codes() ? ' <em>' . esc_html(implode(', ', $order->get_coupon_codes())) . '</em>' : ''; ?></span><span>−<?php echo wp_kses_post(dk_ty_money($order, $order->get_total_discount())); ?></span></div>
+                <div class="dk-ty-row"><span>Promo<?php echo $order->get_coupon_codes() ? ' <em>' . esc_html(strtoupper(implode(', ', $order->get_coupon_codes()))) . '</em>' : ''; ?></span><span>−<?php echo wp_kses_post(dk_ty_money($order, $order->get_total_discount())); ?></span></div>
             <?php endif; ?>
             <?php foreach ($order->get_fees() as $fee) : ?>
                 <div class="dk-ty-row"><span><?php echo esc_html($fee->get_name()); ?></span><span><?php echo wp_kses_post(dk_ty_money($order, $fee->get_total())); ?></span></div>

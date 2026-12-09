@@ -109,8 +109,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
     if (!empty($categories) && !is_wp_error($categories)) : ?>
     <ul class="dk-cats">
         <?php foreach ($categories as $cat) :
-            $thumbnail = get_term_meta($cat->term_id, 'thumbnail_id', true);
-            $img_url   = $thumbnail ? wp_get_attachment_url($thumbnail) : '';
+            $img_url = dk_cat_picture($cat->term_id); // her picture, else her newest piece in it (inc/shop-cats.php)
         ?>
         <li>
             <a class="dk-cats-item" href="<?php echo esc_url(get_term_link($cat)); ?>">
