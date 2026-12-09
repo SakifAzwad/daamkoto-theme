@@ -394,8 +394,9 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 .dk-adm-headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
 .dk-adm-headrow .dk-adm-btn { margin-top: 8px; }
 .dk-adm-obar select.dk-adm-in { width: auto; max-width: 220px; padding-right: 30px; }
-.dk-adm-crow { display: grid; grid-template-columns: 40px minmax(0, 1.5fr) minmax(0, .8fr) 70px 110px 150px auto; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid #eee7dc; }
+.dk-adm-crow { display: grid; grid-template-columns: 40px minmax(0, 1.5fr) minmax(0, .8fr) 70px 110px 150px 92px; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid #eee7dc; }
 .dk-adm-crow:last-child { border-bottom: 0; }
+/* Every row is its own grid: fixed last column (two 42px buttons) so the header lines up. */
 .dk-adm-crow.is-head { padding: 12px 0 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8278; }
 .dk-adm-ava { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #f1e6d4; color: #8A5A1A; font: 400 17px 'Playfair Display', 'Tiro Bangla', serif; }
 .dk-adm-ava.is-big { width: 64px; height: 64px; flex: none; font-size: 26px; }
@@ -441,7 +442,7 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm-orow .dk-adm-oacts { grid-column: 3 / 5; }
   .dk-adm-ocols { grid-template-columns: minmax(0, 1fr); }
   .dk-adm-ocols > div:last-child { order: -1; }
-  .dk-adm-crow { grid-template-columns: 40px minmax(0, 1fr) 70px 110px auto; }
+  .dk-adm-crow { grid-template-columns: 40px minmax(0, 1fr) 70px 110px 92px; }
   .dk-adm-crow .dk-adm-cplace,
   .dk-adm-crow .dk-adm-clast { display: none; }
 }

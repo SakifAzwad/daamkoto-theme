@@ -146,6 +146,13 @@ manager: menu, list, tabs (13 / 6 / 1), search `01812`, `+880 1812`, `jahan`, `f
 spent; CSV download (Bengali-safe, +880 numbers); note saved; order page → customer page. Desktop 1366 px, phone
 390 px (no sideways scroll), no JS errors, no PHP notices from the theme.
 
+## v3 (9 Dec)
+
+Customers list headings sat to the right of their columns (each row is its own grid and the header row has no
+buttons, so its `auto` last column was narrower). The button column is a fixed 92 px now, and the District /
+Last order headings hide with their columns under 960 px. Checked at 900, 1288 and 1366 px: headings and values
+start at the same x.
+
 ## Next
 
 Day 13 part 3: **Promo codes** (mockup first), then Shop settings (announcement bar, phone / WhatsApp / email,

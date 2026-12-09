@@ -308,7 +308,7 @@ function dk_customers_list() {
             <?php if (!$rows) : ?>
                 <p class="dk-adm-empty"><?php echo esc_html($s !== '' ? 'Nothing found.' : 'Nobody here yet.'); ?></p>
             <?php else : ?>
-                <div class="dk-adm-crow is-head" aria-hidden="true"><span></span><span>Customer</span><span>District</span><span class="dk-adm-r">Orders</span><span class="dk-adm-r">Spent</span><span>Last order</span><span></span></div>
+                <div class="dk-adm-crow is-head" aria-hidden="true"><span></span><span>Customer</span><span class="dk-adm-cplace">District</span><span class="dk-adm-r">Orders</span><span class="dk-adm-r">Spent</span><span class="dk-adm-clast">Last order</span><span></span></div>
             <?php endif; ?>
             <?php foreach ($rows as $p) :
                 $url = dk_cust_url($p['key']);
