@@ -11,6 +11,7 @@
  *                             Body and Pant sizes as plain attributes, "Comes with a pant" per option.
  *   My products (dk-products)  every product: photo, price, options, stock flags; Edit / Copy / View.
  *   Orders (dk-orders)          Day 13, inc/shop-orders.php.
+ *   Customers (dk-customers)    Day 13, inc/shop-customers.php.
  * Users who can edit products but not manage the site (the Shop Manager role: her account) get a
  * trimmed wp-admin: only Dashboard, Add a product, My products, Orders; no other menus, admin-bar
  * items or notices; logging in lands on the Dashboard. Administrators see everything, with these
@@ -35,7 +36,7 @@ function dk_admin_page_url($page, $args = array()) {
 }
 
 function dk_is_dk_admin_page() {
-    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders'), true); // phpcs:ignore
+    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers'), true); // phpcs:ignore
 }
 
 /* ────────────────────────────── Menu ────────────────────────────── */
@@ -60,7 +61,7 @@ add_action('admin_menu', function () {
 add_action('admin_menu', function () {
     if (!dk_admin_trimmed()) return;
     global $menu;
-    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders');
+    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers');
     foreach ((array) $menu as $item) {
         if (!empty($item[2]) && !in_array($item[2], $keep, true)) remove_menu_page($item[2]);
     }
@@ -141,6 +142,7 @@ function dk_admin_tabs($on) {
         'dk-product'  => array('Add a product', dk_admin_page_url('dk-product')),
         'dk-products' => array('My products', dk_admin_page_url('dk-products')),
         'orders'      => array('Orders', dk_admin_page_url('dk-orders')),
+        'customers'   => array('Customers', dk_admin_page_url('dk-customers')),
     );
     echo '<nav class="dk-adm-tabs" aria-label="Shop">';
     foreach ($tabs as $k => $t) {

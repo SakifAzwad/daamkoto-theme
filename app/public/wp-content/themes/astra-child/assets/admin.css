@@ -390,6 +390,42 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 .dk-adm .dk-adm-kv a { color: #9a5e08; }
 .dk-adm-sticky { display: none; }
 
+/* ── Customers (Day 13, inc/shop-customers.php) ── */
+.dk-adm-headrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.dk-adm-headrow .dk-adm-btn { margin-top: 8px; }
+.dk-adm-obar select.dk-adm-in { width: auto; max-width: 220px; padding-right: 30px; }
+.dk-adm-crow { display: grid; grid-template-columns: 40px minmax(0, 1.5fr) minmax(0, .8fr) 70px 110px 150px auto; gap: 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid #eee7dc; }
+.dk-adm-crow:last-child { border-bottom: 0; }
+.dk-adm-crow.is-head { padding: 12px 0 8px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a8278; }
+.dk-adm-ava { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #f1e6d4; color: #8A5A1A; font: 400 17px 'Playfair Display', 'Tiro Bangla', serif; }
+.dk-adm-ava.is-big { width: 64px; height: 64px; flex: none; font-size: 26px; }
+.dk-adm-cname b { font-weight: 500; margin-right: 4px; }
+.dk-adm-cname small { display: block; color: #8a8278; font-size: 13px; }
+.dk-adm-tagm { display: inline-block; margin: 0 4px 0 0; padding: 0 6px; border: 1px solid var(--dk-field); font-size: 11px; color: #6B6358; vertical-align: 2px; }
+.dk-adm-tagm.is-back { border-color: var(--dk-amber); color: #9a5e08; background: #fbf1e1; }
+.dk-adm-cplace, .dk-adm-clast { font-size: 14px; color: #3a332c; }
+.dk-adm-clast > span { display: none; }
+.dk-adm-num2 { font: 400 18px 'Playfair Display', 'Tiro Bangla', serif; }
+.dk-adm-num2 small { display: block; font: 12px 'DM Sans', sans-serif; color: #8a8278; }
+.dk-adm .dk-adm-r { text-align: right; }
+
+.dk-adm-chead { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.dk-adm-chead .dk-adm-title { margin: 0; }
+.dk-adm-chead p { margin: 2px 0 0 !important; color: #6B6358; }
+.dk-adm-chead .dk-adm-contact2 { display: flex; margin: 0 0 0 auto; }
+.dk-adm-corow { display: grid; grid-template-columns: 64px 96px minmax(0, 1fr) auto 84px; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid #eee7dc; font-size: 14px; color: #3a332c; }
+.dk-adm-corow:hover .dk-adm-no { color: #9a5e08; }
+.dk-adm-cdate { color: #8a8278; }
+.dk-adm-corow .dk-adm-r { font: 400 17px 'Playfair Display', 'Tiro Bangla', serif; }
+.dk-adm-more { margin: 12px 0 0 !important; font-size: 14px; }
+.dk-adm-cnote { min-height: 90px; padding-top: 10px; }
+.dk-adm-kv.is-first { border-top: 0; padding-top: 0; }
+.dk-adm-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.dk-adm-sizes span { padding: 4px 10px; background: #1e1a16; color: #F5F0E8; font-size: 14px; }
+.dk-adm-sizes i { margin-left: 6px; color: #A39D92; font-size: 12px; font-style: normal; }
+.dk-adm-phone2 { font: 500 18px 'DM Sans', sans-serif; letter-spacing: .02em; }
+.dk-adm .dk-adm-sticky .dk-adm-btn.is-ghost { border-color: #3a3632; color: #F5F0E8; }
+
 /* ── Phones and small tablets ── */
 @media (max-width: 960px) {
   .dk-adm-cols { grid-template-columns: minmax(0, 1fr); }
@@ -405,6 +441,9 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm-orow .dk-adm-oacts { grid-column: 3 / 5; }
   .dk-adm-ocols { grid-template-columns: minmax(0, 1fr); }
   .dk-adm-ocols > div:last-child { order: -1; }
+  .dk-adm-crow { grid-template-columns: 40px minmax(0, 1fr) 70px 110px auto; }
+  .dk-adm-crow .dk-adm-cplace,
+  .dk-adm-crow .dk-adm-clast { display: none; }
 }
 @media (max-width: 782px) {
   .dk-adm { padding: 14px 4px 30px; font-size: 16px; }
@@ -472,4 +511,23 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; display: flex; gap: 8px; padding: 10px 12px; background: #0A0A0A; }
   .dk-adm .dk-adm-sticky .dk-adm-ib { width: 50px; height: 48px; background: #141414; border-color: #3a3632; color: #F5F0E8; }
   .dk-adm .dk-adm-sticky .dk-adm-btn { flex: 1; height: 48px; }
+  .dk-adm-headrow { display: block; }
+  .dk-adm-headrow .dk-adm-btn { display: none; }
+  .dk-adm-obar select.dk-adm-in { max-width: none; flex: 1 1 140px; }
+  .dk-adm-crow.is-head { display: none; }
+  .dk-adm-crow { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 12px; }
+  .dk-adm-crow .dk-adm-ava { grid-row: 1 / 3; align-self: start; }
+  .dk-adm-crow .dk-adm-cname { grid-column: 2; grid-row: 1; }
+  .dk-adm-crow .is-spent { grid-column: 3; grid-row: 1; }
+  .dk-adm-crow .is-orders { display: none; }
+  .dk-adm-crow .dk-adm-clast { display: block; grid-column: 2; grid-row: 2; font-size: 13px; color: #8a8278; }
+  .dk-adm-clast > span { display: inline; }
+  .dk-adm-crow .dk-adm-oacts { grid-column: 3; grid-row: 2; }
+  .dk-adm .dk-adm-crow .dk-adm-ib { width: 38px; height: 38px; }
+  .dk-adm-chead { align-items: flex-start; }
+  .dk-adm-chead .dk-adm-ava.is-big { width: 52px; height: 52px; font-size: 22px; }
+  .dk-adm-chead .dk-adm-contact2 { display: none; }
+  .dk-adm-corow { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .dk-adm-corow .dk-adm-cdate,
+  .dk-adm-corow .dk-adm-chip { display: none; }
 }

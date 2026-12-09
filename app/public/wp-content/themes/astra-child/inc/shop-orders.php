@@ -655,7 +655,7 @@ function dk_order_view($o) {
                 <div class="dk-adm-card dk-adm-who2">
                     <b><?php echo esc_html($name); ?></b>
                     <?php if ($o->get_billing_phone()) : ?>
-                        <a class="dk-adm-link" href="<?php echo esc_url(dk_ord_url(array('s' => dk_ord_phone_digits($o)))); ?>"><?php echo esc_html($count > 1 ? dk_ord_ordinal($count) . ' order · ' . dk_tk_admin($spent) . ' so far' : 'First order'); ?></a>
+                        <a class="dk-adm-link" href="<?php echo esc_url(dk_cust_url(dk_cust_key_for_order($o))); ?>"><?php echo esc_html($count > 1 ? dk_ord_ordinal($count) . ' order · ' . dk_tk_admin($spent) . ' so far' : 'First order'); ?></a>
                         <div class="dk-adm-phone"><?php echo esc_html(dk_ord_phone_nice($o)); ?></div>
                         <div class="dk-adm-contact2"><?php echo dk_ord_contact_btns($o, true); // phpcs:ignore ?></div>
                     <?php endif; ?>

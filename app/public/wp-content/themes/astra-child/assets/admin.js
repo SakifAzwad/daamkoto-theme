@@ -4,8 +4,9 @@
       Photos (WordPress media window, drag to reorder) · option presets and rows · kinds
       of top (rows of the stock table; "Which top" on each option) · the pant row ·
       stock totals · the preview card · checks before saving.
-   2. ORDERS (Day 13): inc/shop-orders.php. Ticking orders for the bulk bar · "are you
-      sure?" on Cancel / Back to New · Copy for courier.
+   2. ORDERS + CUSTOMERS (Day 13): inc/shop-orders.php, inc/shop-customers.php. Ticking
+      orders for the bulk bar · "are you sure?" on Cancel / Back to New · Copy for courier ·
+      the Customers sort menu applies at once.
 ===================================================== */
 jQuery(function ($) {
   var form = document.getElementById("dkProductForm");
@@ -317,9 +318,9 @@ jQuery(function ($) {
   preview();
 });
 
-/* ── 2. ORDERS ── */
+/* ── 2. ORDERS + CUSTOMERS ── */
 (function () {
-  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage");
+  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage, .dk-adm-custpage");
   if (!page) return;
 
   // Bulk bar: count, enable the buttons, tick all.
@@ -346,6 +347,11 @@ jQuery(function ($) {
     });
     sync();
   }
+
+  // Sort menu: apply at once.
+  page.addEventListener("change", function (e) {
+    if (e.target.matches("[data-dk-autosubmit]")) e.target.form.submit();
+  });
 
   // Are you sure?
   page.addEventListener("click", function (e) {

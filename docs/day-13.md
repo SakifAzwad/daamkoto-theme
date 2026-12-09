@@ -1,7 +1,7 @@
-# Day 13: her Orders (9 Dec 2026)
+# Day 13: her Orders and Customers (9 Dec 2026)
 
-Part 1 of Day 13. Customers, Promo codes and Shop settings come next, each mockup first.
-Orders mockup approved ("ok go for it"), built.
+Part 1: Orders. Part 2: Customers (below). Promo codes and Shop settings come next, each mockup first.
+Orders mockup approved ("ok go for it"), built; Customers mockup approved ("ok go for it"), built.
 
 ## What she gets
 
@@ -92,7 +92,61 @@ Test WordPress 7.1.5 + WooCommerce 11.3.1 (SQLite), HPOS on (and search with HPO
 - Invoice and slips for 1 and 2 orders. Desktop 1366 / 1480 px, phone 390 px (no sideways scroll). `php -l`,
   `node --check`, no JS errors, no PHP notices from the theme.
 
+# Part 2: Customers
+
+**Customers** (menu after Orders, phone tabs; admins: Daam Koto → Customers), `admin.php?page=dk-customers`
+(`inc/shop-customers.php`).
+
+## Who is a customer
+
+Anyone who has ordered, guests included (checkout drafts and trashed orders don't count). **One person = one
+phone number** (01XXXXXXXXX; without a phone, the email). A shop account joins its orders even when she typed
+another phone. Name, phone, email and address come from her latest order; search looks at every phone and
+email she has used. "Came back" = 2 or more orders that weren't cancelled / failed / refunded.
+
+Built from the orders once and kept in the transient `dk_customers_v2` (a day), thrown away whenever an order
+is created, changed, trashed or deleted. Fine for thousands of orders; if the shop ever grows far past that,
+move it to a table.
+
+## The list
+
+- Line: "13 people have ordered. 6 came back for more."
+- Tabs **All** · **Came back** · **With an account** (counts).
+- Search: name, phone (any way, part of it), email. Sort: last order first · spent most · most orders · newest
+  customer (the menu applies at once).
+- Row: letter avatar, name + **Came back** / **New** + **Account** tags, phone; district; orders; spent; last
+  order; WhatsApp · Call. 30 a page.
+- **Download list (CSV)**: name, phone, phone (international, +880… for Facebook audiences / SMS), email,
+  district, address, orders, spent, first and last order, has an account. UTF-8 with BOM so Excel keeps Bengali
+  names. Not on phones.
+
+## One customer (`&c=01812345678`)
+
+- Customer since, has an account / orders as a guest; WhatsApp ("Hi Nusrat, this is Daam Koto.") and Call.
+- Orders (cancelled ones not counted, shown underneath), spent (cancelled orders not counted), average order,
+  last order.
+- Her orders, newest first (6, then Show all), each opens the order.
+- **Sizes she orders** (body and pant, with how many), from orders that weren't cancelled.
+- Phone, email, last delivered to; admins also see the account login.
+- **Note about her**, only the shop sees it (option `dk_customer_notes`, by customer key; guests too).
+- Phone: WhatsApp · Call · Last order pinned at the bottom.
+
+The order page's "8th order · ৳12,710 so far" now opens her customer page.
+
+## Files (part 2)
+
+- `inc/shop-customers.php` (new); `functions.php` (`require_once`); `inc/shop-admin.php` (menu keep list,
+  her-page check, phone tabs); `inc/shop-orders.php` (customer link); `assets/admin.css` (Customers);
+  `assets/admin.js` (section 2 also on Customers: sort menu). No script to run.
+
+## Checked (part 2)
+
+Same test site, plus an account (Nusrat) with an order on a second phone: one person, 9 orders. As the Shop
+manager: menu, list, tabs (13 / 6 / 1), search `01812`, `+880 1812`, `jahan`, `farzana@`, nothing; sort by
+spent; CSV download (Bengali-safe, +880 numbers); note saved; order page → customer page. Desktop 1366 px, phone
+390 px (no sideways scroll), no JS errors, no PHP notices from the theme.
+
 ## Next
 
-Day 13 part 2: **Customers** (mockup first), then Promo codes, then Shop settings (announcement bar,
-phone / WhatsApp / email, delivery charges).
+Day 13 part 3: **Promo codes** (mockup first), then Shop settings (announcement bar, phone / WhatsApp / email,
+delivery charges).

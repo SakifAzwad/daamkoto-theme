@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 13 part 1, 9 Dec 2026)
+# Handoff: starting a new chat (after Day 13 part 2, 9 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -49,7 +49,9 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   Cancelled / All, search (number, phone, name, email), WhatsApp / Call, one-tap next step, bulk, one order page (road,
   what to pack, cash to collect, customer, notes), invoice + packing slip (`assets/print.css`). Her account is sent here
   from WooCommerce's order screens. `docs/day-13.md`.
-- **Next:** Day 13 part 2: Customers, then Promo codes, then Shop settings (mockup first each); bKash on Day 14 when her
+- **Day 13 part 2** (her Customers): `admin.php?page=dk-customers` (`inc/shop-customers.php`): everyone who ordered, one
+  person per phone (account joins), tabs, search, sort, CSV, one customer page (orders, spent, sizes she orders, note).
+- **Next:** Day 13 part 3: Promo codes, then Shop settings (mockup first each); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
@@ -75,6 +77,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `inc/stock.php` | Stock per size: counts, add-to-cart check, take/put back on order status, `dk_stock_sync()` |
 | `inc/shop-admin.php` | Her admin: menu trimming, Dashboard, Add/Edit a product (`dk_admin_save()`), My products |
 | `inc/shop-orders.php` | Her Orders (Day 13): list, one order, status actions, invoice / packing slip |
+| `inc/shop-customers.php` | Her Customers (Day 13): index from orders (transient `dk_customers_v2`), list, one customer, CSV |
 | `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS |
 | `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 

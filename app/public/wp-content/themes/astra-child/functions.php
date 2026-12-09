@@ -3,6 +3,7 @@
 require_once get_stylesheet_directory() . '/inc/stock.php';
 require_once get_stylesheet_directory() . '/inc/shop-admin.php';
 require_once get_stylesheet_directory() . '/inc/shop-orders.php';
+require_once get_stylesheet_directory() . '/inc/shop-customers.php';
 
 // Enqueue parent and child theme styles
 function astra_child_enqueue_styles() {

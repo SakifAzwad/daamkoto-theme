@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 13 part 1, 9 Dec 2026).
+delivered (last: Day 13 part 2, 9 Dec 2026).
 
 ## Settled
 
@@ -36,7 +36,7 @@ comes first.
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 11 ✅ | **Wishlist + live search:** hearts on cards, home and product page (no login needed; joins the account on log in), `/wishlist/`, header heart + count; search panel with results as you type (`/wp-json/dk/v1/search`) | — |
 | 12 ✅ | **Her admin + stock per size:** Shop manager login with a 4-item menu, Dashboard (sales, waiting orders with one-tap Sent/Delivered, running low, best sellers), Add/Edit a product on one page (photos, options with prices, stock per body/pant size, size guide), My products (`inc/shop-admin.php`, `inc/stock.php`) | — |
-| 13 | **Her orders and shop:** ✅ her own Orders (tabs New / On the way / Delivered / Cancelled / All, search, WhatsApp / Call, bulk, order page, invoice + packing slip; `docs/day-13.md`) · → Customers · Promo codes · Shop settings (announcement bar, phone / WhatsApp / email, delivery charges) | — |
+| 13 | **Her orders and shop:** ✅ her own Orders (tabs New / On the way / Delivered / Cancelled / All, search, WhatsApp / Call, bulk, order page, invoice + packing slip; `docs/day-13.md`) · ✅ Customers (one person per phone, CSV, sizes she orders) · → Promo codes · Shop settings (announcement bar, phone / WhatsApp / email, delivery charges) | — |
 | 14 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
 | 15 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails, Facebook Pixel + product catalog for FB/Instagram | — |
 | 16 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text, WP Mail SMTP, 404, Sale page | — |
