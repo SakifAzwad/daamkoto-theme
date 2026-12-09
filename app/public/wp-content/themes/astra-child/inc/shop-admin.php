@@ -72,6 +72,13 @@ add_filter('login_redirect', function ($to, $requested, $user) {
     }
     return $to;
 }, 20, 3);
+// The shop's own Log in form (My account) uses WooCommerce's filter, not login_redirect.
+add_filter('woocommerce_login_redirect', function ($to, $user) {
+    if ($user instanceof WP_User && $user->has_cap('edit_products') && !$user->has_cap('manage_options')) {
+        return dk_admin_page_url('dk-home');
+    }
+    return $to;
+}, 20, 2);
 add_action('load-index.php', function () {
     if (dk_admin_trimmed()) {
         wp_safe_redirect(dk_admin_page_url('dk-home'));
