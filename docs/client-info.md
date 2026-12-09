@@ -80,3 +80,5 @@ WhatsApp icon, the thank-you page, and the policy pages.
 
 - Replace every ❓ above, then search for `dk-ph` (command at the top) and for `PLACEHOLDER` in the theme.
 - `wp eval-file ../../scripts/remove-demo.php` (demo products and sketch images).
+- Make her **Shop manager** account (Users → Add New, her email), show her the Dashboard (Day 12).
+- Ask her for **stock counts** per size for products already made, or leave "Count stock" off for made-to-order pieces.

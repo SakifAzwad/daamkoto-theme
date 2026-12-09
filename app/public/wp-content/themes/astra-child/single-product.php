@@ -225,10 +225,14 @@ while (have_posts()) : the_post();
             <?php else : ?>
                 <form class="cart dk-cart-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url($product->get_permalink()); ?>"
                       data-product_id="<?php echo absint($pid); ?>"
-                      data-product_variations="<?php echo esc_attr(wp_json_encode($variations)); ?>">
+                      data-product_variations="<?php echo esc_attr(wp_json_encode($variations)); ?>"
+                      data-dk-stock="<?php echo esc_attr(wp_json_encode(dk_stock_for_js($pid))); ?>">
 
-                    <?php foreach ($rows as $i => $r) : ?>
-                    <div class="dk-pp-opt" data-attr="<?php echo esc_attr($r['key']); ?>" data-label="<?php echo esc_attr($r['label']); ?>">
+                    <?php foreach ($rows as $i => $r) :
+                        // One option only ("One price", Day 12): picked and not shown.
+                        $fixed = count($r['opts']) === 1;
+                        if ($fixed) $r['default'] = $r['opts'][0]['slug']; ?>
+                    <div class="dk-pp-opt<?php echo $fixed ? ' is-fixed' : ''; ?>" data-attr="<?php echo esc_attr($r['key']); ?>" data-label="<?php echo esc_attr($r['label']); ?>">
                         <div class="dk-pp-opthead">
                             <span class="dk-pp-label" id="dkOpt<?php echo (int) $i; ?>"><?php echo esc_html($r['label']); ?></span>
                             <?php if ($r['chips'] && $has_guide) : ?><a class="dk-pp-guide-link" href="#dkSizeGuide" data-dk-open="dkSizeGuide">Size guide</a><?php endif; ?>
@@ -237,7 +241,7 @@ while (have_posts()) : the_post();
                             <?php foreach ($r['opts'] as $o) :
                                 $sel  = $o['in'] && strtolower($r['default']) === strtolower($o['slug']);
                                 $name = $r['chips'] ? strtoupper($o['label']) : $o['label'];
-                                $sum  = $r['chips'] ? 'Size ' . $name : $name; ?>
+                                $sum  = $fixed ? '' : ($r['chips'] ? 'Size ' . $name : $name); ?>
                             <button type="button" class="<?php echo $r['chips'] ? 'dk-pp-size' : 'dk-pp-choice'; ?><?php echo $o['in'] ? '' : ' is-out'; ?><?php echo $sel ? ' selected' : ''; ?>" data-value="<?php echo esc_attr($o['slug']); ?>" data-label="<?php echo esc_attr($name); ?>" data-sum="<?php echo esc_attr($sum); ?>" aria-pressed="<?php echo $sel ? 'true' : 'false'; ?>"<?php echo $o['in'] ? '' : ' aria-disabled="true" title="Sold out"'; ?>><?php echo esc_html($name); ?><?php if ($r['prices']) : ?><b><?php echo esc_html($tk($o['price'])); ?></b><?php endif; ?></button>
                             <?php endforeach; ?>
                         </div>

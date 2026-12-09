@@ -156,6 +156,28 @@ document.addEventListener("DOMContentLoaded", function () {
     } catch (e) {}
   }
   var optRows = cartForm ? [].slice.call(cartForm.querySelectorAll(".dk-pp-opt")) : [];
+  // Stock per size (Day 12): {top: {kind: {size: n}}, pant: {size: n}}, null when not counted.
+  var stock = null;
+  if (cartForm) {
+    try {
+      stock = JSON.parse(cartForm.getAttribute("data-dk-stock") || "null");
+    } catch (e) {}
+  }
+  var markOut = function (b, out, left) {
+    b.classList.toggle("is-out", out);
+    b.setAttribute("data-left", out ? 0 : left);
+    if (out) {
+      b.setAttribute("aria-disabled", "true");
+      b.title = "Sold out";
+      if (b.classList.contains("selected")) {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed", "false");
+      }
+    } else {
+      b.removeAttribute("aria-disabled");
+      b.removeAttribute("title");
+    }
+  };
   var taka = function (n) {
     return "৳" + Math.round(n).toLocaleString("en-US");
   };
@@ -225,6 +247,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     var all = attrRows.every(function (r) { return pickedIn(r); });
     var m = vars.length && all ? cands[0] || null : null;
+    // Sizes she has none of: the kinds of top still possible, any of them in that size
+    var lowNote = "";
+    if (stock) {
+      var kinds = {};
+      (m ? [m] : cands.length ? cands : vars).forEach(function (v) { kinds[v.dk_top || "top"] = 1; });
+      var ks = Object.keys(kinds);
+      var tops = stock.top || {};
+      cartForm.querySelectorAll('.dk-pp-opt[data-pick="body"] button[data-value]').forEach(function (b) {
+        var size = b.getAttribute("data-value");
+        var left = ks.reduce(function (n, k) { return Math.max(n, parseInt((tops[k] || {})[size], 10) || 0); }, 0);
+        markOut(b, left <= 0, left);
+      });
+      cartForm.querySelectorAll('.dk-pp-opt[data-pick="pant"] button[data-value]').forEach(function (b) {
+        var left = parseInt((stock.pant || {})[b.getAttribute("data-value")], 10) || 0;
+        markOut(b, left <= 0, left);
+      });
+      cartForm.querySelectorAll(".dk-pp-opt[data-pick] button.selected").forEach(function (b) {
+        if (b.getAttribute("data-left") === "1" && !b.closest(".dk-pp-opt").hidden) lowNote = " · Only 1 left";
+      });
+    }
     // The price: the variation, or what every remaining one costs
     var same = cands.length && cands.every(function (v) { return v.display_price === cands[0].display_price; });
     setPrice(m || (attrRows.length && same && cands.length < vars.length ? cands[0] : null));
@@ -236,7 +278,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var inp = r.querySelector('input[type="hidden"]');
       if (inp) inp.value = b && !r.hidden ? b.getAttribute("data-value") : "";
       if (r.hidden) return;
-      if (b) parts.push(b.getAttribute("data-sum"));
+      if (b && b.getAttribute("data-sum")) parts.push(b.getAttribute("data-sum"));
       else if (!firstMissing) firstMissing = r;
     });
     var ok = !firstMissing && (!vars.length || (m && m.is_purchasable && m.is_in_stock));
@@ -255,7 +297,7 @@ document.addEventListener("DOMContentLoaded", function () {
         atc.textContent = "Sold out";
       }
     } else {
-      setMsg(parts.join(" · "), "success");
+      setMsg(parts.join(" · ") + lowNote, "success");
       if (atc) {
         atc.disabled = false;
         atc.textContent = "Add to cart";

@@ -699,3 +699,6 @@ body .dk-pp .dk-wl-btn.is-wide { width: auto; gap: 10px; padding: 0 20px !import
   .dk-pp .dk-pp-qty input { width: 34px; }
   .dk-pp .dk-pp-atc { min-width: 0; padding: 0 10px; font-size: 13px !important; letter-spacing: .04em; white-space: nowrap; }
 }
+
+/* One option only ("One price", Day 12): picked, not shown */
+.dk-pp-opt.is-fixed { display: none; }

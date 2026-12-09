@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 11, 9 Dec 2026)
+# Handoff: starting a new chat (after Day 12, 9 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -40,8 +40,12 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 11** (wishlist + search): hearts (cookie `dk_wl`, user meta `_dk_wishlist` when logged in), `/wishlist/`
   (`page-wishlist.php`, never cached), header search panel `#dkSearch` + REST `dk/v1/search`. JS: slider.js
   WISHLIST, SEARCH. `docs/day-11.md`.
-- **Next:** Day 12 her admin (own Add a product screen, trimmed login, dashboard), bKash when her credentials
-  arrive (plan: `docs/backlog.md`).
+- **Day 12** (her admin + stock): a **Shop manager** login sees only Dashboard · Add a product · My products · Orders
+  (`inc/shop-admin.php`, `assets/admin.css`, `assets/admin.js`); admins get a "Daam Koto" menu with the same screens.
+  Stock is counted per size on the product (`inc/stock.php`: `_dk_stock_on`, `_dk_stock_top`, `_dk_stock_pant`), taken
+  when an order is confirmed and put back on cancel; WooCommerce's manage_stock stays off. `docs/day-12.md`.
+- **Next:** Day 13 her own Orders, Customers, Promo codes, Shop settings (mockup first); bKash on Day 14 when her
+  credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
 
@@ -62,7 +66,10 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `assets/home.css` | Homepage only: hero, category tiles, new arrivals, story band, messages, hanging tags |
 | `assets/brand/` | `logo-cream-amber.png`, `wordmark-amber.png`, `machine-black.png`, `site-icon.png`; use `dk_brand_url('file.png')` |
 | `assets/slider.js` | All JS; edit in place, never append |
-| `functions.php` | Enqueues (filemtime versions), `dk_add_logo_bar()` (announcement + logo + bag), mobile header, `[dk_cart]` |
+| `functions.php` | Enqueues (filemtime versions), `dk_add_logo_bar()` (announcement + logo + bag), mobile header, `[dk_cart]`; loads `inc/` at the top |
+| `inc/stock.php` | Stock per size: counts, add-to-cart check, take/put back on order status, `dk_stock_sync()` |
+| `inc/shop-admin.php` | Her admin: menu trimming, Dashboard, Add/Edit a product (`dk_admin_save()`), My products |
+| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`) |
 
 For a page's redesign: give it new class names and its own `assets/<page>.css`, loaded only on that page, so
 the old rules in `style.css` can't interfere (the homepage pattern).
@@ -93,6 +100,8 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 - The add-to-cart form is `class="cart dk-cart-form"`, never `variations_form`.
 - Watch for duplicated blocks when patching templates.
 - Cart is `[dk_cart]`, checkout is WooCommerce's classic `[woocommerce_checkout]` (since Day 6), not blocks.
+- Her products are made in her editor (`dk_admin_save()`): don't hand-edit variations in WooCommerce's screen, or the
+  stock counts and option rows drift. Stock lives in product meta, not WooCommerce stock (Day 12).
 - New products: price options as variations, sizes as plain attributes (`pa_body`, `pa_pant`), never sizes as variations
   (Day 9). Line text for cart, checkout and thank-you comes from `dk_line_meta()`.
 - `wp product list` doesn't exist: `wp post list --post_type=product`.

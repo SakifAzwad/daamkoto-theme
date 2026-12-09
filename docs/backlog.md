@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 11, 9 Dec 2026).
+delivered (last: Day 12, 9 Dec 2026).
 
 ## Settled
 
@@ -35,16 +35,18 @@ comes first.
 | 10 ✅ | **Accounts + order tracking:** log in / sign up (name, phone, email, password), past guest orders join, My account (overview, orders, one order with Order again, address, details), Create an account at checkout, status **On the way** + its email, Track your order page (number + phone) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 11 ✅ | **Wishlist + live search:** hearts on cards, home and product page (no login needed; joins the account on log in), `/wishlist/`, header heart + count; search panel with results as you type (`/wp-json/dk/v1/search`) | — |
-| 12 | **Her admin:** her own "Add a product" screen (name, category, photos, text, options with prices, sizes, size guide → the Day 9 setup behind it), Shop Manager login with a trimmed menu, a 3-button dashboard (Add a product · Orders · My products); orders on the Woo phone app | — |
-| 13 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
-| 14 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails (WooCommerce 11 has its own), invoice / packing slip to print, Facebook Pixel + product catalog for FB/Instagram | — |
-| 15 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text, WP Mail SMTP, 404, Sale page | — |
-| 16 | **Real content swap:** the rest of her products (same setup as Day 9), copy, contact details, reviews, packaging photo | Client content |
-| 17 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console, Woo app connected | Domain + hosting |
-| 18 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
+| 12 ✅ | **Her admin + stock per size:** Shop manager login with a 4-item menu, Dashboard (sales, waiting orders with one-tap Sent/Delivered, running low, best sellers), Add/Edit a product on one page (photos, options with prices, stock per body/pant size, size guide), My products (`inc/shop-admin.php`, `inc/stock.php`) | — |
+| 13 | **Her orders and shop:** her own Orders (tabs New / On the way / Delivered / Cancelled, search, order page with Call / WhatsApp, print invoice + packing slip), Customers, Promo codes, Shop settings (announcement bar, phone / WhatsApp / email, delivery charges) | — |
+| 14 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
+| 15 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails, Facebook Pixel + product catalog for FB/Instagram | — |
+| 16 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text, WP Mail SMTP, 404, Sale page | — |
+| 17 | **Real content swap:** the rest of her products (she can add them herself in her Add a product screen), copy, contact details, reviews, packaging photo | Client content |
+| 18 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console, Woo app connected | Domain + hosting |
+| 19 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
 
 Order agreed 8 Dec 2026 (Sakif wants every feature a modern shop has): accounts → wishlist + search → her
 admin → bKash as soon as the credentials come → extras → handover-proofing → content → launch.
+9 Dec: her admin split in two (Day 12 products + stock, Day 13 orders + shop settings); bKash moved to Day 14.
 
 ## Optional (offer to the client, priced separately or after launch)
 

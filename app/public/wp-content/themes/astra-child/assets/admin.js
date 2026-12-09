@@ -1,0 +1,316 @@
+/* =====================================================
+   DAAM KOTO — HER ADMIN: Add a product / Edit product (assets/admin.js), Day 12
+   The page: inc/shop-admin.php (dk_admin_product). One handler of each kind.
+   Photos (WordPress media window, drag to reorder) · option presets and rows · kinds
+   of top (rows of the stock table; "Which top" on each option) · the pant row ·
+   stock totals · the preview card · checks before saving.
+===================================================== */
+jQuery(function ($) {
+  var form = document.getElementById("dkProductForm");
+  if (!form) return;
+  var wrap = form.closest(".dk-adm-product");
+  var opts = document.getElementById("dkOptions");
+  var optTpl = document.getElementById("dkOptionTpl");
+  var topBody = document.querySelector("#dkStockTop tbody");
+  var topTable = document.getElementById("dkStockTop");
+  var topTpl = document.getElementById("dkTopTpl");
+  var presetInput = document.getElementById("dkPreset");
+  var counter = 1000;
+
+  var taka = function (n) {
+    return "৳" + Math.round(n).toLocaleString("en-US");
+  };
+
+  /* ── Photos ── */
+  var list = document.getElementById("dkPhotoList");
+  var idsInput = document.getElementById("dkPhotos");
+  var syncPhotos = function () {
+    var ids = [].map.call(list.querySelectorAll("li"), function (li) { return li.getAttribute("data-id"); });
+    idsInput.value = ids.join(",");
+    var first = list.querySelector("li");
+    var prev = document.getElementById("dkPrevPhoto");
+    prev.style.backgroundImage = first ? first.style.backgroundImage : "";
+    prev.classList.toggle("has-photo", !!first);
+    document.getElementById("dkPrevPhotos").textContent = ids.length;
+  };
+  var frame = null;
+  document.getElementById("dkAddPhotos").addEventListener("click", function () {
+    if (!window.wp || !wp.media) return;
+    if (!frame) {
+      frame = wp.media({ title: "Add photos", button: { text: "Add to this product" }, library: { type: "image" }, multiple: "add" });
+      frame.on("select", function () {
+        frame.state().get("selection").each(function (a) {
+          var att = a.toJSON();
+          if (list.querySelector('li[data-id="' + att.id + '"]')) return;
+          var size = (att.sizes && (att.sizes.woocommerce_thumbnail || att.sizes.medium || att.sizes.thumbnail)) || att;
+          var li = document.createElement("li");
+          li.setAttribute("data-id", att.id);
+          li.style.backgroundImage = "url('" + size.url + "')";
+          li.innerHTML = '<button type="button" class="dk-adm-x" aria-label="Remove this photo">×</button>';
+          list.appendChild(li);
+        });
+        syncPhotos();
+      });
+    }
+    frame.open();
+  });
+  list.addEventListener("click", function (e) {
+    if (e.target.classList.contains("dk-adm-x")) {
+      e.target.closest("li").remove();
+      syncPhotos();
+    }
+  });
+  $(list).sortable({ items: "li", tolerance: "pointer", update: syncPhotos });
+
+  /* ── Category: its kinds (subcategories) ── */
+  form.querySelectorAll('input[name="dk[cat]"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      form.querySelectorAll(".dk-adm-sub").forEach(function (s) {
+        var on = s.getAttribute("data-parent") === r.value;
+        s.hidden = !on;
+        if (!on) {
+          var none = s.querySelector('input[value="0"]');
+          if (none) none.checked = true;
+        }
+      });
+      preview();
+    });
+  });
+
+  /* ── Kinds of top ── */
+  var tops = function () {
+    return [].map.call(topBody.querySelectorAll("tr"), function (tr) {
+      return { key: tr.getAttribute("data-key"), name: tr.querySelector(".dk-adm-topname").value.trim() || "Top" };
+    });
+  };
+  var syncTops = function () {
+    var t = tops();
+    var multi = t.length > 1;
+    [opts, wrap, topTable].forEach(function (el) { el.classList.toggle("is-multi", multi); });
+    topBody.querySelectorAll(".dk-adm-topname").forEach(function (inp) {
+      inp.readOnly = !multi;
+      inp.tabIndex = multi ? 0 : -1;
+    });
+    opts.querySelectorAll(".dk-adm-topsel").forEach(function (sel) {
+      var was = sel.value;
+      sel.innerHTML = t.map(function (k) {
+        return '<option value="' + k.key + '">' + k.name.replace(/[<>&"]/g, "") + "</option>";
+      }).join("");
+      sel.value = t.some(function (k) { return k.key === was; }) ? was : t[0].key;
+    });
+  };
+  var addTop = function (name) {
+    var key = "new" + counter++;
+    var html = topTpl.innerHTML.split("__k__").join(key);
+    topBody.insertAdjacentHTML("beforeend", html);
+    var tr = topBody.lastElementChild;
+    tr.querySelector(".dk-adm-topname").value = name || "";
+    return tr;
+  };
+  var setTops = function (names) {
+    // Keep a row whose name matches (its counts stay), add the rest, drop the others.
+    var keep = [];
+    names.forEach(function (n) {
+      var found = [].filter.call(topBody.querySelectorAll("tr"), function (tr) {
+        return tr.querySelector(".dk-adm-topname").value.trim().toLowerCase() === n.toLowerCase() && keep.indexOf(tr) === -1;
+      })[0];
+      keep.push(found || addTop(n));
+    });
+    [].forEach.call(topBody.querySelectorAll("tr"), function (tr) {
+      if (keep.indexOf(tr) === -1) tr.remove();
+    });
+    keep.forEach(function (tr) { topBody.appendChild(tr); });
+    syncTops();
+  };
+  document.getElementById("dkAddTop").addEventListener("click", function () {
+    var tr = addTop("");
+    if (tops().length === 2) {
+      var firstName = topBody.querySelector("tr .dk-adm-topname");
+      if (firstName.value.trim() === "Top") firstName.value = "";
+    }
+    syncTops();
+    (topBody.querySelector("tr .dk-adm-topname[value='']") || tr.querySelector(".dk-adm-topname")).focus();
+  });
+  topBody.addEventListener("click", function (e) {
+    if (!e.target.classList.contains("dk-adm-rmtop") || tops().length < 2) return;
+    e.target.closest("tr").remove();
+    if (tops().length === 1) topBody.querySelector(".dk-adm-topname").value = "Top";
+    syncTops();
+    totals();
+  });
+  topBody.addEventListener("input", function (e) {
+    if (e.target.classList.contains("dk-adm-topname")) syncTops();
+  });
+
+  /* ── Options ── */
+  var addOption = function (o) {
+    var html = optTpl.innerHTML.split("__i__").join(String(counter++));
+    opts.insertAdjacentHTML("beforeend", html);
+    var row = opts.lastElementChild;
+    row.querySelector(".dk-adm-optname").value = o.name || "";
+    row.querySelector(".dk-adm-price").value = o.price || "";
+    row.querySelector(".dk-adm-pant").checked = !!o.pant;
+    return row;
+  };
+  var rows = function () { return [].slice.call(opts.querySelectorAll(".dk-adm-opt")); };
+  var priceOf = function (name) {
+    var r = rows().filter(function (row) { return row.querySelector(".dk-adm-optname").value.trim().toLowerCase() === name.toLowerCase(); })[0];
+    return r ? r.querySelector(".dk-adm-price").value : "";
+  };
+  var setPreset = function (p, fresh) {
+    presetInput.value = p;
+    document.querySelectorAll("#dkPresets button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-preset") === p ? "true" : "false");
+    });
+    opts.classList.remove("is-set", "is-length", "is-one", "is-own");
+    opts.classList.add("is-" + p);
+    if (!fresh) return;
+    var keep = {};
+    rows().forEach(function (r) { keep[r.querySelector(".dk-adm-optname").value.trim().toLowerCase()] = r.querySelector(".dk-adm-price").value; });
+    var list = [];
+    if (p === "set") {
+      setTops(["Top"]);
+      list = [{ name: "Full set", pant: true }, { name: "Single top" }];
+    } else if (p === "length") {
+      setTops(["Short", "Long"]);
+      list = [{ name: "Short", top: "Short" }, { name: "Long", top: "Long" }];
+    } else if (p === "one") {
+      setTops(["Top"]);
+      var any = rows()[0];
+      list = [{ name: "Standard", price: any ? any.querySelector(".dk-adm-price").value : "", pant: any ? any.querySelector(".dk-adm-pant").checked : false }];
+    } else {
+      return; // My own: the rows stay, names become hers to change
+    }
+    opts.innerHTML = "";
+    list.forEach(function (o) {
+      o.price = o.price || keep[o.name.toLowerCase()] || "";
+      var row = addOption(o);
+      if (o.top) {
+        var match = tops().filter(function (t) { return t.name === o.top; })[0];
+        if (match) row.querySelector(".dk-adm-topsel").value = match.key;
+      }
+    });
+    syncTops();
+    pantRow();
+    preview();
+  };
+  document.getElementById("dkPresets").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-preset]");
+    if (!b || b.getAttribute("aria-pressed") === "true") return;
+    setPreset(b.getAttribute("data-preset"), true);
+  });
+  document.getElementById("dkAddOption").addEventListener("click", function () {
+    if (presetInput.value !== "own") setPreset("own", false);
+    var row = addOption({});
+    syncTops();
+    row.querySelector(".dk-adm-optname").focus();
+  });
+  opts.addEventListener("click", function (e) {
+    if (!e.target.classList.contains("dk-adm-rmopt") || rows().length < 2) return;
+    e.target.closest(".dk-adm-opt").remove();
+    if (presetInput.value !== "own" && presetInput.value !== "one") setPreset("own", false);
+    pantRow();
+    preview();
+  });
+  opts.addEventListener("input", function (e) {
+    if (e.target.classList.contains("dk-adm-optname") && presetInput.value !== "own" && presetInput.value !== "one") setPreset("own", false);
+    preview();
+  });
+  opts.addEventListener("change", function (e) {
+    if (e.target.classList.contains("dk-adm-pant")) pantRow();
+  });
+
+  /* ── Pant row: only when an option comes with a pant ── */
+  var pantRow = function () {
+    var any = rows().some(function (r) { return r.querySelector(".dk-adm-pant").checked; });
+    document.getElementById("dkStockPant").hidden = !any;
+    totals();
+  };
+
+  /* ── Stock ── */
+  var stockOn = document.getElementById("dkStockOn");
+  stockOn.addEventListener("change", function () {
+    document.getElementById("dkStockWrap").classList.toggle("is-off", !stockOn.checked);
+    document.getElementById("dkStockHint").textContent = stockOn.checked
+      ? "How many you have of each. 0 = sold out on the shop. Orders take them off; cancelled orders put them back."
+      : "Not counting: every size can always be ordered (for made-to-order pieces).";
+  });
+  var totals = function () {
+    var sum = function (sel) {
+      return [].reduce.call(document.querySelectorAll(sel), function (n, i) { return n + (parseInt(i.value, 10) || 0); }, 0);
+    };
+    var t = sum("#dkStockTop .dk-adm-num");
+    var p = document.getElementById("dkStockPant").hidden ? null : sum("#dkStockPant .dk-adm-num");
+    document.getElementById("dkStockTotals").textContent = t + (t === 1 ? " top" : " tops") + (p === null ? "" : " · " + p + (p === 1 ? " pant" : " pants")) + " in stock";
+  };
+  form.addEventListener("input", function (e) {
+    if (e.target.classList.contains("dk-adm-num")) {
+      e.target.classList.toggle("is-zero", !(parseInt(e.target.value, 10) > 0));
+      totals();
+    }
+  });
+  form.addEventListener("focusin", function (e) {
+    if (e.target.classList.contains("dk-adm-num")) e.target.select();
+  });
+
+  /* ── Preview ── */
+  var preview = function () {
+    var name = document.getElementById("dkName").value.trim();
+    document.getElementById("dkPrevName").textContent = name || "New product";
+    var prices = rows().map(function (r) {
+      var p = parseFloat(r.querySelector(".dk-adm-price").value) || 0;
+      var s = parseFloat(r.querySelector(".dk-adm-sale").value) || 0;
+      return s > 0 && s < p ? s : p;
+    }).filter(function (n) { return n > 0; });
+    var cat = form.querySelector('input[name="dk[cat]"]:checked');
+    var bits = [];
+    if (prices.length) {
+      var lo = Math.min.apply(null, prices);
+      bits.push((Math.max.apply(null, prices) > lo ? "From " : "") + taka(lo));
+    }
+    if (cat) bits.push(cat.nextElementSibling.textContent);
+    document.getElementById("dkPrevMeta").textContent = bits.join(" · ") || "Price and category show here";
+    document.getElementById("dkPrevOptions").textContent = rows().length;
+  };
+  document.getElementById("dkName").addEventListener("input", preview);
+
+  /* ── Before saving ── */
+  form.addEventListener("submit", function (e) {
+    var btn = e.submitter;
+    if (btn && btn.getAttribute("data-confirm") && !window.confirm(btn.getAttribute("data-confirm"))) {
+      e.preventDefault();
+      return;
+    }
+    if (btn && btn.value === "trash") return;
+    var problem = "";
+    if (!document.getElementById("dkName").value.trim()) problem = "Give the product a name.";
+    else if (!form.querySelector('input[name="dk[cat]"]:checked')) problem = "Pick a category.";
+    else if (!rows().some(function (r) { return parseFloat(r.querySelector(".dk-adm-price").value) > 0; })) problem = "Give at least one option a price.";
+    else if (btn && btn.value === "publish" && !list.querySelector("li")) problem = "Add at least one photo before publishing (or save as a draft).";
+    if (problem) {
+      e.preventDefault();
+      var msg = document.querySelector(".dk-adm-msg.is-error");
+      if (!msg) {
+        msg = document.createElement("p");
+        msg.className = "dk-adm-msg is-error";
+        msg.setAttribute("role", "alert");
+        form.parentNode.insertBefore(msg, form);
+      }
+      msg.textContent = problem;
+      msg.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+  // Leaving with changes not saved
+  var dirty = false;
+  form.addEventListener("input", function () { dirty = true; });
+  form.addEventListener("submit", function () { dirty = false; });
+  window.addEventListener("beforeunload", function (e) {
+    if (dirty) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  setPreset(presetInput.value, false);
+  syncTops();
+  syncPhotos();
+  pantRow();
+  preview();
+});
