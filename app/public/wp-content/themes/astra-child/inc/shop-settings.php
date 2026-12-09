@@ -8,8 +8,8 @@
  *   Taking orders       open / closed, message while closed, open again on (opens by itself that day).
  *                       Closed: the bar shows the message, the product page shows it instead of "Add to bag",
  *                       add to cart and checkout refuse. Her admin screens say so at the top.
- *   Announcement bar    on/off, text (empty = the delivery line), what tapping it opens.
- *   Contact             phone, WhatsApp (same as phone), email, hours, studio (empty = not shown), Facebook,
+ *   Announcement bar    on/off, text (left empty: the delivery line), what tapping it opens.
+ *   Contact             phone, WhatsApp (same as phone), email, hours, studio (left empty: hidden), Facebook,
  *                       Instagram, Messenger → dk_contact() (Contact page, footer, thank-you, policies,
  *                       Track your order, invoices).
  *   Delivery charges    the two zones' flat-rate costs (saved into WooCommerce's zones) + days per zone →
@@ -18,7 +18,8 @@
  *   Invoices and emails business name (invoice), new order emails go to (WooCommerce's New / Cancelled / Failed
  *                       order recipients), emails to customers are signed (woocommerce_email_from_name).
  *   Stock               "Running low" at N left or fewer (Dashboard).
- * Policy pages stay her own text: changing delivery or exchange shows a reminder with an Edit link.
+ * Policy pages stay her own text: the page says so under Delivery and Exchange with a "Change it" link, and
+ * after a change the saved message links to the page again.
  */
 
 defined('ABSPATH') || exit;
@@ -393,7 +394,7 @@ function dk_settings_page() {
                     $pg = get_page_by_path($pages[$r][0]);
                     if (!$pg) continue;
                     $edit = get_edit_post_link($pg->ID, 'raw');
-                    echo ' <span class="dk-st-remind">You changed ' . ($r === 'delivery' ? 'delivery' : 'exchange') . ': update the words in your <a href="' . esc_url($edit ?: get_permalink($pg)) . '">' . esc_html($pages[$r][1]) . '</a> too.</span>';
+                    echo ' <span class="dk-st-remind">Your ' . esc_html($pages[$r][1]) . ' page still has the old ' . ($r === 'delivery' ? 'delivery details' : 'exchange details') . '. <a href="' . esc_url($edit ?: get_permalink($pg)) . '">Change it now</a></span>';
                 } ?></p>
         <?php elseif (($_GET['msg'] ?? '') === 'opened') : // phpcs:ignore ?>
             <p class="dk-adm-msg" role="status">The shop is open for orders again.</p>
@@ -409,10 +410,10 @@ function dk_settings_page() {
                 <section class="dk-adm-sec dk-st-take" id="dkStTake">
                     <h2>Taking orders <small>for Eid breaks and holidays</small></h2>
                     <label class="dk-adm-switch"><input type="checkbox" name="<?php echo $n; ?>[open]" value="1" id="dkStOpen"<?php checked((int) $s['open']); ?> /><i aria-hidden="true"></i>Open for orders</label>
-                    <p class="dk-adm-hint dk-st-hint">Turn off to close the shop for a while: the bar shows your message, products stay visible, “Add to bag” and checkout stop.</p>
+                    <p class="dk-adm-hint dk-st-hint">Turn it off to take a break. Customers can still look at your products, but they can’t order. They see your message at the top of every page.</p>
                     <div class="dk-st-grid" data-dk-closed>
                         <div class="is-wide"><label class="dk-adm-l" for="dkStMsg">Message while closed</label><input class="dk-adm-in" id="dkStMsg" name="<?php echo $n; ?>[closed_msg]" value="<?php echo esc_attr($s['closed_msg']); ?>" maxlength="140" /></div>
-                        <div><label class="dk-adm-l" for="dkStReopen">Open again on <small>(optional, opens by itself)</small></label><input class="dk-adm-in" type="date" id="dkStReopen" name="<?php echo $n; ?>[reopen]" value="<?php echo esc_attr($s['reopen']); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>" /></div>
+                        <div><label class="dk-adm-l" for="dkStReopen">Open again on <small>(optional: the shop opens by itself on this day)</small></label><input class="dk-adm-in" type="date" id="dkStReopen" name="<?php echo $n; ?>[reopen]" value="<?php echo esc_attr($s['reopen']); ?>" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>" /></div>
                     </div>
                 </section>
 
@@ -422,7 +423,7 @@ function dk_settings_page() {
                     <div data-dk-ann>
                         <label class="dk-adm-l dk-st-gap" for="dkStAnnText">What it says</label>
                         <input class="dk-adm-in" id="dkStAnnText" name="<?php echo $n; ?>[ann_text]" value="<?php echo esc_attr($s['ann_text']); ?>" maxlength="120" placeholder="<?php echo esc_attr(dk_delivery_text('bar')); ?>" />
-                        <p class="dk-adm-hint">One short line. Empty = the delivery line.</p>
+                        <p class="dk-adm-hint">Keep it short. Leave it empty to show your delivery charges.</p>
                         <label class="dk-adm-l" for="dkStAnnLink">Tapping it opens <small>(optional)</small></label>
                         <select class="dk-adm-in" id="dkStAnnLink" name="<?php echo $n; ?>[ann_link]">
                             <option value="none"<?php selected($s['ann_link'], 'none'); ?>>Nothing</option>
@@ -445,15 +446,15 @@ function dk_settings_page() {
                             <label class="dk-adm-tick dk-st-same"><input type="checkbox" name="<?php echo $n; ?>[wa_same]" value="1" id="dkStWaSame"<?php checked((int) $s['wa_same']); ?> /> Same as the phone</label></div>
                         <div><label class="dk-adm-l" for="dkStEmail">Email for customers</label><input class="dk-adm-in" type="email" id="dkStEmail" name="<?php echo $n; ?>[email]" value="<?php echo esc_attr($s['email']); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStHours">Hours you answer</label><input class="dk-adm-in" id="dkStHours" name="<?php echo $n; ?>[hours]" value="<?php echo esc_attr($s['hours']); ?>" placeholder="Sat–Thu, 10am – 8pm" /></div>
-                        <div class="is-wide"><label class="dk-adm-l" for="dkStStudio">Studio address <small>(empty = not shown)</small></label><input class="dk-adm-in" id="dkStStudio" name="<?php echo $n; ?>[studio]" value="<?php echo esc_attr($s['studio']); ?>" /></div>
+                        <div class="is-wide"><label class="dk-adm-l" for="dkStStudio">Studio address <small>(leave empty to hide it)</small></label><input class="dk-adm-in" id="dkStStudio" name="<?php echo $n; ?>[studio]" value="<?php echo esc_attr($s['studio']); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStFb">Facebook page</label><input class="dk-adm-in" id="dkStFb" name="<?php echo $n; ?>[facebook]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', rtrim($s['facebook'], '/'))); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStIg">Instagram</label><input class="dk-adm-in" id="dkStIg" name="<?php echo $n; ?>[instagram]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', rtrim($s['instagram'], '/'))); ?>" /></div>
-                        <div><label class="dk-adm-l" for="dkStMs">Messenger <small>(empty = not shown)</small></label><input class="dk-adm-in" id="dkStMs" name="<?php echo $n; ?>[messenger]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', $s['messenger'])); ?>" placeholder="m.me/yourpage" /></div>
+                        <div><label class="dk-adm-l" for="dkStMs">Messenger <small>(leave empty to hide it)</small></label><input class="dk-adm-in" id="dkStMs" name="<?php echo $n; ?>[messenger]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', $s['messenger'])); ?>" placeholder="m.me/yourpage" /></div>
                     </div>
                 </section>
 
                 <section class="dk-adm-sec" id="dkStDelivery">
-                    <h2>Delivery charges <small>worked out from the district the customer picks</small></h2>
+                    <h2>Delivery charges <small>customers pay the charge for their district</small></h2>
                     <?php foreach (array('local' => array('Chittagong district', 'Chattogram only'), 'rest' => array('Rest of Bangladesh', 'the other 63 districts')) as $k => $w) : ?>
                         <div class="dk-st-zone">
                             <div><b><?php echo esc_html($w[0]); ?></b><small><?php echo esc_html($w[1]); ?><?php if (!$zones[$k]) : ?> · <em class="dk-st-warn">no delivery zone found</em><?php endif; ?></small></div>
@@ -461,7 +462,7 @@ function dk_settings_page() {
                             <div class="dk-st-days"><input class="dk-adm-in" name="<?php echo $n; ?>[days_<?php echo $k; ?>]" id="dkStDays_<?php echo $k; ?>" value="<?php echo esc_attr($s['days_' . $k]); ?>" aria-label="<?php echo esc_attr($w[0] . ' days'); ?>" /><span>days</span></div>
                         </div>
                     <?php endforeach; ?>
-                    <p class="dk-adm-hint dk-st-after">Changes the charge at checkout and every line that mentions it: the bag, product pages, About, Contact, the announcement bar, the thank-you page. Your Delivery policy text you edit yourself (you’ll get a reminder).</p>
+                    <p class="dk-adm-hint dk-st-after">The new charge is used at checkout and everywhere the shop mentions delivery.<?php echo dk_st_policy_note('delivery-policy', 'Delivery policy'); // phpcs:ignore ?></p>
                 </section>
 
                 <section class="dk-adm-sec" id="dkStExchange">
@@ -470,13 +471,13 @@ function dk_settings_page() {
                         <div><label class="dk-adm-l" for="dkStEx">Customers can ask within</label><div class="dk-st-days"><input class="dk-adm-in dk-st-num" id="dkStEx" name="<?php echo $n; ?>[ex_days]" value="<?php echo esc_attr((string) $s['ex_days']); ?>" inputmode="numeric" /><span>days of delivery</span></div></div>
                         <div><label class="dk-adm-l" for="dkStCond">Only if</label><input class="dk-adm-in" id="dkStCond" name="<?php echo $n; ?>[ex_cond]" value="<?php echo esc_attr($s['ex_cond']); ?>" placeholder="unworn, unwashed, tags on" /></div>
                     </div>
-                    <p class="dk-adm-hint dk-st-after">Your Return and exchange policy text you edit yourself (you’ll get a reminder).</p>
+                    <?php if ($dk_note = dk_st_policy_note('return-exchange-policy', 'Return and exchange policy')) : ?><p class="dk-adm-hint dk-st-after"><?php echo trim($dk_note); // phpcs:ignore ?></p><?php endif; ?>
                 </section>
 
                 <section class="dk-adm-sec" id="dkStEmails">
                     <h2>Invoices and emails</h2>
                     <div class="dk-st-grid">
-                        <div class="is-wide"><label class="dk-adm-l" for="dkStBiz">Business name <small>(as on the trade licence: on invoices)</small></label><input class="dk-adm-in" id="dkStBiz" name="<?php echo $n; ?>[business]" value="<?php echo esc_attr($s['business']); ?>" /></div>
+                        <div class="is-wide"><label class="dk-adm-l" for="dkStBiz">Business name <small>(as on your trade licence, printed on invoices)</small></label><input class="dk-adm-in" id="dkStBiz" name="<?php echo $n; ?>[business]" value="<?php echo esc_attr($s['business']); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStTo">New order emails go to</label><input class="dk-adm-in" type="email" id="dkStTo" name="<?php echo $n; ?>[order_email]" value="<?php echo esc_attr($to); ?>" required /></div>
                         <div><label class="dk-adm-l" for="dkStFrom">Emails to customers are signed</label><input class="dk-adm-in" id="dkStFrom" name="<?php echo $n; ?>[from_name]" value="<?php echo esc_attr($from); ?>" /></div>
                     </div>
@@ -510,6 +511,14 @@ function dk_settings_page() {
         <div class="dk-adm-sticky dk-st-sticky"><button class="dk-adm-btn is-amber" type="submit" form="dkShopForm">Save settings</button></div>
     </div>
     <?php
+}
+
+// Under Delivery / Exchange: her policy page doesn't follow these boxes, so say so and link straight to it.
+function dk_st_policy_note($slug, $name) {
+    $pg = get_page_by_path($slug);
+    if (!$pg || $pg->post_status !== 'publish') return '';
+    $edit = get_edit_post_link($pg->ID, 'raw');
+    return ' ' . esc_html('Your ' . $name . ' page doesn’t change by itself.') . ($edit ? ' <a href="' . esc_url($edit) . '">Change it</a>' : '');
 }
 
 // Every one of her screens: a line at the top while the shop is closed.

@@ -283,6 +283,19 @@ policies' Edit screens. Closed: her line on Orders too, the bar and product page
 checkout refused, "Open it now" works; open-again today = open, in 3 days = closed. Live preview after a failed
 save. Admin: Daam Koto → Shop settings. 1366 px and 390 px, no JS errors, no PHP notices from the theme.
 
+## v7 (10 Dec): plain words on Shop settings
+
+Sakif: "why this 'you'll get a reminder' in here. my client not gonna understand". Every hint on the page read again as
+she would:
+- Under Delivery: "The new charge is used at checkout and everywhere the shop mentions delivery. Your Delivery policy
+  page doesn't change by itself. **Change it**" (straight to the page's editor). Under Exchange: the policy line only
+  (the heading already says where it shows).
+- After a save that changed delivery or exchange: "Your Delivery policy page still has the old delivery details.
+  **Change it now**".
+- "Empty = the delivery line" → "Keep it short. Leave it empty to show your delivery charges."; "(empty = not shown)"
+  → "(leave empty to hide it)"; "(optional, opens by itself)" → "(optional: the shop opens by itself on this day)";
+  the Taking orders hint, the business-name note and the Delivery heading note reworded the same way.
+
 ## Next
 
 Day 13 is done. **Show the client** (master doc Part 9, including her admin on her phone), then Day 14 bKash when

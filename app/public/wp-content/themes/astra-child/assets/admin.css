@@ -514,6 +514,7 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 .dk-adm .dk-st-num { width: 80px; flex: none; }
 .dk-st-low label { color: #3a332c; }
 .dk-st-after { margin: 12px 0 0 !important; }
+.dk-adm .dk-st-after a { color: #9a5e08; border-bottom: 1px solid var(--dk-amber); }
 .dk-st-remind { display: block; margin-top: 4px; color: #7a4a0a; }
 .dk-st-prev { position: sticky; top: 50px; }
 .dk-st-prev .dk-adm-l { margin: 16px 0 6px; }
