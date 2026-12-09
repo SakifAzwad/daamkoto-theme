@@ -1,7 +1,7 @@
 /* ============================================================
    DAAM KOTO — HER ADMIN (assets/admin.css), Day 12, Orders Day 13
    Her pages in wp-admin (inc/shop-admin.php, inc/shop-orders.php): Dashboard, Add a product,
-   My products, Orders, Customers, Promo codes (.dk-adm-*, .dk-pc-*), on a warm light page so they read easily. body.dk-trim (her account,
+   My products, Orders, Customers, Promo codes, Shop settings (.dk-adm-*, .dk-pc-*, .dk-st-*), on a warm light page so they read easily. body.dk-trim (her account,
    Shop Manager): the brand's dark menu with the logo, on every admin page.
 ============================================================ */
 
@@ -429,6 +429,9 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 
 /* ── Promo codes (Day 13, inc/shop-promos.php) ── */
 .dk-adm [hidden] { display: none !important; }
+/* wp-admin (WordPress 7) fills checked boxes blue: amber on her screens */
+.dk-adm input[type=checkbox]:checked { border-color: var(--dk-amber); background-color: var(--dk-amber); }
+.dk-adm input[type=checkbox]:focus-visible { box-shadow: 0 0 0 2px rgba(212, 137, 26, .35); }
 .dk-adm button.dk-adm-link { padding: 0; border: 0; border-bottom: 1px solid var(--dk-amber); background: none; font: inherit; color: #9a5e08; cursor: pointer; }
 .dk-pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
 .dk-pc-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 20px; background: #fff; border: 1px solid var(--dk-line); }
@@ -487,6 +490,44 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
 .dk-pc-save .dk-adm-btn { width: 100%; }
 .dk-pc-save .dk-adm-cancel { justify-self: center; margin-top: 4px; }
 
+/* ── Shop settings (Day 13, inc/shop-settings.php) ── */
+.dk-adm-closed { margin: 0 0 18px !important; padding: 10px 16px; background: #1e1a16; color: #F5F0E8; font-size: 14px; }
+.dk-adm-closed b { color: #e6a640; font-weight: 500; }
+.dk-adm .dk-adm-closed a { margin-left: 6px; color: #F5F0E8; border-bottom: 1px solid var(--dk-amber); }
+.dk-st-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+.dk-adm .dk-st-jump a { padding: 5px 12px; border: 1px solid var(--dk-field); background: #fff; color: #3a332c; font-size: 13px; }
+.dk-adm .dk-st-jump a:hover { border-color: #1e1a16; }
+.dk-st-form .dk-adm-sec { scroll-margin-top: 50px; }
+.dk-st-take { border-left: 3px solid var(--dk-amber); }
+.dk-st-take.is-closed { background: #fffaf1; }
+.dk-adm .dk-st-form .dk-adm-switch { margin-left: 0; }
+.dk-st-hint { margin-top: 10px !important; }
+.dk-st-gap { margin-top: 16px; }
+.dk-st-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; }
+.dk-st-grid .is-wide { grid-column: 1 / 3; }
+.dk-st-same { margin-top: 6px; }
+.dk-st-zone { display: grid; grid-template-columns: minmax(0, 1fr) 130px 160px; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee7dc; }
+.dk-st-zone b { display: block; font-weight: 500; }
+.dk-st-zone small { color: #8a8278; font-size: 13px; }
+.dk-st-warn { color: #b0421a; font-style: normal; }
+.dk-st-days { display: flex; align-items: center; gap: 8px; color: #6B6358; font-size: 14px; }
+.dk-adm .dk-st-num { width: 80px; flex: none; }
+.dk-st-low label { color: #3a332c; }
+.dk-st-after { margin: 12px 0 0 !important; }
+.dk-st-remind { display: block; margin-top: 4px; color: #7a4a0a; }
+.dk-st-prev { position: sticky; top: 50px; }
+.dk-st-prev .dk-adm-l { margin: 16px 0 6px; }
+.dk-st-ann { padding: 8px 10px; background: var(--dk-amber); color: #0A0A0A; font-size: 12px; font-weight: 500; text-align: center; }
+.dk-st-ann.is-closed { background: #F5F0E8; }
+.dk-st-ann.is-off { background: #e4ddd2; color: #8a8278; font-weight: 400; }
+.dk-st-head { padding: 10px; background: #0A0A0A; color: var(--dk-amber); text-align: center; font: 18px 'Tiro Bangla', serif; }
+.dk-st-dark { padding: 10px 12px; background: #0A0A0A; color: #A39D92; font-size: 13px; line-height: 1.5; }
+.dk-st-dark b { margin-right: 6px; color: #F5F0E8; font-weight: 500; }
+.dk-st-contact { display: grid; gap: 4px; color: #F5F0E8; }
+.dk-st-save { display: grid; gap: 6px; }
+.dk-st-save .dk-adm-btn { width: 100%; }
+.dk-st-save .dk-adm-hint { text-align: center; }
+
 /* ── Phones and small tablets ── */
 @media (max-width: 960px) {
   .dk-adm-cols { grid-template-columns: minmax(0, 1fr); }
@@ -506,6 +547,7 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-adm-crow .dk-adm-cplace,
   .dk-adm-crow .dk-adm-clast { display: none; }
   .dk-pc-rules { grid-template-columns: 170px minmax(0, 1fr); }
+  .dk-st-prev { position: static; }
 }
 @media (max-width: 782px) {
   .dk-adm { padding: 14px 4px 30px; font-size: 16px; }
@@ -603,4 +645,12 @@ body.dk-adm-page #screen-meta-links { display: none !important; }
   .dk-pc-rules .dk-adm-l { margin-top: 8px; }
   .dk-pc-coderow { flex-wrap: wrap; }
   .dk-pc-coderow .dk-adm-in { flex: 1 1 100%; }
+  .dk-st-grid { grid-template-columns: minmax(0, 1fr); }
+  .dk-st-grid .is-wide { grid-column: auto; }
+  .dk-st-zone { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dk-st-zone > div:first-child { grid-column: 1 / 3; }
+  .dk-st-low { flex-wrap: wrap; }
+  .dk-st-save { display: none; }
+  .dk-adm-settingspage { padding-bottom: 90px; }
+  .dk-adm .dk-st-sticky .dk-adm-btn { flex: 1; }
 }

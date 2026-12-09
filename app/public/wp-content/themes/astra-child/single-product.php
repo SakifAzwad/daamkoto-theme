@@ -218,7 +218,11 @@ while (have_posts()) : the_post();
 
             <!-- BUY -->
             <div class="dk-pp-buy" id="dkBuy">
-            <?php if (!$product->is_in_stock()) : ?>
+            <?php if (!dk_shop_open()) : // closed for orders (Shop settings, Day 13) ?>
+                <p class="dk-pp-closed" role="status"><?php echo esc_html(dk_shop('closed_msg')); ?></p>
+                <div class="dk-pp-row"><?php echo dk_wl_button($product, false, 'is-big is-wide'); // save it for later ?></div>
+
+            <?php elseif (!$product->is_in_stock()) : ?>
                 <p class="dk-pp-soldout">Sold out. New pieces arrive every week.</p>
                 <div class="dk-pp-row"><?php echo dk_wl_button($product, false, 'is-big is-wide'); // save it for later (Day 11) ?></div>
 
@@ -299,17 +303,17 @@ while (have_posts()) : the_post();
             <?php endif; ?>
             </div>
 
-            <!-- Delivery, payment, exchange (placeholders to confirm with the client: days, exchange terms) -->
+            <!-- Delivery, payment, exchange: from her Shop settings (inc/shop-settings.php) -->
             <dl class="dk-pp-facts">
                 <dt>Delivery</dt>
-                <dd><b>৳70</b> in Chittagong district <span class="nowrap">(1–3 days)</span>, <b>৳150</b> elsewhere <span class="nowrap">(3–7 days)</span><?php
+                <dd><?php echo dk_delivery_html(); // phpcs:ignore ?><?php
                     if ($u = $page_url('delivery-policy')) echo ' · <a href="' . esc_url($u) . '">Delivery policy</a>'; ?></dd>
                 <?php if ($pay) : ?>
                 <dt>Payment</dt>
                 <dd><?php echo esc_html(implode(' or ', $pay)); ?></dd>
                 <?php endif; ?>
                 <dt>Exchange</dt>
-                <dd>Within 3 days, unworn with the tags on<?php
+                <dd><?php echo esc_html(dk_exchange('full')); ?><?php
                     if ($u = $page_url('return-exchange-policy')) echo ' · <a href="' . esc_url($u) . '">Exchange policy</a>'; ?></dd>
             </dl>
 
@@ -376,7 +380,7 @@ while (have_posts()) : the_post();
 <!-- PHONES: sticky buy bar (slider.js shows it once the photo scrolls away) -->
 <div class="dk-pp-bar" id="dkStickyAtc">
     <div class="dk-pp-bar-name"><?php echo esc_html($product->get_name()); ?><b><?php echo esc_html(($max > $now ? 'From ' : '') . $tk($now)); ?></b></div>
-    <a class="dk-pp-bar-btn" href="#dkBuy"><?php echo $product->is_in_stock() ? ($has_opts ? 'Select size' : 'Add to cart') : 'Sold out'; ?></a>
+    <a class="dk-pp-bar-btn" href="#dkBuy"><?php echo !dk_shop_open() ? 'Closed for now' : ($product->is_in_stock() ? ($has_opts ? 'Select size' : 'Add to cart') : 'Sold out'); ?></a>
 </div>
 
 <?php endwhile;

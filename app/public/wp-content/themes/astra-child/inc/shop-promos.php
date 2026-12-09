@@ -213,6 +213,10 @@ function dk_promo_url($args = array()) {
 
 function dk_promos_load() {
     if (!current_user_can('edit_shop_coupons')) wp_die('Sorry, you can’t change promo codes.');
+    // The form's script, also when a save fails and the form is shown again with her words.
+    add_action('admin_enqueue_scripts', function () {
+        wp_enqueue_script('dk-admin', get_stylesheet_directory_uri() . '/assets/admin.js', array('jquery'), filemtime(get_stylesheet_directory() . '/assets/admin.js'), true);
+    }, 20);
 
     // On / Off from the list.
     if (isset($_GET['dk_turn'])) { // phpcs:ignore
@@ -247,9 +251,6 @@ function dk_promos_load() {
         exit;
     }
 
-    add_action('admin_enqueue_scripts', function () {
-        wp_enqueue_script('dk-admin', get_stylesheet_directory_uri() . '/assets/admin.js', array('jquery'), filemtime(get_stylesheet_directory() . '/assets/admin.js'), true);
-    }, 20);
 }
 
 // Saves a code from the form. Returns the code, or a WP_Error with words for her.

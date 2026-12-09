@@ -731,7 +731,7 @@ function dk_orders_print($kind, $ids) {
             </div>
             <div>
                 <small>From</small>
-                <b>Daam Koto</b>
+                <b><?php echo esc_html($c['business'] ?: 'Daam Koto'); ?></b>
                 <span><?php echo esc_html($c['phone']); ?></span>
                 <span><?php echo esc_html($c['studio']); ?></span>
                 <?php if ($kind === 'invoice') : ?><span><?php echo esc_html($c['email']); ?></span><?php endif; ?>

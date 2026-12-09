@@ -18,6 +18,20 @@ body .dk-announcement-bar {
   padding: 8px 20px !important;
 }
 
+/* Her own line can open the shop, a category or a product (Shop settings, Day 13) */
+body .dk-announcement-bar a,
+body .dk-announcement-bar a:hover {
+  color: var(--dk-black) !important;
+  -webkit-text-fill-color: var(--dk-black) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+/* Closed for orders: the bar carries her message, black on cream */
+body .dk-announcement-bar.is-closed {
+  background: var(--dk-cream) !important;
+  color: var(--dk-black) !important;
+}
+
 @media (max-width: 1024px) {
   body .dk-announcement-bar {
     font-size: 12px !important;

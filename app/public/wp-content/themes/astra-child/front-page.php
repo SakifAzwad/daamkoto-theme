@@ -37,7 +37,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
             <a class="dk-hh-btn" href="<?php echo esc_url($dk_shop_url); ?>">Shop the collection</a>
             <a class="dk-hh-link" href="<?php echo esc_url($dk_shop_url); ?>?orderby=date">New arrivals</a>
         </div>
-        <p class="dk-hh-note">Cash on delivery across Bangladesh. Exchange within 3 days.</p>
+        <p class="dk-hh-note">Cash on delivery across Bangladesh. <?php echo esc_html(dk_exchange('home')); ?></p>
     </div>
 
     <div class="dk-hh-media">
@@ -268,7 +268,7 @@ $dk_shop_url = get_permalink(wc_get_page_id('shop'));
         <li class="dk-tags-item">
             <span class="dk-tags-bn" lang="bn">ডেলিভারি</span>
             <span class="dk-tags-title">Delivered to your door</span>
-            <span class="dk-tags-desc">1–3 days in Chittagong district, 3–7 days anywhere in Bangladesh.</span>
+            <span class="dk-tags-desc"><?php echo esc_html(dk_delivery_text('days')); ?></span>
         </li>
     </ul>
 </section>

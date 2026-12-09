@@ -96,7 +96,7 @@ $dk_ab_stats = array(
 
     <section class="dk-ab-end">
         <h2 class="dk-ab-h">Find your piece</h2>
-        <p>৳70 delivery in Chittagong district, ৳150 anywhere else in Bangladesh. Pay when it arrives.</p>
+        <p><?php echo esc_html(dk_delivery_text('about')); ?></p>
         <div class="dk-ab-actions">
             <a class="dk-ab-btn" href="<?php echo esc_url($dk_ab_shop); ?>">Shop the collection</a>
             <?php if ($dk_ab_contact) : ?>

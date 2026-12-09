@@ -54,7 +54,7 @@ $dk_ct_svg = function ($name) use ($dk_ct_icon) {
                 <?php echo $dk_ct_svg('whatsapp'); ?>
                 <strong>WhatsApp us</strong>
                 <span>Fastest. Send a product name or a screenshot.</span>
-                <em><?php echo esc_html($c['phone']); ?> →</em>
+                <em><?php echo esc_html($c['wa']); ?> →</em>
             </a>
         </li>
         <li>
@@ -65,6 +65,7 @@ $dk_ct_svg = function ($name) use ($dk_ct_icon) {
                 <em><?php echo esc_html($c['phone']); ?> →</em>
             </a>
         </li>
+        <?php if ($c['messenger']) : ?>
         <li>
             <a class="dk-ct-way" href="<?php echo esc_url($c['messenger']); ?>" target="_blank" rel="noopener">
                 <?php echo $dk_ct_svg('messenger'); ?>
@@ -73,6 +74,7 @@ $dk_ct_svg = function ($name) use ($dk_ct_icon) {
                 <em>Open Messenger →</em>
             </a>
         </li>
+        <?php endif; ?>
     </ul>
 
     <div class="dk-ct-more">
@@ -80,7 +82,7 @@ $dk_ct_svg = function ($name) use ($dk_ct_icon) {
             <div class="dk-ct-eyebrow">Before you message</div>
             <h2 class="dk-ct-h">Quick answers</h2>
             <dl class="dk-ct-qa">
-                <div><dt>Delivery</dt><dd>৳70 in Chittagong district, 1–3 days. ৳150 elsewhere, 3–7 days.<?php if ($dk_ct_delivery) : ?> <a href="<?php echo esc_url($dk_ct_delivery); ?>">Delivery policy</a><?php endif; ?></dd></div>
+                <div><dt>Delivery</dt><dd><?php echo esc_html(dk_delivery_text('contact')); ?><?php if ($dk_ct_delivery) : ?> <a href="<?php echo esc_url($dk_ct_delivery); ?>">Delivery policy</a><?php endif; ?></dd></div>
                 <div><dt>Payment</dt><dd>Cash on delivery: pay when it arrives.</dd></div>
                 <div><dt>Size</dt><dd>Every product page has a size guide.</dd></div>
                 <div><dt>Exchange</dt><dd><?php if ($dk_ct_returns) : ?><a href="<?php echo esc_url($dk_ct_returns); ?>">Return and exchange policy</a><?php else : ?>Message us.<?php endif; ?></dd></div>
@@ -90,13 +92,13 @@ $dk_ct_svg = function ($name) use ($dk_ct_icon) {
 
         <aside class="dk-ct-card" aria-label="Studio">
             <div class="dk-ct-eyebrow">Studio</div>
-            <p class="dk-ct-studio"><?php echo esc_html($c['studio']); ?></p>
+            <p class="dk-ct-studio"><?php echo esc_html($c['studio'] !== '' ? $c['studio'] : 'Chittagong, Bangladesh'); ?></p>
             <p class="dk-ct-dim"><?php echo esc_html($c['hours']); ?></p>
-            <a class="dk-ct-link" href="<?php echo esc_url($c['map']); ?>" target="_blank" rel="noopener">Open in Google Maps</a>
-            <a class="dk-ct-mail" href="mailto:<?php echo esc_attr($c['email']); ?>"><?php echo esc_html($c['email']); ?></a>
+            <?php if ($c['map']) : ?><a class="dk-ct-link" href="<?php echo esc_url($c['map']); ?>" target="_blank" rel="noopener">Open in Google Maps</a><?php endif; ?>
+            <?php if ($c['email']) : ?><a class="dk-ct-mail" href="mailto:<?php echo esc_attr($c['email']); ?>"><?php echo esc_html($c['email']); ?></a><?php endif; ?>
             <div class="dk-ct-socials">
-                <a href="<?php echo esc_url($c['facebook']); ?>" target="_blank" rel="noopener" aria-label="Facebook"><?php echo $dk_ct_svg('facebook'); ?></a>
-                <a href="<?php echo esc_url($c['instagram']); ?>" target="_blank" rel="noopener" aria-label="Instagram"><?php echo $dk_ct_svg('instagram'); ?></a>
+                <?php if ($c['facebook']) : ?><a href="<?php echo esc_url($c['facebook']); ?>" target="_blank" rel="noopener" aria-label="Facebook"><?php echo $dk_ct_svg('facebook'); ?></a><?php endif; ?>
+                <?php if ($c['instagram']) : ?><a href="<?php echo esc_url($c['instagram']); ?>" target="_blank" rel="noopener" aria-label="Instagram"><?php echo $dk_ct_svg('instagram'); ?></a><?php endif; ?>
             </div>
         </aside>
     </div>

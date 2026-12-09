@@ -10,6 +10,8 @@
    3. PROMO CODE FORM (Day 13): inc/shop-promos.php (dk_promo_form). Make one up · show the
       fields for % / ৳ / Free delivery and whole order / category / pieces · live tag, sample bag,
       the line to post.
+   4. SHOP SETTINGS (Day 13): inc/shop-settings.php. Fields that follow a switch (closed message,
+      announcement text, WhatsApp = phone) · the live "Where it shows" column.
 ===================================================== */
 jQuery(function ($) {
   var form = document.getElementById("dkProductForm");
@@ -462,6 +464,46 @@ jQuery(function ($) {
     code.value = code.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
     try { code.setSelectionRange(at, at); } catch (err) {}
   });
+  form.addEventListener("input", paint);
+  form.addEventListener("change", paint);
+  paint();
+})();
+
+/* ── 4. SHOP SETTINGS ── */
+(function () {
+  var form = document.getElementById("dkShopForm");
+  if (!form) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var tk = function (v) { var n = parseInt(String(v).replace(/\D/g, ""), 10); return "৳" + (isNaN(n) ? "…" : n.toLocaleString("en-US")); };
+  var nice = function (v) { var d = String(v).replace(/\D/g, ""); if (d.indexOf("880") === 0) d = d.slice(2); return d.length === 11 ? d.slice(0, 5) + "-" + d.slice(5) : v; };
+  var txt = function (el, t) { el.textContent = t; };
+
+  var paint = function () {
+    var open = $("dkStOpen").checked, annOn = $("dkStAnnOn").checked, same = $("dkStWaSame").checked;
+    form.querySelector("[data-dk-closed]").hidden = open;
+    form.querySelector("[data-dk-ann]").hidden = !annOn;
+    $("dkStTake").classList.toggle("is-closed", !open);
+    var wa = $("dkStWa");
+    wa.readOnly = same;
+    if (same) wa.value = $("dkStPhone").value;
+
+    var l = tk($("dkStCost_local").value), r = tk($("dkStCost_rest").value);
+    var dl = $("dkStDays_local").value || "…", dr = $("dkStDays_rest").value || "…";
+    var bar = "Delivery across Bangladesh: " + l + " in Chittagong district, " + r + " elsewhere";
+    $("dkStAnnText").placeholder = bar;
+    var ann = $("dkPvAnn");
+    ann.className = "dk-st-ann" + (!open ? " is-closed" : (!annOn ? " is-off" : ""));
+    txt(ann, !open ? ($("dkStMsg").value || "Closed for orders") : (!annOn ? "(no bar)" : ($("dkStAnnText").value.trim() || bar)));
+    txt($("dkPvDel"), l + " in Chittagong district (" + dl + " days), " + r + " elsewhere (" + dr + " days)");
+    var n = parseInt($("dkStEx").value, 10) || 0, cond = $("dkStCond").value.trim();
+    txt($("dkPvEx"), "Within " + (n === 1 ? "1 day" : n + " days") + (cond ? ", " + cond : ""));
+    var c = $("dkPvContact");
+    c.innerHTML = "";
+    [["WhatsApp ", nice(wa.value)], ["Call ", nice($("dkStPhone").value)], ["", $("dkStEmail").value], ["", $("dkStHours").value], ["", $("dkStStudio").value]].forEach(function (p) {
+      if (!p[1]) return;
+      var s = document.createElement("span"); s.textContent = p[0] + p[1]; c.appendChild(s);
+    });
+  };
   form.addEventListener("input", paint);
   form.addEventListener("change", paint);
   paint();

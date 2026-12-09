@@ -13,6 +13,7 @@
  *   Orders (dk-orders)          Day 13, inc/shop-orders.php.
  *   Customers (dk-customers)    Day 13, inc/shop-customers.php.
  *   Promo codes (dk-promos)     Day 13, inc/shop-promos.php.
+ *   Shop settings (dk-settings) Day 13, inc/shop-settings.php.
  * Users who can edit products but not manage the site (the Shop Manager role: her account) get a
  * trimmed wp-admin: only Dashboard, Add a product, My products, Orders; no other menus, admin-bar
  * items or notices; logging in lands on the Dashboard. Administrators see everything, with these
@@ -37,7 +38,7 @@ function dk_admin_page_url($page, $args = array()) {
 }
 
 function dk_is_dk_admin_page() {
-    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos'), true); // phpcs:ignore
+    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings'), true); // phpcs:ignore
 }
 
 /* ────────────────────────────── Menu ────────────────────────────── */
@@ -62,7 +63,7 @@ add_action('admin_menu', function () {
 add_action('admin_menu', function () {
     if (!dk_admin_trimmed()) return;
     global $menu;
-    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos');
+    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders', 'dk-customers', 'dk-promos', 'dk-settings');
     foreach ((array) $menu as $item) {
         if (!empty($item[2]) && !in_array($item[2], $keep, true)) remove_menu_page($item[2]);
     }
@@ -145,12 +146,14 @@ function dk_admin_tabs($on) {
         'orders'      => array('Orders', dk_admin_page_url('dk-orders')),
         'customers'   => array('Customers', dk_admin_page_url('dk-customers')),
         'promos'      => array('Promo codes', dk_admin_page_url('dk-promos')),
+        'settings'    => array('Shop settings', dk_admin_page_url('dk-settings')),
     );
     echo '<nav class="dk-adm-tabs" aria-label="Shop">';
     foreach ($tabs as $k => $t) {
         echo '<a href="' . esc_url($t[1]) . '"' . ($k === $on ? ' aria-current="page"' : '') . '>' . esc_html($t[0]) . '</a>';
     }
     echo '</nav>';
+    dk_closed_line(); // closed for orders: a line at the top of every one of her screens (Day 13)
 }
 
 function dk_admin_icon($name) {
@@ -204,7 +207,7 @@ function dk_running_low($limit = 6) {
             foreach ($picks['body'] ?? array() as $t) {
                 $n = (int) ($top[$k][$t->slug] ?? 0);
                 $left += $n;
-                if ($n === 1) $lines[] = array($label . ' ' . $t->name, 1);
+                if ($n > 0 && $n <= dk_low_at()) $lines[] = array($label . ' ' . $t->name, $n);
             }
             if (!$left) $lines[] = array($label, 0);
         }
@@ -214,7 +217,7 @@ function dk_running_low($limit = 6) {
             foreach ($picks['pant'] as $t) {
                 $n = (int) ($pant[$t->slug] ?? 0);
                 $left += $n;
-                if ($n === 1) $lines[] = array('Pant ' . $t->name, 1);
+                if ($n > 0 && $n <= dk_low_at()) $lines[] = array('Pant ' . $t->name, $n);
             }
             if (!$left) $lines[] = array('Pants', 0);
         }
@@ -330,7 +333,7 @@ function dk_admin_home() {
                     <?php if (!$low) : ?><p class="dk-adm-empty">Nothing running low<?php echo get_posts(array('post_type' => 'product', 'meta_key' => '_dk_stock_on', 'meta_value' => 'yes', 'numberposts' => 1, 'fields' => 'ids')) ? '.' : ' (no product counts stock yet).'; // phpcs:ignore ?></p><?php endif; ?>
                     <?php foreach ($low as $l) :
                         $bits = array();
-                        foreach (array_slice($l['lines'], 0, 3) as $ln) $bits[] = esc_html($ln[0]) . ': <span class="dk-adm-warn">' . ($ln[1] ? '1 left' : 'sold out') . '</span>';
+                        foreach (array_slice($l['lines'], 0, 3) as $ln) $bits[] = esc_html($ln[0]) . ': <span class="dk-adm-warn">' . ($ln[1] ? (int) $ln[1] . ' left' : 'sold out') . '</span>';
                         if (count($l['lines']) > 3) $bits[] = '+' . (count($l['lines']) - 3) . ' more';
                         ?>
                         <div class="dk-adm-mini">

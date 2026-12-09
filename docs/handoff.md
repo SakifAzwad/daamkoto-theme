@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 13 part 3, 9 Dec 2026)
+# Handoff: starting a new chat (after Day 13, 10 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -53,7 +53,10 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   person per phone (account joins), tabs, search, sort, CSV, one customer page (orders, spent, sizes she orders, note).
 - **Day 13 part 3** (her Promo codes): `admin.php?page=dk-promos` (`inc/shop-promos.php`): WooCommerce coupons as paper tags,
   % / ৳ off / Free delivery (rates set to ৳0, `_dk_was` keeps the charge), rules, one customer by phone or email, live preview.
-- **Next:** Day 13 part 4: Shop settings (mockup first); bKash on Day 14 when her
+- **Day 13 part 4** (her Shop settings): `admin.php?page=dk-settings` (`inc/shop-settings.php`, option `dk_shop`): taking
+  orders (closed mode), announcement bar, contact details (→ `dk_contact()`), delivery charges (saved into the zones) + days,
+  exchange, business name, order email recipient, running low. Every page reads them; nothing is typed into templates now.
+- **Next:** show the client (her admin too); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
@@ -81,7 +84,8 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `inc/shop-orders.php` | Her Orders (Day 13): list, one order, status actions, invoice / packing slip |
 | `inc/shop-customers.php` | Her Customers (Day 13): index from orders (transient `dk_customers_v2`), list, one customer, CSV |
 | `inc/shop-promos.php` | Her Promo codes (Day 13): list, new / edit, free-delivery rates, phone-only check |
-| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM |
+| `inc/shop-settings.php` | Her Shop settings (Day 13): `dk_shop()`, `dk_delivery()`, `dk_exchange()`, `dk_shop_open()`, the page |
+| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM, 4 SHOP SETTINGS |
 | `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 
 For a page's redesign: give it new class names and its own `assets/<page>.css`, loaded only on that page, so

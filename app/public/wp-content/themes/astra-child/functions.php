@@ -1,5 +1,6 @@
 <?php
 // Day 12: stock per size, and her admin (Dashboard, Add a product, My products). See the files' headers.
+require_once get_stylesheet_directory() . '/inc/shop-settings.php';
 require_once get_stylesheet_directory() . '/inc/stock.php';
 require_once get_stylesheet_directory() . '/inc/shop-admin.php';
 require_once get_stylesheet_directory() . '/inc/shop-orders.php';
@@ -106,10 +107,8 @@ function dk_add_logo_bar() {
     // Desktop header, top to bottom: announcement bar, logo row (logo centred,
     // bag at the far right), then Astra's menu row. Phones use dk_mobile_header().
     ?>
-    <!-- ANNOUNCEMENT BAR (every page) -->
-    <div class="dk-announcement-bar">
-        Delivery across Bangladesh: ৳70 in Chittagong district, ৳150 elsewhere
-    </div>
+    <!-- ANNOUNCEMENT BAR (every page): her Shop settings (inc/shop-settings.php), or the closed message -->
+    <?php dk_announcement_bar(); ?>
 
     <!-- LOGO BAR -->
     <div class="dk-logo-bar">
@@ -321,7 +320,7 @@ function dk_custom_cart() {
                 <?php endforeach; ?>
 
                 <div class="dk-ca-row"><span>Delivery</span><b>Set at checkout</b></div>
-                <p class="dk-ca-note">৳70 in Chittagong district, ৳150 anywhere else in Bangladesh, from the district you enter.</p>
+                <p class="dk-ca-note"><?php echo esc_html(dk_delivery_text('cart')); ?></p>
 
                 <button type="button" class="dk-ca-coupon-toggle" id="dkCouponToggle" aria-expanded="false" aria-controls="dkCouponForm">Have a promo code?</button>
                 <form class="dk-ca-coupon-form" id="dkCouponForm" method="post" action="<?php echo esc_url(wc_get_cart_url()); ?>">
@@ -336,7 +335,7 @@ function dk_custom_cart() {
 
                 <dl class="dk-ca-facts">
                     <?php if ($pay = dk_enabled_payment_titles()) : ?><dt>Payment</dt><dd><?php echo esc_html(implode(' or ', $pay)); ?></dd><?php endif; ?>
-                    <dt>Exchange</dt><dd>Within 3 days<?php
+                    <dt>Exchange</dt><dd><?php echo esc_html(dk_exchange()); ?><?php
                         $ret = get_page_by_path('return-exchange-policy');
                         if ($ret && $ret->post_status === 'publish') echo ' · <a href="' . esc_url(get_permalink($ret)) . '">Exchange policy</a>'; ?></dd>
                 </dl>
@@ -1585,10 +1584,11 @@ function dk_thankyou_body($order_id) {
         $pay = array('Payment: ' . esc_html($order->get_payment_method_title()), '');
     }
 
+    $dd    = dk_delivery();
     $steps = array(
         array('We get your order ready', 'Packed and handed to delivery.'),
-        $local ? array('Delivery in 1–3 days', 'Chittagong district. 3–7 days elsewhere in Bangladesh.')
-               : array('Delivery in 3–7 days', $district ? 'To ' . esc_html($district) . '.' : 'Anywhere in Bangladesh.'),
+        $local ? array('Delivery in ' . esc_html($dd['local']['days']) . ' days', 'Chittagong district. ' . esc_html($dd['rest']['days']) . ' days elsewhere in Bangladesh.')
+               : array('Delivery in ' . esc_html($dd['rest']['days']) . ' days', $district ? 'To ' . esc_html($district) . '.' : 'Anywhere in Bangladesh.'),
         $pay,
     );
 
@@ -1665,26 +1665,32 @@ function dk_thankyou_body($order_id) {
 
 
 /* ============================================================
-   CONTACT DETAILS, in one place (Day 7). Used by the Contact page, the footer and the thank-you page.
-   PLACEHOLDERS until the client sends them, replace before handover (docs/backlog.md):
+   CONTACT DETAILS, in one place (Day 7). Used by the Contact page, the footer, the thank-you page, the
+   policies, Track your order and the invoice. Since Day 13 they come from her Shop settings
+   (inc/shop-settings.php, option dk_shop); the defaults there are the PLACEHOLDERS until she saves:
    the phone (also WhatsApp), email, studio, hours. Facebook and Instagram are real.
 ============================================================ */
-if (!defined('DK_SHOP_PHONE')) define('DK_SHOP_PHONE', '01700000000'); // PLACEHOLDER
+if (!defined('DK_SHOP_PHONE')) define('DK_SHOP_PHONE', '01700000000'); // PLACEHOLDER, default only
 
 function dk_contact() {
-    $phone = preg_replace('/\D/', '', DK_SHOP_PHONE);
-    $studio = 'GEC Circle, Chittagong'; // PLACEHOLDER
+    $s      = dk_shop();
+    $phone  = preg_replace('/\D/', '', (string) $s['phone']);
+    $wa     = (int) $s['wa_same'] || !$s['whatsapp'] ? $phone : preg_replace('/\D/', '', (string) $s['whatsapp']);
+    $studio = (string) $s['studio'];
     return array(
-        'phone'     => substr($phone, 0, 5) . '-' . substr($phone, 5),
+        'phone'     => dk_phone_nice($phone),
         'tel'       => 'tel:+88' . $phone,
-        'whatsapp'  => 'https://wa.me/88' . $phone . '?text=' . rawurlencode('Hi Daam Koto, I have a question about '),
-        'email'     => 'hello@daamkoto.com',      // PLACEHOLDER
+        'wa'        => dk_phone_nice($wa),
+        'whatsapp'  => 'https://wa.me/88' . $wa . '?text=' . rawurlencode('Hi Daam Koto, I have a question about '),
+        'email'     => (string) $s['email'],
         'studio'    => $studio,
-        'hours'     => 'Sat–Thu, 10am – 8pm',     // PLACEHOLDER
-        'map'       => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($studio . ', Bangladesh'),
-        'facebook'  => 'https://www.facebook.com/daamkoto001/',
-        'instagram' => 'https://www.instagram.com/daamkotoofficial/',
-        'messenger' => 'https://m.me/daamkoto001',
+        'hours'     => (string) $s['hours'],
+        'map'       => $studio !== '' ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($studio . ', Bangladesh') : '',
+        'facebook'  => (string) $s['facebook'],
+        'instagram' => (string) $s['instagram'],
+        'messenger' => (string) $s['messenger'],
+        'tiktok'    => (string) $s['tiktok'],
+        'business'  => (string) $s['business'],
     );
 }
 

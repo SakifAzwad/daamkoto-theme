@@ -1,6 +1,6 @@
-# Day 13: her Orders, Customers and Promo codes (9 Dec 2026)
+# Day 13: her Orders, Customers, Promo codes and Shop settings (9–10 Dec 2026)
 
-Part 1: Orders. Part 2: Customers. Part 3: Promo codes (below). Shop settings comes next, mockup first.
+Part 1: Orders. Part 2: Customers. Part 3: Promo codes. Part 4: Shop settings (below). Day 13 is done.
 Each mockup approved ("ok go for it" / "include free delivery why not"), then built.
 
 ## What she gets
@@ -212,6 +212,77 @@ EID10 −৳370; FREEDEL delivery ৳70 → ৳0; NUSRAT200 −৳200; FREEDEL w
 rule wrong / right; an order with FREEDEL to Dhaka saved delivery ৳0 with `_dk_was` 150 and the list shows
 "1 used · ৳150 given". Desktop 1366 px, phone 390 px, no JS errors, no PHP notices from the theme.
 
+# Part 4: Shop settings (10 Dec)
+
+**Shop settings** (menu after Promo codes, phone tabs; admins: Daam Koto → Shop settings), `admin.php?page=dk-settings`
+(`inc/shop-settings.php`, loaded first among `inc/`). Sakif asked to check what else belongs there; mockup v2 added
+Taking orders, Exchange, Invoices and emails, Stock, Messenger and TikTok; approved "ok go for it".
+
+## Where the values live
+
+- Option **`dk_shop`** (`dk_shop()`, defaults = the old placeholders, so nothing changes until she saves): open,
+  closed message, open again on, announcement on / text / link, phone, WhatsApp (same as phone), email, hours,
+  studio, Facebook, Instagram, Messenger, TikTok, delivery days per zone, exchange days + condition, business name,
+  running-low level.
+- **Delivery charges are saved into WooCommerce's two zones** (the flat rates of "Chittagong district" BD-10 and
+  "Bangladesh"), so checkout and the text always agree. `dk_delivery()` reads them back.
+- **New order emails go to** = the recipient of WooCommerce's New, Cancelled and Failed order emails.
+  **Emails to customers are signed** = `woocommerce_email_from_name`.
+
+## What reads them (no more typed-in numbers)
+
+- `dk_contact()` (functions.php) now builds from `dk_shop()`: Contact page, footer (Facebook, Instagram, TikTok if
+  set, WhatsApp), thank-you, policies' Questions box, Track your order, invoice / packing slip (business name).
+  Contact page: no studio → "Chittagong, Bangladesh" and no map link; no Messenger → that way is hidden.
+- `dk_delivery_text()` / `dk_delivery_html()`: announcement bar default, bag note, product page, About, Contact,
+  home page packaging tag, thank-you steps.
+- `dk_exchange()`: home hero note, product page, bag.
+- `dk_low_at()`: Dashboard "Running low" lists sizes with 1…N left and shows the real number ("2 left").
+
+## Closed for orders
+
+`dk_shop_open()`: off = closed; with an "open again on" date it opens by itself that day (no cron: checked on read).
+While closed: the announcement bar shows her message (black on cream), the product page shows it instead of the
+options and Add to bag (Save for later stays), the phone bar says "Closed for now", add to cart is refused with
+her message, checkout refuses and shows it on top. Every one of her screens shows "Your shop is closed for
+orders … Open it now" (one tap, nonce).
+
+## The page
+
+Jump buttons to each section; sections Taking orders · Announcement bar (on/off, text, opens nothing / the shop /
+a category / a product) · How customers reach you · Delivery charges (charge + days per zone) · Exchange ·
+Invoices and emails · Stock; a sticky "Where it shows" column that updates as she types (bar, product page
+delivery, exchange line, contact block); Save settings (pinned at the bottom on phones). Errors in words, nothing
+saved, her typing kept: a phone that isn't a BD mobile, a Facebook / Instagram / Messenger / TikTok link on the
+wrong site, a missing charge or days, exchange days outside 1–60, a bad order email. Changing delivery or
+exchange adds "update the words in your Delivery policy / Return and exchange policy too" with an Edit link.
+
+## Also
+
+- Her promo form and this form load their script even when a save fails (before, the promo form lost its live
+  preview after an error).
+- Checked checkboxes on her screens are amber, not wp-admin blue.
+
+## Files (part 4)
+
+`inc/shop-settings.php` (new); `functions.php` (require first, announcement bar, bag note + exchange, thank-you
+days, `dk_contact()`); `front-page.php`, `single-product.php` (facts, closed state, phone bar), `page-about-us.php`,
+`page-contact-us.php`, `footer.php`; `inc/shop-admin.php` (menu, tabs + closed line, running low); `inc/shop-orders.php`
+(business name on the invoice); `inc/shop-promos.php` (script on error); `assets/admin.css`, `assets/admin.js`
+(section 4 SHOP SETTINGS), `assets/site.css` (bar link + closed), `assets/product.css` (`.dk-pp-closed`).
+No script to run: until she saves, every page reads the same as before.
+
+## Checked (part 4)
+
+As the Shop manager: menu (7 items), page, refused a bad phone (her typing kept) and a twitter.com Facebook link;
+saved phone, email, no studio, TikTok, an announcement linked to the shop, Chittagong ৳80, rest 3–6 days, exchange
+5 days, business name, order email, running low 3 → option saved, the zone's flat rate is ৳80, New and Cancelled
+order recipients changed, bag / contact / home texts and the bar read the new values, reminders link to both
+policies' Edit screens. Closed: her line on Orders too, the bar and product page show the message, add to cart and
+checkout refused, "Open it now" works; open-again today = open, in 3 days = closed. Live preview after a failed
+save. Admin: Daam Koto → Shop settings. 1366 px and 390 px, no JS errors, no PHP notices from the theme.
+
 ## Next
 
-Day 13 part 4: **Shop settings** (mockup first): announcement bar, phone / WhatsApp / email, delivery charges.
+Day 13 is done. **Show the client** (master doc Part 9, including her admin on her phone), then Day 14 bKash when
+the credentials arrive.

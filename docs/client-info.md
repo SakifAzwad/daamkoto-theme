@@ -10,10 +10,17 @@ On the site, placeholder text inside the policy pages is wrapped in `<span class
 admins see it outlined in amber, shoppers see plain text. Search for it before handover:
 `wp post list --post_type=page --s="dk-ph" --fields=ID,post_title`.
 
+## She can fill these in herself now (Day 13)
+
+Since Day 13 her **Shop settings** screen holds rows 1–7 (contact), 8's charges and 9 (delivery days), 15–16
+(exchange days and condition), 29 (business name, for invoices; Terms text stays hers) and 31 (who order emails go to
+and the name they're signed with). Until she saves, the site shows the placeholders below. At the client meeting:
+fill them in with her there, then tick the rows here.
+
 ## Contact details
 
-All in `dk_contact()` + `DK_SHOP_PHONE` (functions.php, CONTACT DETAILS). Used by the Contact page, the footer's
-WhatsApp icon, the thank-you page, and the policy pages.
+From her Shop settings → `dk_contact()` (functions.php). Used by the Contact page, the footer, the thank-you page,
+the policy pages, Track your order and the invoice / packing slip.
 
 | | What | Placeholder now | Status |
 |---|---|---|---|

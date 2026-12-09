@@ -438,6 +438,16 @@
   cursor: default;
 }
 
+/* Closed for orders (her Shop settings, Day 13): her message instead of the options and Add to bag */
+.dk-pp-closed {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px dashed var(--dk-amber);
+  color: var(--dk-cream);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .dk-pp-soldout {
   padding: 16px 18px;
   border: 1px solid var(--dk-border);
