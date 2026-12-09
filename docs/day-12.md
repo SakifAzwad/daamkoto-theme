@@ -78,4 +78,15 @@ Set load and save; validation messages; copy; a One price draft. Front end: sold
 too many in the cart refused (also by a direct POST); an order took stock (body 38 → 0, pant M → 1) and cancelling
 put it back. Desktop 1366 px and phone 390 px. No JS errors, no PHP notices.
 
-**Not checked:** the Orders link on HPOS (the test site uses legacy orders). Check on LocalWP.
+Orders link checked by Sakif on LocalWP (HPOS): works.
+
+## v2 (9 Dec)
+
+Logging in from the shop's own Log in form (My account) took the Shop manager to My account: that form uses
+`woocommerce_login_redirect`, not `login_redirect`. Both now send her to her Dashboard (`inc/shop-admin.php`).
+
+## Left for Day 13
+
+- Her editor, section 5: the line under the stock table ("+ Add another kind of top (e.g. …)") is cut off inside
+  the table's scroll area and shows a grey patch at ~1480 px. Move it out of the scroller.
+- Her Orders screen hides WooCommerce's checkout drafts.

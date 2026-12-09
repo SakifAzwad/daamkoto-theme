@@ -43,7 +43,8 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 12** (her admin + stock): a **Shop manager** login sees only Dashboard · Add a product · My products · Orders
   (`inc/shop-admin.php`, `assets/admin.css`, `assets/admin.js`); admins get a "Daam Koto" menu with the same screens.
   Stock is counted per size on the product (`inc/stock.php`: `_dk_stock_on`, `_dk_stock_top`, `_dk_stock_pant`), taken
-  when an order is confirmed and put back on cancel; WooCommerce's manage_stock stays off. `docs/day-12.md`.
+  when an order is confirmed and put back on cancel; WooCommerce's manage_stock stays off. v2: she lands on her
+  Dashboard from the shop's Log in form too. `docs/day-12.md` (end: two small things for Day 13).
 - **Next:** Day 13 her own Orders, Customers, Promo codes, Shop settings (mockup first); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
