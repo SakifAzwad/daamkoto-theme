@@ -10,6 +10,7 @@
  *                             Builds Day 9's setup: one variation per option (Set / Length / Option),
  *                             Body and Pant sizes as plain attributes, "Comes with a pant" per option.
  *   My products (dk-products)  every product: photo, price, options, stock flags; Edit / Copy / View.
+ *   Orders (dk-orders)          Day 13, inc/shop-orders.php.
  * Users who can edit products but not manage the site (the Shop Manager role: her account) get a
  * trimmed wp-admin: only Dashboard, Add a product, My products, Orders; no other menus, admin-bar
  * items or notices; logging in lands on the Dashboard. Administrators see everything, with these
@@ -34,7 +35,7 @@ function dk_admin_page_url($page, $args = array()) {
 }
 
 function dk_is_dk_admin_page() {
-    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products'), true); // phpcs:ignore
+    return is_admin() && isset($_GET['page']) && in_array($_GET['page'], array('dk-home', 'dk-product', 'dk-products', 'dk-orders'), true); // phpcs:ignore
 }
 
 /* ────────────────────────────── Menu ────────────────────────────── */
@@ -45,7 +46,7 @@ add_action('admin_menu', function () {
         $home  = add_menu_page('Dashboard', 'Dashboard', $cap, 'dk-home', 'dk_admin_home', 'dashicons-admin-home', 1);
         $edit  = add_menu_page('Add a product', 'Add a product', $cap, 'dk-product', 'dk_admin_product', 'dashicons-plus-alt2', 2);
         $list  = add_menu_page('My products', 'My products', $cap, 'dk-products', 'dk_admin_products', 'dashicons-screenoptions', 3);
-        add_menu_page('Orders', 'Orders', 'edit_shop_orders', dk_orders_admin_url(), '', 'dashicons-cart', 4);
+        // Orders (dk-orders): inc/shop-orders.php, Day 13.
     } else {
         $home = add_menu_page('Daam Koto', 'Daam Koto', $cap, 'dk-home', 'dk_admin_home', 'dashicons-store', 3);
         add_submenu_page('dk-home', 'Dashboard', 'Dashboard', $cap, 'dk-home', 'dk_admin_home');
@@ -59,7 +60,7 @@ add_action('admin_menu', function () {
 add_action('admin_menu', function () {
     if (!dk_admin_trimmed()) return;
     global $menu;
-    $keep = array('dk-home', 'dk-product', 'dk-products', dk_orders_admin_url());
+    $keep = array('dk-home', 'dk-product', 'dk-products', 'dk-orders');
     foreach ((array) $menu as $item) {
         if (!empty($item[2]) && !in_array($item[2], $keep, true)) remove_menu_page($item[2]);
     }
@@ -139,7 +140,7 @@ function dk_admin_tabs($on) {
         'dk-home'     => array('Dashboard', dk_admin_page_url('dk-home')),
         'dk-product'  => array('Add a product', dk_admin_page_url('dk-product')),
         'dk-products' => array('My products', dk_admin_page_url('dk-products')),
-        'orders'      => array('Orders', admin_url(dk_orders_admin_url())),
+        'orders'      => array('Orders', dk_admin_page_url('dk-orders')),
     );
     echo '<nav class="dk-adm-tabs" aria-label="Shop">';
     foreach ($tabs as $k => $t) {
@@ -272,7 +273,7 @@ function dk_admin_home() {
 
         <div class="dk-adm-big3">
             <a class="dk-adm-big is-amber" href="<?php echo esc_url(dk_admin_page_url('dk-product')); ?>"><span class="dk-adm-ic"><?php echo dk_admin_icon('add'); // phpcs:ignore ?></span><b>Add a product</b><small>Photos, prices, sizes: one page.</small></a>
-            <a class="dk-adm-big" href="<?php echo esc_url(admin_url(dk_orders_admin_url())); ?>"><span class="dk-adm-ic"><?php echo dk_admin_icon('bag'); // phpcs:ignore ?></span><b>Orders</b><small><?php echo esc_html($to_send . ' to send · ' . $on_way . ' on the way'); ?></small></a>
+            <a class="dk-adm-big" href="<?php echo esc_url(dk_admin_page_url('dk-orders')); ?>"><span class="dk-adm-ic"><?php echo dk_admin_icon('bag'); // phpcs:ignore ?></span><b>Orders</b><small><?php echo esc_html($to_send . ' to send · ' . $on_way . ' on the way'); ?></small></a>
             <a class="dk-adm-big" href="<?php echo esc_url(dk_admin_page_url('dk-products')); ?>"><span class="dk-adm-ic"><?php echo dk_admin_icon('list'); // phpcs:ignore ?></span><b>My products</b><small><?php echo esc_html($in_shop . ' in the shop · ' . count($low) . ' running low'); ?></small></a>
         </div>
 
@@ -303,8 +304,8 @@ function dk_admin_home() {
                 $way   = $o->has_status('shipped');
                 ?>
                 <div class="dk-adm-ord">
-                    <a class="dk-adm-no" href="<?php echo esc_url($o->get_edit_order_url()); ?>">#<?php echo esc_html($o->get_order_number()); ?></a>
-                    <a class="dk-adm-who" href="<?php echo esc_url($o->get_edit_order_url()); ?>"><?php echo esc_html(trim($o->get_billing_first_name() . ' ' . $o->get_billing_last_name()) . ($place ? ' · ' . $place : '')); ?><small><?php echo esc_html($line); ?></small></a>
+                    <a class="dk-adm-no" href="<?php echo esc_url(dk_admin_page_url('dk-orders', array('id' => $o->get_id()))); ?>">#<?php echo esc_html($o->get_order_number()); ?></a>
+                    <a class="dk-adm-who" href="<?php echo esc_url(dk_admin_page_url('dk-orders', array('id' => $o->get_id()))); ?>"><?php echo esc_html(trim($o->get_billing_first_name() . ' ' . $o->get_billing_last_name()) . ($place ? ' · ' . $place : '')); ?><small><?php echo esc_html($line); ?></small></a>
                     <span class="dk-adm-chip<?php echo $way ? ' is-way' : ' is-new'; ?>"><?php echo $way ? 'On the way' : 'New'; ?></span>
                     <span class="dk-adm-act">
                         <b><?php echo esc_html(dk_tk_admin($o->get_total())); ?></b>
@@ -758,18 +759,20 @@ function dk_admin_product() {
                 <p class="dk-adm-hint" id="dkStockHint"><?php echo $d['stock_on']
                     ? 'How many you have of each. 0 = sold out on the shop. Orders take them off; cancelled orders put them back.'
                     : 'Not counting: every size can always be ordered (for made-to-order pieces).'; ?></p>
-                <div class="dk-adm-stockwrap<?php echo $d['stock_on'] ? '' : ' is-off'; ?>" id="dkStockWrap">
-                    <table class="dk-adm-stock" id="dkStockTop">
-                        <thead><tr><th>Top <small>body</small></th><?php foreach ($body as $t) : ?><th><?php echo esc_html($t->name); ?></th><?php endforeach; ?><th></th></tr></thead>
-                        <tbody>
-                        <?php foreach ($d['tops'] as $key => $name) dk_admin_top_row($key, $name, $body, $d['stock_top'][$key] ?? array(), $multi); ?>
-                        </tbody>
-                    </table>
-                    <template id="dkTopTpl"><?php dk_admin_top_row('__k__', '', $body, array(), true); ?></template>
-                    <table class="dk-adm-stock is-pant" id="dkStockPant"<?php echo array_filter(wp_list_pluck($d['options'], 'pant')) ? '' : ' hidden'; ?>>
-                        <thead><tr><th>Pant</th><?php foreach ($pant as $t) : ?><th><?php echo esc_html($t->name); ?><small><?php echo esc_html($t->description); ?></small></th><?php endforeach; ?></tr></thead>
-                        <tbody><tr><td>Pant</td><?php foreach ($pant as $t) : $n = (int) ($d['stock_pant'][$t->slug] ?? 0); ?><td><input type="number" min="0" inputmode="numeric" class="dk-adm-num<?php echo $n ? '' : ' is-zero'; ?>" name="dk[stock_pant][<?php echo esc_attr($t->slug); ?>]" value="<?php echo (int) $n; ?>" aria-label="<?php echo esc_attr('Pant ' . $t->name); ?>" /></td><?php endforeach; ?></tr></tbody>
-                    </table>
+                <div class="dk-adm-stockbox<?php echo $d['stock_on'] ? '' : ' is-off'; ?>" id="dkStockWrap">
+                    <div class="dk-adm-stockwrap">
+                        <table class="dk-adm-stock" id="dkStockTop">
+                            <thead><tr><th>Top <small>body</small></th><?php foreach ($body as $t) : ?><th><?php echo esc_html($t->name); ?></th><?php endforeach; ?><th></th></tr></thead>
+                            <tbody>
+                            <?php foreach ($d['tops'] as $key => $name) dk_admin_top_row($key, $name, $body, $d['stock_top'][$key] ?? array(), $multi); ?>
+                            </tbody>
+                        </table>
+                        <template id="dkTopTpl"><?php dk_admin_top_row('__k__', '', $body, array(), true); ?></template>
+                        <table class="dk-adm-stock is-pant" id="dkStockPant"<?php echo array_filter(wp_list_pluck($d['options'], 'pant')) ? '' : ' hidden'; ?>>
+                            <thead><tr><th>Pant</th><?php foreach ($pant as $t) : ?><th><?php echo esc_html($t->name); ?><small><?php echo esc_html($t->description); ?></small></th><?php endforeach; ?></tr></thead>
+                            <tbody><tr><td>Pant</td><?php foreach ($pant as $t) : $n = (int) ($d['stock_pant'][$t->slug] ?? 0); ?><td><input type="number" min="0" inputmode="numeric" class="dk-adm-num<?php echo $n ? '' : ' is-zero'; ?>" name="dk[stock_pant][<?php echo esc_attr($t->slug); ?>]" value="<?php echo (int) $n; ?>" aria-label="<?php echo esc_attr('Pant ' . $t->name); ?>" /></td><?php endforeach; ?></tr></tbody>
+                        </table>
+                    </div>
                     <p class="dk-adm-hint"><span id="dkStockTotals"></span> · <button type="button" class="dk-adm-link" id="dkAddTop">+ Add another kind of top</button> <small>(e.g. Short and Long, or with and without sleeve inner)</small></p>
                 </div>
             </section>

@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 12, 9 Dec 2026)
+# Handoff: starting a new chat (after Day 13 part 1, 9 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -44,8 +44,12 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   (`inc/shop-admin.php`, `assets/admin.css`, `assets/admin.js`); admins get a "Daam Koto" menu with the same screens.
   Stock is counted per size on the product (`inc/stock.php`: `_dk_stock_on`, `_dk_stock_top`, `_dk_stock_pant`), taken
   when an order is confirmed and put back on cancel; WooCommerce's manage_stock stays off. v2: she lands on her
-  Dashboard from the shop's Log in form too. `docs/day-12.md` (end: two small things for Day 13).
-- **Next:** Day 13 her own Orders, Customers, Promo codes, Shop settings (mockup first); bKash on Day 14 when her
+  Dashboard from the shop's Log in form too. `docs/day-12.md`.
+- **Day 13 part 1** (her Orders): `admin.php?page=dk-orders` (`inc/shop-orders.php`): tabs New / On the way / Delivered /
+  Cancelled / All, search (number, phone, name, email), WhatsApp / Call, one-tap next step, bulk, one order page (road,
+  what to pack, cash to collect, customer, notes), invoice + packing slip (`assets/print.css`). Her account is sent here
+  from WooCommerce's order screens. `docs/day-13.md`.
+- **Next:** Day 13 part 2: Customers, then Promo codes, then Shop settings (mockup first each); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
@@ -70,7 +74,9 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `functions.php` | Enqueues (filemtime versions), `dk_add_logo_bar()` (announcement + logo + bag), mobile header, `[dk_cart]`; loads `inc/` at the top |
 | `inc/stock.php` | Stock per size: counts, add-to-cart check, take/put back on order status, `dk_stock_sync()` |
 | `inc/shop-admin.php` | Her admin: menu trimming, Dashboard, Add/Edit a product (`dk_admin_save()`), My products |
-| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`) |
+| `inc/shop-orders.php` | Her Orders (Day 13): list, one order, status actions, invoice / packing slip |
+| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS |
+| `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 
 For a page's redesign: give it new class names and its own `assets/<page>.css`, loaded only on that page, so
 the old rules in `style.css` can't interfere (the homepage pattern).
@@ -101,6 +107,8 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 - The add-to-cart form is `class="cart dk-cart-form"`, never `variations_form`.
 - Watch for duplicated blocks when patching templates.
 - Cart is `[dk_cart]`, checkout is WooCommerce's classic `[woocommerce_checkout]` (since Day 6), not blocks.
+- Cash on delivery is unpaid until Delivered: WooCommerce stamps a paid date on Processing. Use `dk_ord_is_paid()` /
+  `dk_ord_collect()`, not `get_date_paid()`, for COD (Day 13).
 - Her products are made in her editor (`dk_admin_save()`): don't hand-edit variations in WooCommerce's screen, or the
   stock counts and option rows drift. Stock lives in product meta, not WooCommerce stock (Day 12).
 - New products: price options as variations, sizes as plain attributes (`pa_body`, `pa_pant`), never sizes as variations

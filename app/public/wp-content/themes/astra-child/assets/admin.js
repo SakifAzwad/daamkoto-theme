@@ -1,9 +1,11 @@
 /* =====================================================
-   DAAM KOTO — HER ADMIN: Add a product / Edit product (assets/admin.js), Day 12
-   The page: inc/shop-admin.php (dk_admin_product). One handler of each kind.
-   Photos (WordPress media window, drag to reorder) · option presets and rows · kinds
-   of top (rows of the stock table; "Which top" on each option) · the pant row ·
-   stock totals · the preview card · checks before saving.
+   DAAM KOTO — HER ADMIN (assets/admin.js). One handler of each kind; edit in place.
+   1. PRODUCT FORM (Day 12): Add a product / Edit, inc/shop-admin.php (dk_admin_product).
+      Photos (WordPress media window, drag to reorder) · option presets and rows · kinds
+      of top (rows of the stock table; "Which top" on each option) · the pant row ·
+      stock totals · the preview card · checks before saving.
+   2. ORDERS (Day 13): inc/shop-orders.php. Ticking orders for the bulk bar · "are you
+      sure?" on Cancel / Back to New · Copy for courier.
 ===================================================== */
 jQuery(function ($) {
   var form = document.getElementById("dkProductForm");
@@ -314,3 +316,66 @@ jQuery(function ($) {
   pantRow();
   preview();
 });
+
+/* ── 2. ORDERS ── */
+(function () {
+  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage");
+  if (!page) return;
+
+  // Bulk bar: count, enable the buttons, tick all.
+  var bulk = document.getElementById("dkOrdBulk");
+  var bar = document.getElementById("dkBulkBar");
+  if (bulk && bar) {
+    var boxes = [].slice.call(bulk.querySelectorAll('.dk-adm-orow > input[type="checkbox"]'));
+    var all = document.getElementById("dkBulkAll");
+    var count = document.getElementById("dkBulkCount");
+    var sync = function () {
+      var n = 0;
+      boxes.forEach(function (b) {
+        if (b.checked) n++;
+        b.closest(".dk-adm-orow").classList.toggle("is-sel", b.checked);
+      });
+      count.textContent = n ? n + " selected" : "Tick orders";
+      all.checked = n > 0 && n === boxes.length;
+      all.indeterminate = n > 0 && n < boxes.length;
+      [].forEach.call(bar.querySelectorAll("button"), function (btn) { btn.disabled = !n; });
+    };
+    bulk.addEventListener("change", function (e) {
+      if (e.target === all) boxes.forEach(function (b) { b.checked = all.checked; });
+      sync();
+    });
+    sync();
+  }
+
+  // Are you sure?
+  page.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-dk-confirm]");
+    if (a && !window.confirm(a.getAttribute("data-dk-confirm"))) e.preventDefault();
+  });
+
+  // Copy for courier (http on LocalWP has no navigator.clipboard: fall back to a hidden box).
+  page.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-dk-copy]");
+    if (!btn) return;
+    var text = btn.getAttribute("data-dk-copy");
+    var label = btn.querySelector("span");
+    var done = function () {
+      btn.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      setTimeout(function () { btn.classList.remove("is-copied"); if (label) label.textContent = "Copy for courier"; }, 2000);
+    };
+    var fallback = function () {
+      var box = document.createElement("textarea");
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      try { document.execCommand("copy"); done(); } catch (err) { window.prompt("Copy this:", text); }
+      document.body.removeChild(box);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  });
+})();

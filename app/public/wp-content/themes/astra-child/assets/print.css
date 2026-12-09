@@ -1,0 +1,77 @@
+/* ============================================================
+   DAAM KOTO — INVOICE AND PACKING SLIP (assets/print.css), Day 13
+   Printed from her Orders (inc/shop-orders.php, dk_orders_print): one order per A4 page,
+   black on white so any printer copes; the amber only as a thin line. Packing slip: the
+   sizes big, a box to tick per piece, the cash to collect. (.dk-pr-*)
+============================================================ */
+
+@page { size: A4; margin: 14mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9e4dc; }
+body.dk-pr { font: 14px/1.5 'DM Sans', 'Tiro Bangla', sans-serif; color: #1e1a16; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.dk-pr-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: #0A0A0A; color: #F5F0E8; }
+.dk-pr-bar b { font-weight: 500; }
+.dk-pr-bar button { height: 38px; padding: 0 22px; border: 0; background: #D4891A; color: #0A0A0A; font: 600 13px 'DM Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.dk-pr-empty { padding: 40px; text-align: center; }
+
+.dk-pr-page { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 16mm 15mm 14mm; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .12); display: flex; flex-direction: column; }
+
+.dk-pr-head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 2px solid #D4891A; }
+.dk-pr-brand { display: flex; align-items: center; gap: 12px; }
+.dk-pr-brand img { width: 64px; height: auto; display: block; }
+.dk-pr-brand b { display: block; font: 400 26px/1.1 'Playfair Display', serif; }
+.dk-pr-brand span { font: 16px 'Tiro Bangla', serif; color: #5a5148; }
+.dk-pr-doc { text-align: right; }
+.dk-pr-doc small { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6B6358; }
+.dk-pr-doc b { display: block; font: 400 30px/1.15 'Playfair Display', serif; }
+.dk-pr-doc span { font-size: 13px; color: #6B6358; }
+
+.dk-pr-to { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin: 20px 0 22px; }
+.dk-pr-to small { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6B6358; }
+.dk-pr-to b { display: block; font-size: 17px; font-weight: 600; }
+.dk-pr-to span { display: block; }
+.dk-pr-to > div:last-child { color: #5a5148; font-size: 13px; }
+.dk-pr-to > div:last-child b { font-size: 14px; }
+
+.dk-pr-items { width: 100%; border-collapse: collapse; }
+.dk-pr-items th { padding: 8px 6px; border-bottom: 1px solid #1e1a16; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; text-align: left; }
+.dk-pr-items td { padding: 12px 6px; border-bottom: 1px dashed #b9ae9e; vertical-align: top; }
+.dk-pr-items td b { display: block; font-weight: 600; }
+.dk-pr-items td small { display: block; color: #5a5148; font-size: 13px; }
+.dk-pr-items .dk-pr-n { text-align: right; white-space: nowrap; }
+.dk-pr-size { white-space: nowrap; }
+.dk-pr-check { width: 34px; }
+.dk-pr-check i { display: block; width: 18px; height: 18px; border: 1.5px solid #1e1a16; }
+
+.dk-pr-sum { width: 60%; margin: 14px 0 0 auto; }
+.dk-pr-sum div { display: flex; justify-content: space-between; padding: 3px 6px; color: #5a5148; }
+.dk-pr-sum div b { font-weight: 500; color: #1e1a16; }
+.dk-pr-sum .is-total { margin-top: 6px; padding-top: 8px; border-top: 1px solid #1e1a16; color: #1e1a16; }
+.dk-pr-sum .is-total b { font: 400 22px 'Playfair Display', 'Tiro Bangla', serif; }
+.dk-pr-pay { margin: 16px 0 0; padding: 10px 12px; border-left: 3px solid #D4891A; background: #faf5ec; }
+
+/* Packing slip: sizes and cash big */
+.is-slip .dk-pr-to b { font-size: 22px; }
+.is-slip .dk-pr-phone { font-size: 18px; font-weight: 500; letter-spacing: .02em; }
+.is-slip .dk-pr-items td { font-size: 16px; }
+.is-slip .dk-pr-size { font-size: 18px; font-weight: 600; }
+.dk-pr-note { margin-top: 18px; padding: 10px 12px; border: 1px dashed #8a8278; font-size: 15px; }
+.dk-pr-note small { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6B6358; }
+.dk-pr-collect { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding: 14px 16px; border: 2px solid #1e1a16; font-size: 16px; font-weight: 600; }
+.dk-pr-collect b { font: 400 30px 'Playfair Display', 'Tiro Bangla', serif; }
+.dk-pr-collect.is-paid { border-style: dashed; font-weight: 500; }
+
+.dk-pr-foot { margin-top: auto; padding-top: 18px; border-top: 1px dashed #b9ae9e; font-size: 12px; color: #6B6358; text-align: center; }
+
+@media print {
+  html, body { background: #fff; }
+  .dk-pr-bar { display: none; }
+  .dk-pr-page { width: auto; min-height: calc(297mm - 28mm); margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  .dk-pr-page:last-of-type { break-after: auto; }
+}
+@media screen and (max-width: 820px) {
+  .dk-pr-page { width: auto; min-height: 0; margin: 12px; padding: 18px; }
+  .dk-pr-to { grid-template-columns: 1fr; }
+  .dk-pr-sum { width: 100%; }
+}

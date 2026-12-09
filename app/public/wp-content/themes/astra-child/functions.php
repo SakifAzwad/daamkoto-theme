@@ -2,6 +2,7 @@
 // Day 12: stock per size, and her admin (Dashboard, Add a product, My products). See the files' headers.
 require_once get_stylesheet_directory() . '/inc/stock.php';
 require_once get_stylesheet_directory() . '/inc/shop-admin.php';
+require_once get_stylesheet_directory() . '/inc/shop-orders.php';
 
 // Enqueue parent and child theme styles
 function astra_child_enqueue_styles() {
