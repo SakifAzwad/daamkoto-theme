@@ -216,13 +216,14 @@ rule wrong / right; an order with FREEDEL to Dhaka saved delivery ৳0 with `_dk
 
 **Shop settings** (menu after Promo codes, phone tabs; admins: Daam Koto → Shop settings), `admin.php?page=dk-settings`
 (`inc/shop-settings.php`, loaded first among `inc/`). Sakif asked to check what else belongs there; mockup v2 added
-Taking orders, Exchange, Invoices and emails, Stock, Messenger and TikTok; approved "ok go for it".
+Taking orders, Exchange, Invoices and emails, Stock and Messenger; approved "ok go for it". TikTok was in v5 and
+removed the same night (Sakif: "remove tiktok from the settings", v6).
 
 ## Where the values live
 
 - Option **`dk_shop`** (`dk_shop()`, defaults = the old placeholders, so nothing changes until she saves): open,
   closed message, open again on, announcement on / text / link, phone, WhatsApp (same as phone), email, hours,
-  studio, Facebook, Instagram, Messenger, TikTok, delivery days per zone, exchange days + condition, business name,
+  studio, Facebook, Instagram, Messenger, delivery days per zone, exchange days + condition, business name,
   running-low level.
 - **Delivery charges are saved into WooCommerce's two zones** (the flat rates of "Chittagong district" BD-10 and
   "Bangladesh"), so checkout and the text always agree. `dk_delivery()` reads them back.
@@ -231,8 +232,8 @@ Taking orders, Exchange, Invoices and emails, Stock, Messenger and TikTok; appro
 
 ## What reads them (no more typed-in numbers)
 
-- `dk_contact()` (functions.php) now builds from `dk_shop()`: Contact page, footer (Facebook, Instagram, TikTok if
-  set, WhatsApp), thank-you, policies' Questions box, Track your order, invoice / packing slip (business name).
+- `dk_contact()` (functions.php) now builds from `dk_shop()`: Contact page, footer (Facebook, Instagram,
+  WhatsApp), thank-you, policies' Questions box, Track your order, invoice / packing slip (business name).
   Contact page: no studio → "Chittagong, Bangladesh" and no map link; no Messenger → that way is hidden.
 - `dk_delivery_text()` / `dk_delivery_html()`: announcement bar default, bag note, product page, About, Contact,
   home page packaging tag, thank-you steps.
@@ -253,7 +254,7 @@ Jump buttons to each section; sections Taking orders · Announcement bar (on/off
 a category / a product) · How customers reach you · Delivery charges (charge + days per zone) · Exchange ·
 Invoices and emails · Stock; a sticky "Where it shows" column that updates as she types (bar, product page
 delivery, exchange line, contact block); Save settings (pinned at the bottom on phones). Errors in words, nothing
-saved, her typing kept: a phone that isn't a BD mobile, a Facebook / Instagram / Messenger / TikTok link on the
+saved, her typing kept: a phone that isn't a BD mobile, a Facebook / Instagram / Messenger link on the
 wrong site, a missing charge or days, exchange days outside 1–60, a bad order email. Changing delivery or
 exchange adds "update the words in your Delivery policy / Return and exchange policy too" with an Edit link.
 
@@ -275,7 +276,7 @@ No script to run: until she saves, every page reads the same as before.
 ## Checked (part 4)
 
 As the Shop manager: menu (7 items), page, refused a bad phone (her typing kept) and a twitter.com Facebook link;
-saved phone, email, no studio, TikTok, an announcement linked to the shop, Chittagong ৳80, rest 3–6 days, exchange
+saved phone, email, no studio, an announcement linked to the shop, Chittagong ৳80, rest 3–6 days, exchange
 5 days, business name, order email, running low 3 → option saved, the zone's flat rate is ৳80, New and Cancelled
 order recipients changed, bag / contact / home texts and the bar read the new values, reminders link to both
 policies' Edit screens. Closed: her line on Orders too, the bar and product page show the message, add to cart and

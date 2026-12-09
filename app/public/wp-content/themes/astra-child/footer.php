@@ -20,10 +20,6 @@
                 <a href="<?php echo esc_url($dk_fc['instagram']); ?>" target="_blank" rel="noopener" class="dk-footer-social" aria-label="Instagram">
                     <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#888070" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#888070" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="#888070"/></svg>
                 </a>
-                <?php endif; if ($dk_fc['tiktok']) : ?>
-                <a href="<?php echo esc_url($dk_fc['tiktok']); ?>" target="_blank" rel="noopener" class="dk-footer-social" aria-label="TikTok">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.7" stroke="#888070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
                 <?php endif; ?>
                 <a href="<?php echo esc_url($dk_fc['whatsapp']); ?>" target="_blank" rel="noopener" class="dk-footer-social" aria-label="WhatsApp">
                     <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5C21 16.75 16.75 21 11.5 21C10.18 21 8.93 20.7 7.8 20.17L3 21L4.33 16.47C3.5 15.25 3 13.93 3 11.5C3 6.25 7.25 2 12.5 2C16.5 2 19.92 4.4 21 11.5Z" stroke="#888070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

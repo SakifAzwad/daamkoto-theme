@@ -1689,7 +1689,6 @@ function dk_contact() {
         'facebook'  => (string) $s['facebook'],
         'instagram' => (string) $s['instagram'],
         'messenger' => (string) $s['messenger'],
-        'tiktok'    => (string) $s['tiktok'],
         'business'  => (string) $s['business'],
     );
 }

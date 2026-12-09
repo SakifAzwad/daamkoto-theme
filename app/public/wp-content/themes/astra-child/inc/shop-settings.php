@@ -10,7 +10,7 @@
  *                       add to cart and checkout refuse. Her admin screens say so at the top.
  *   Announcement bar    on/off, text (empty = the delivery line), what tapping it opens.
  *   Contact             phone, WhatsApp (same as phone), email, hours, studio (empty = not shown), Facebook,
- *                       Instagram, Messenger, TikTok → dk_contact() (Contact page, footer, thank-you, policies,
+ *                       Instagram, Messenger → dk_contact() (Contact page, footer, thank-you, policies,
  *                       Track your order, invoices).
  *   Delivery charges    the two zones' flat-rate costs (saved into WooCommerce's zones) + days per zone →
  *                       dk_delivery() for every sentence that mentions them.
@@ -42,7 +42,6 @@ function dk_shop_defaults() {
         'facebook'   => 'https://www.facebook.com/daamkoto001/',
         'instagram'  => 'https://www.instagram.com/daamkotoofficial/',
         'messenger'  => 'https://m.me/daamkoto001',
-        'tiktok'     => '',
         'days_local' => '1–3',
         'days_rest'  => '3–7',
         'ex_days'    => 3,
@@ -302,7 +301,7 @@ function dk_settings_save($in) {
     $s['email']  = sanitize_email($email);
     $s['hours']  = trim(sanitize_text_field($in['hours'] ?? ''));
     $s['studio'] = trim(sanitize_text_field($in['studio'] ?? ''));
-    foreach (array('facebook' => 'facebook.com', 'instagram' => 'instagram.com', 'messenger' => 'm.me', 'tiktok' => 'tiktok.com') as $k => $host) {
+    foreach (array('facebook' => 'facebook.com', 'instagram' => 'instagram.com', 'messenger' => 'm.me') as $k => $host) {
         $u = dk_url_or_empty($in[$k] ?? '', $host);
         if (is_wp_error($u)) return $u;
         $s[$k] = $u;
@@ -349,6 +348,7 @@ function dk_settings_save($in) {
     if ($from !== '') update_option('woocommerce_email_from_name', $from);
 
     $s['low_at']   = max(1, min(50, (int) ($in['low_at'] ?? 2)));
+    unset($s['tiktok']); // a TikTok link was in v5 for one day (removed 10 Dec)
     $s['saved_at'] = time();
     update_option('dk_shop', $s, true);
     dk_shop('__reset');
@@ -449,7 +449,6 @@ function dk_settings_page() {
                         <div><label class="dk-adm-l" for="dkStFb">Facebook page</label><input class="dk-adm-in" id="dkStFb" name="<?php echo $n; ?>[facebook]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', rtrim($s['facebook'], '/'))); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStIg">Instagram</label><input class="dk-adm-in" id="dkStIg" name="<?php echo $n; ?>[instagram]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', rtrim($s['instagram'], '/'))); ?>" /></div>
                         <div><label class="dk-adm-l" for="dkStMs">Messenger <small>(empty = not shown)</small></label><input class="dk-adm-in" id="dkStMs" name="<?php echo $n; ?>[messenger]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', $s['messenger'])); ?>" placeholder="m.me/yourpage" /></div>
-                        <div><label class="dk-adm-l" for="dkStTt">TikTok <small>(optional)</small></label><input class="dk-adm-in" id="dkStTt" name="<?php echo $n; ?>[tiktok]" value="<?php echo esc_attr(preg_replace('#^https?://(www\.)?#', '', $s['tiktok'])); ?>" placeholder="tiktok.com/@…" /></div>
                     </div>
                 </section>
 
