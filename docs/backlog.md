@@ -6,7 +6,8 @@ delivered (last: Day 13 part 3, 9 Dec 2026).
 ## Settled
 
 - **Shipping:** ৳70 in Chittagong district, ৳150 elsewhere (two zones, Day 6; whole district vs city is still a
-  client question). **No free-delivery offer** (the ৳999+ promise is dropped everywhere).
+  client question). **No automatic free-delivery offer** (the ৳999+ promise is dropped everywhere); free delivery only through a promo
+  code she makes (Day 13, Sakif 9 Dec).
 - **Revisions:** there's no written list from the client. Sakif and Claude go through each page together and
   change what's needed (Days 3–8, one page per Day).
 
