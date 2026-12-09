@@ -1,7 +1,7 @@
-# Day 13: her Orders and Customers (9 Dec 2026)
+# Day 13: her Orders, Customers and Promo codes (9 Dec 2026)
 
-Part 1: Orders. Part 2: Customers (below). Promo codes and Shop settings come next, each mockup first.
-Orders mockup approved ("ok go for it"), built; Customers mockup approved ("ok go for it"), built.
+Part 1: Orders. Part 2: Customers. Part 3: Promo codes (below). Shop settings comes next, mockup first.
+Each mockup approved ("ok go for it" / "include free delivery why not"), then built.
 
 ## What she gets
 
@@ -153,7 +153,65 @@ buttons, so its `auto` last column was narrower). The button column is a fixed 9
 Last order headings hide with their columns under 960 px. Checked at 900, 1288 and 1366 px: headings and values
 start at the same x.
 
+# Part 3: Promo codes
+
+**Promo codes** (menu after Customers, phone tabs; admins: Daam Koto → Promo codes), `admin.php?page=dk-promos`
+(`inc/shop-promos.php`). Plain WooCommerce coupons underneath: the bag's "Have a promo code?" and checkout already
+take them, the order and thank-you show them. Nothing on the shop side changed except the two below.
+
+## Decision: free delivery as a code
+
+Sakif (9 Dec): "include free delivery why not". The master doc's "No free-delivery offer" means no automatic free
+delivery for everyone; a **Free delivery code** she makes herself is allowed. WooCommerce's own "free shipping"
+flag needs a Free shipping method in each zone (the shop has flat ৳70 / ৳150 only), so `dk_promo_free_rates()`
+makes every delivery rate ৳0 while such a code is applied and keeps the old charge on the order's delivery line
+(`_dk_was`, hidden) so the list can say how much it gave.
+
+## The list
+
+- Each code is the **paper hang tag** (code, what it gives, what on), then its rules, "14 used · ৳4,210 given ·
+  last used today" (orders on hold / processing / on the way / delivered; transient `dk_promo_stats`, rebuilt on
+  any order change), an **On/Off** switch (On = published, Off = draft: WooCommerce ignores drafts), Edit, Copy code.
+- Tabs **Running** · **Ended** (past its end date, or uses ran out). Off codes are grey.
+- Messages: "EID10 is saved and on. Customers can use it now." etc.
+
+## New / edit (`&edit=new`, `&edit=ID`)
+
+- **Code**: capitals, digits and hyphens only (typed in lower case → upper), up to 30; **Make one up** (EID10,
+  WELCOME15, FREEDEL…). Same code twice (on or off) is refused in words.
+- **What it gives**: % off (≤ 100) · ৳ off · Free delivery; **on** the whole order, one category, or some pieces
+  (her real products, demo ones left out).
+- **Rules** (optional): order at least ৳X (`minimum_amount`), ends on a date (works through that whole day:
+  saved as 23:59:59 local), uses in total, each customer once / any number (once is the default, by account or
+  email), only one customer by **phone** (`_dk_only`) or **email** (WooCommerce's email restriction).
+- **How it looks**: the tag, a sample bag (pieces, promo, delivery, total), and the line to post ("Use EID10 for
+  10% off orders of ৳2,000 or more, till 31 Dec.") with Copy. All live as she types.
+- Save and turn on / Save, keep off (editing an On code: Save / Save and turn off) / Delete this code (asks; trash).
+- Every code is "individual use" (one code per order).
+
+## Shop side
+
+- Phone-only codes: checked at checkout against the phone she types (`woocommerce_after_checkout_validation`);
+  a wrong phone takes the code off with "Promo code NUSRAT200 is for one customer and doesn’t match this phone
+  number. We took it off." Logged-in customers with a saved phone are refused in the bag already.
+- Two WooCommerce messages in plain words: "ZZZ isn’t a promo code we have. Check the spelling." and
+  "EID10 has ended."
+
+## Files (part 3)
+
+- `inc/shop-promos.php` (new); `functions.php` (`require_once`); `inc/shop-admin.php` (menu keep list, her-page
+  check, phone tabs); `assets/admin.css` (`.dk-pc-*`, `[hidden]`, link buttons); `assets/admin.js` (copy buttons
+  keep their own label; section 3 PROMO CODE FORM). No script to run.
+
+## Checked (part 3)
+
+As the Shop manager: empty list; made EID10 (10%, ৳2,000+, ends 31 Dec), FREEDEL (free delivery, ৳3,000+, kept off),
+NUSRAT200 (৳200 off Ethnic, one phone, 1 use); refused: the same code again (her other fields kept), 150%, a bad
+phone; turned FREEDEL on; Copy code; edit shows the saved values. A real cart (2 then 3 × Dark Set, ৳3,700):
+EID10 −৳370; FREEDEL delivery ৳70 → ৳0; NUSRAT200 −৳200; FREEDEL while off refused; unknown code message; phone
+rule wrong / right; an order with FREEDEL to Dhaka saved delivery ৳0 with `_dk_was` 150 and the list shows
+"1 used · ৳150 given". Desktop 1366 px, phone 390 px, no JS errors, no PHP notices from the theme.
+
 ## Next
 
-Day 13 part 3: **Promo codes** (mockup first), then Shop settings (announcement bar, phone / WhatsApp / email,
-delivery charges).
+Day 13 part 4: **Shop settings** (mockup first): announcement bar, phone / WhatsApp / email, delivery charges.

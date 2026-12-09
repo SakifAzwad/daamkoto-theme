@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 13 part 2, 9 Dec 2026)
+# Handoff: starting a new chat (after Day 13 part 3, 9 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -51,7 +51,9 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   from WooCommerce's order screens. `docs/day-13.md`.
 - **Day 13 part 2** (her Customers): `admin.php?page=dk-customers` (`inc/shop-customers.php`): everyone who ordered, one
   person per phone (account joins), tabs, search, sort, CSV, one customer page (orders, spent, sizes she orders, note).
-- **Next:** Day 13 part 3: Promo codes, then Shop settings (mockup first each); bKash on Day 14 when her
+- **Day 13 part 3** (her Promo codes): `admin.php?page=dk-promos` (`inc/shop-promos.php`): WooCommerce coupons as paper tags,
+  % / ৳ off / Free delivery (rates set to ৳0, `_dk_was` keeps the charge), rules, one customer by phone or email, live preview.
+- **Next:** Day 13 part 4: Shop settings (mockup first); bKash on Day 14 when her
   credentials arrive (plan: `docs/backlog.md`).
 
 ## Repo
@@ -78,7 +80,8 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `inc/shop-admin.php` | Her admin: menu trimming, Dashboard, Add/Edit a product (`dk_admin_save()`), My products |
 | `inc/shop-orders.php` | Her Orders (Day 13): list, one order, status actions, invoice / packing slip |
 | `inc/shop-customers.php` | Her Customers (Day 13): index from orders (transient `dk_customers_v2`), list, one customer, CSV |
-| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS |
+| `inc/shop-promos.php` | Her Promo codes (Day 13): list, new / edit, free-delivery rates, phone-only check |
+| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM |
 | `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 
 For a page's redesign: give it new class names and its own `assets/<page>.css`, loaded only on that page, so

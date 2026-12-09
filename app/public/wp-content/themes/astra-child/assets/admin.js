@@ -4,9 +4,12 @@
       Photos (WordPress media window, drag to reorder) · option presets and rows · kinds
       of top (rows of the stock table; "Which top" on each option) · the pant row ·
       stock totals · the preview card · checks before saving.
-   2. ORDERS + CUSTOMERS (Day 13): inc/shop-orders.php, inc/shop-customers.php. Ticking
-      orders for the bulk bar · "are you sure?" on Cancel / Back to New · Copy for courier ·
-      the Customers sort menu applies at once.
+   2. ORDERS + CUSTOMERS + PROMO LIST (Day 13): inc/shop-orders.php, inc/shop-customers.php,
+      inc/shop-promos.php. Ticking orders for the bulk bar · "are you sure?" links · copy buttons
+      (data-dk-copy) · the Customers sort menu applies at once.
+   3. PROMO CODE FORM (Day 13): inc/shop-promos.php (dk_promo_form). Make one up · show the
+      fields for % / ৳ / Free delivery and whole order / category / pieces · live tag, sample bag,
+      the line to post.
 ===================================================== */
 jQuery(function ($) {
   var form = document.getElementById("dkProductForm");
@@ -320,7 +323,7 @@ jQuery(function ($) {
 
 /* ── 2. ORDERS + CUSTOMERS ── */
 (function () {
-  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage, .dk-adm-custpage");
+  var page = document.querySelector(".dk-adm-orderspage, .dk-adm-orderpage, .dk-adm-custpage, .dk-adm-promopage");
   if (!page) return;
 
   // Bulk bar: count, enable the buttons, tick all.
@@ -359,16 +362,19 @@ jQuery(function ($) {
     if (a && !window.confirm(a.getAttribute("data-dk-confirm"))) e.preventDefault();
   });
 
-  // Copy for courier (http on LocalWP has no navigator.clipboard: fall back to a hidden box).
+  // Copy buttons: Copy for courier, Copy code, Copy (http on LocalWP has no navigator.clipboard: fall back
+  // to a hidden box).
   page.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-dk-copy]");
     if (!btn) return;
     var text = btn.getAttribute("data-dk-copy");
     var label = btn.querySelector("span");
+    var was = label ? (label.getAttribute("data-was") || label.textContent) : "";
+    if (label) label.setAttribute("data-was", was);
     var done = function () {
       btn.classList.add("is-copied");
-      if (label) label.textContent = "Copied";
-      setTimeout(function () { btn.classList.remove("is-copied"); if (label) label.textContent = "Copy for courier"; }, 2000);
+      if (label) label.textContent = btn.getAttribute("data-dk-copied") || "Copied";
+      setTimeout(function () { btn.classList.remove("is-copied"); if (label) label.textContent = was; }, 2000);
     };
     var fallback = function () {
       var box = document.createElement("textarea");
@@ -384,4 +390,79 @@ jQuery(function ($) {
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
     else fallback();
   });
+})();
+
+/* ── 3. PROMO CODE FORM ── */
+(function () {
+  var form = document.getElementById("dkPromoForm");
+  if (!form) return;
+  var $ = function (sel) { return form.querySelector(sel); };
+  var code = $("#dkPcCode"), amt = $("#dkPcAmt"), on = $("#dkPcOn"), min = $("#dkPcMin"), ends = $("#dkPcEnds");
+  var tk = function (n) { return "৳" + Math.round(n).toLocaleString("en-US"); };
+  var num = function (el) { return parseFloat(String(el.value).replace(/[^\d.]/g, "")) || 0; };
+  var kind = function () { var r = form.querySelector('input[name="dk_promo[kind]"]:checked'); return r ? r.value : "percent"; };
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var paint = function () {
+    var k = kind(), a = num(amt), m = num(min), c = (code.value || "CODE").toUpperCase();
+    // Which fields show.
+    [].forEach.call(form.querySelectorAll("[data-dk-show]"), function (el) {
+      el.hidden = el.getAttribute("data-dk-show").split(" ").indexOf(k) < 0;
+    });
+    [].forEach.call(form.querySelectorAll("[data-dk-on]"), function (el) {
+      el.hidden = el.getAttribute("data-dk-on") !== on.value;
+    });
+    [].forEach.call(form.querySelectorAll(".dk-pc-kinds label"), function (l) {
+      l.classList.toggle("is-on", l.querySelector("input").checked);
+    });
+    // The tag.
+    var big = k === "delivery" ? "Free delivery" : k === "percent" ? (a ? a + "% off" : "…% off") : (a ? tk(a) + " off" : "৳… off");
+    var small = "the whole order";
+    if (k === "delivery") small = "anywhere in Bangladesh";
+    else if (on.value === "cat") {
+      var o = form.querySelector('select[name="dk_promo[cat]"]');
+      small = o && o.selectedIndex > -1 ? o.options[o.selectedIndex].text.replace(/^— /, "") + " only" : "one category";
+    } else if (on.value === "products") {
+      var ticked = form.querySelectorAll('.dk-pc-pieces input:checked');
+      small = ticked.length === 1 ? ticked[0].parentNode.textContent.trim() + " only" : ticked.length + " pieces only";
+    }
+    form.querySelector(".dk-pc-tcode").textContent = c;
+    form.querySelector(".dk-pc-tbig").textContent = big;
+    form.querySelector(".dk-pc-tsmall").textContent = small;
+    // A sample bag.
+    var pieces = m ? Math.ceil(m / 100) * 100 + 400 : 2400, del = 70, off = 0;
+    if (k === "percent") off = Math.round(pieces * Math.min(a, 100) / 100);
+    if (k === "fixed") off = Math.min(a, pieces);
+    $("#dkPcPieces").textContent = tk(pieces);
+    $("#dkPcPromoName").textContent = "Promo " + c;
+    $("#dkPcOff").textContent = k === "delivery" ? "Free delivery" : "−" + tk(off);
+    $("#dkPcDel").textContent = k === "delivery" ? "৳0" : tk(del);
+    $("#dkPcTotal").textContent = tk(pieces - off + (k === "delivery" ? 0 : del));
+    // The line to post.
+    var say = "Use " + c + " for " + big.charAt(0).toLowerCase() + big.slice(1);
+    if (small !== "the whole order" && small !== "anywhere in Bangladesh") say += " (" + small + ")";
+    if (m) say += (k !== "delivery" && small === "the whole order" ? " orders of " : " on orders of ") + tk(m) + " or more";
+    if (ends.value) { var p = ends.value.split("-"); say += ", till " + parseInt(p[2], 10) + " " + months[parseInt(p[1], 10) - 1]; }
+    say += ".";
+    $("#dkPcSay").textContent = say;
+    $("#dkPcSayCopy").setAttribute("data-dk-copy", say);
+  };
+
+  // Make one up: a word she'd say on Facebook + the number.
+  $("#dkPcMake").addEventListener("click", function () {
+    var k = kind(), a = num(amt);
+    var words = k === "delivery" ? ["FREEDEL", "FREESHIP", "NODELIVERY"] : ["EID", "WELCOME", "DAAM", "KOTO", "SAVE", "FRIEND", "FESTIVE"];
+    var w = words[Math.floor(Math.random() * words.length)];
+    code.value = k === "delivery" ? w : w + (a ? Math.round(a) : 10 + Math.floor(Math.random() * 90));
+    paint();
+  });
+
+  code.addEventListener("input", function () {
+    var at = code.selectionStart;
+    code.value = code.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
+    try { code.setSelectionRange(at, at); } catch (err) {}
+  });
+  form.addEventListener("input", paint);
+  form.addEventListener("change", paint);
+  paint();
 })();
