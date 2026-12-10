@@ -361,6 +361,18 @@ announcement link moved); Ethnic › Top joined Fusion › Top with its piece; d
 category page shows the line; home tile without a picture shows the newest piece; wp-admin's category screen redirects
 her; no PHP notices, no JS errors.
 
+# v10: the password eye (10 Dec)
+
+Sakif: the eye on Log in and Sign up sat on the field's top border. His console (real site, 425px): the button
+was `top: 24px` with no transform, so WooCommerce's / Astra's own rules placed it and drew the eye (our old
+`.dk-ac` rule lost on specificity); the test copy loads different parent CSS, so it looked right there.
+Fix: the button and its eye are now ours entirely, in `site.css` (every password field: Log in, Sign up, Account
+details, reset password, checkout's Create an account): forced placement (`html body .password-input
+.show-password-input.show-password-input`, 48×48 at the field's right), our own eye drawn with a CSS mask (eye /
+eye crossed out when `.display-password`), WooCommerce's `::after` turned off, text padded clear of it (checkout's
+field rule included). Checked on the test copy at 1366 and 425px, before and after a click, and again with the
+live site's rules forced in (`top: 24px !important`, a stray `::after`).
+
 ## Next
 
 Day 13 is done (five parts). **Show the client** (master doc Part 9, including her admin on her phone), then Day 14 bKash when
