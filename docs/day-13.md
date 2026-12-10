@@ -370,8 +370,10 @@ Fix: the button and its eye are now ours entirely, in `site.css` (every password
 details, reset password, checkout's Create an account): forced placement (`html body .password-input
 .show-password-input.show-password-input`, 48×48 at the field's right), our own eye drawn with a CSS mask (eye /
 eye crossed out when `.display-password`), WooCommerce's `::after` turned off, text padded clear of it (checkout's
-field rule included). Checked on the test copy at 1366 and 425px, before and after a click, and again with the
-live site's rules forced in (`top: 24px !important`, a stray `::after`).
+field rule included). **v10b:** the live CSS also pulls it back up with the newer `translate: 0 -50%` (a separate
+property from `transform`, which is why the console showed `transform: none`), so after `top: 0` the button sat on the
+top border; `translate`, `rotate` and `scale` are now forced to `none` too. Checked on the test copy at 1366 and 425px, before and after a click, and again with the
+live site's rules forced in (`top: 50%` + `translate: 0 -50%`, a stray `::after`).
 
 ## Next
 

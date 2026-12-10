@@ -550,7 +550,7 @@ body .dk-so-close:hover { color: var(--dk-cream) !important; }
 
 /* Show / hide password: WooCommerce's eye button on every password field (account, checkout, reset), Day 13 v10
    Ours from top to bottom: the real Astra and WooCommerce each place this button and draw its eye their own way
-   (on the live set-up: top 24px with no pull back, the eye above the field), so every placement rule is
+   (on the live set-up: top 24px pulled back with `translate`, the eye above the field), so every placement rule is
    forced and the eye is our own picture. WooCommerce's JS adds .display-password while the password shows. */
 html body .password-input { position: relative !important; display: block !important; }
 html body .password-input input,
@@ -564,6 +564,9 @@ html body .password-input .show-password-input.show-password-input:focus {
   bottom: auto !important;
   left: auto !important;
   transform: none !important;
+  translate: none !important; /* the live CSS moves it with translate: 0 -50% (not transform) */
+  rotate: none !important;
+  scale: none !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
