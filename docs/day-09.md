@@ -66,3 +66,36 @@ twice (8 products, 18 variations, 33 photos, no duplicates); the product pages a
 Dark, Black); the shop; add to cart with and without a body size; cart and checkout lines; a COD order (order
 line: Body size 40, Pant size L); the Size guide tab and "Comes with a pant" box in wp-admin. No PHP notices
 from the theme.
+
+# Part 2: five more products (15 Dec 2026)
+
+She sent photos and post screenshots for five more. Sakif's split: Fusion: Navy Top, White Top, Kaftan Set. Ethnic:
+Midnight Set, Olive Set. Added by `scripts/day09b-products.php`, photos in `content/day09b/` (outside Git).
+
+| Product | Category | Options | Size guide (sleeve · length · pant) |
+|---|---|---|---|
+| Navy Top | Fusion | One price ৳1,150 | 21 · 35 |
+| White Top | Fusion | Short ৳1,100 · Long ৳1,150 · Extra long ৳1,250 | 21 · Short 26 / Long 30 / Extra long 36 |
+| Kaftan Set | Fusion | Full set ৳1,500 · Single kaftan ৳1,300 | 21 · 42 · 39 |
+| Midnight Set | Ethnic | Full set ৳1,750 · Single top ৳1,500 | 21 · 35–36 · 40 |
+| Olive Set | Ethnic | Full set ৳1,950 · 2-piece, no dupatta ৳1,650 | 21 · 42 · 39 |
+
+- Saved through `dk_admin_save()` (her Add a product screen's own save), so they open and edit there. Stock not counted.
+- **Olive:** both options come with the pant; the difference is the dupatta (90 inches), so the second box says so.
+- New option names, ordered after the old ones: Length **Extra long**; Set **Single kaftan**, **2-piece, no dupatta**.
+- Run twice: products already there are **left alone** (unlike part 1, which sets them again).
+- Main photo: the full set where Full set is the default; her model photo second (Midnight and Olive have none).
+- Her posts say 15 to 25 days for delivery; left out, as in part 1 (`client-info.md` row 9).
+
+## Bug fixed: One price products couldn't be bought
+
+Navy Top is the first real One price product (Day 12). Its hidden "Standard" row is picked but has an empty `data-sum`, and
+slider.js (PRODUCT PAGE, `updateOptions()`) counted a picked row without a summary as missing: the button stayed on
+"Select option" for ever. Any One price product made in her screen had it. Fixed in place: picked is picked, the summary
+only decides whether there is something to say.
+
+## Checked (part 2)
+
+Test WordPress 7.1.5 + WooCommerce 11.3.1 (HPOS on): day09 script, then day09b twice; the five pages at 1280 and 390 px;
+size guides; one order with all five (Kaftan both ways), cart to thank-you, ৳8,670 with delivery; Navy, White, Kaftan and
+Olive opened and saved in her editor as a Shop manager with prices, options and pant boxes unchanged. No JS errors.

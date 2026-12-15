@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 13, 10 Dec 2026; open items 15 Dec in `docs/handoff.md` → Open).
+delivered (last: Day 13, 10 Dec 2026, and Day 9 part 2, 15 Dec; open items in `docs/handoff.md` → Open).
 
 ## Settled
 
@@ -33,7 +33,7 @@ comes first.
 | 6 ✅ | **Cart + Checkout:** classic checkout (phone first, email required, BD phone check), thank-you page, delivery by district via two zones (৳70 Chittagong district / ৳150 elsewhere), cart total "+ delivery", prices "৳850"; style.css 5,855 → 3,206 lines | — |
 | 7 ✅ | **About** (500+ customers, real facts) **+ Contact** (no form, details placeholders) | — |
 | 8 ✅ | **Policy pages**: one template (side menu, Questions box, Last updated), text rewritten with marked placeholders (`scripts/day08-policies.php`); `docs/client-info.md` started; thank-you page was done in Day 6 v11 | — |
-| 9 ✅ | **First real products** (8): price options as variations (Set / Length / Sleeve inner), Body size 32–54 and Pant size S–XL picked on the product page and saved on the order, per-product size guide, `scripts/day09-products.php` | — |
+| 9 ✅ | **First real products** (8): price options as variations (Set / Length / Sleeve inner), Body size 32–54 and Pant size S–XL picked on the product page and saved on the order, per-product size guide, `scripts/day09-products.php`. **Part 2 (15 Dec):** five more (Navy, White, Kaftan, Midnight, Olive), `scripts/day09b-products.php` | — |
 | 10 ✅ | **Accounts + order tracking:** log in / sign up (name, phone, email, password), past guest orders join, My account (overview, orders, one order with Order again, address, details), Create an account at checkout, status **On the way** + its email, Track your order page (number + phone) | — |
 | → | **Show the client** (screenshots or Live Link; real content list goes to her) | — |
 | 11 ✅ | **Wishlist + live search:** hearts on cards, home and product page (no login needed; joins the account on log in), `/wishlist/`, header heart + count; search panel with results as you type (`/wp-json/dk/v1/search`) | — |

@@ -278,8 +278,10 @@ document.addEventListener("DOMContentLoaded", function () {
       var inp = r.querySelector('input[type="hidden"]');
       if (inp) inp.value = b && !r.hidden ? b.getAttribute("data-value") : "";
       if (r.hidden) return;
-      if (b && b.getAttribute("data-sum")) parts.push(b.getAttribute("data-sum"));
-      else if (!firstMissing) firstMissing = r;
+      // A One price product's hidden row is picked but has nothing to say (empty data-sum)
+      if (b) {
+        if (b.getAttribute("data-sum")) parts.push(b.getAttribute("data-sum"));
+      } else if (!firstMissing) firstMissing = r;
     });
     var ok = !firstMissing && (!vars.length || (m && m.is_purchasable && m.is_in_stock));
     if (vid) vid.value = ok && m ? m.variation_id : "";

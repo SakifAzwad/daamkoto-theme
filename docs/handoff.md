@@ -22,7 +22,7 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   slider.js "PRODUCT PAGE". `docs/day-05.md`.
 - **Day 6** (cart + checkout): `[dk_cart]` rewritten (`assets/cart.css`, `.dk-ca-*`, printed by `page-cart.php`); **classic** checkout in
   `page-checkout.php` (`assets/checkout.css`, `.dk-co`), fields in `dk_checkout_fields()`; delivery by
-  district (two shipping zones). bKash on Day 9: bKash's own API or a Bangladesh Bank–licensed aggregator,
+  district (two shipping zones). bKash on Day 14: bKash's own API or a Bangladesh Bank–licensed aggregator,
   with classic-checkout support. `docs/day-06.md`.
 - **Loaders (Day 6):** the logo machine running in WooCommerce's overlay (`assets/brand/machine-loader.svg`, built by
   `scripts/tools/machine-loader.py`), a stitch across the top between pages (slider.js "PAGE LOADER").
@@ -35,6 +35,9 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   outside Git). Price options are variations (`pa_set`, `pa_length`, `pa_sleeve-inner`); **Body size** (`pa_body`, 32–54)
   and **Pant size** (`pa_pant`, S–XL) are plain attributes picked on the product page and saved on the order line. A
   variation's "Comes with a pant" box shows the pant row; Product data → **Size guide** tab holds the numbers. `docs/day-09.md`.
+- **Day 9 part 2** (15 Dec): five more products from `scripts/day09b-products.php` (photos in `content/day09b/`): Navy, White,
+  Kaftan (Fusion), Midnight, Olive (Ethnic); 13 real ones now. Also fixed in slider.js: One price products couldn't be added
+  to the bag.
 - **Day 10** (accounts): log in / sign up, My account (theme overrides in `woocommerce/myaccount/`, wrapper
   `page-my-account.php`, `assets/account.css`), Create an account at checkout, order status **On the way**
   (`wc-shipped`) with its email, Track your order page (`page-track-order.php`). `docs/day-10.md`.
@@ -98,7 +101,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 
 | File | What |
 |---|---|
-| `style.css` | The old stylesheet, cleaned 6 Dec: 5,900 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
+| `style.css` | The old stylesheet, cleaned as pages were redone: about 2,600 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
 | `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer, **the password eye** (Day 13 v10) |
 | `assets/cart.css` / `assets/checkout.css` | Cart (`.dk-ca-*`) / classic checkout and thank-you wrapper (`.dk-co`) |
 | `assets/thankyou.css` | Thank-you page (`.dk-ty-*`); markup from functions.php THANK-YOU PAGE |
