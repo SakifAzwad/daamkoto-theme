@@ -46,7 +46,7 @@ the policy pages, Track your order and the invoice / packing slip.
 
 | | What | Placeholder now | Status |
 |---|---|---|---|
-| 13 | **bKash PGW API credentials** (App Key, App Secret, Username, Password; sandbox first) | bKash not on the site yet (Day 9); policies say COD only | ❓ ask now, slow |
+| 13 | **bKash PGW API credentials** (App Key, App Secret, Username, Password; sandbox first). She applies at bkash.com/en/business → Online Business → Sign Up (NID, trade licence, bank account, website address), then the Merchant Integration Portal gives sandbox keys. Also: bKash direct or SSLCOMMERZ (cards + Nagad too, money to the bank, needs TIN / VAT / DBID)? Ask bKash's fee | bKash not on the site yet (Day 14); policies say COD only | ❓ ask now, slow |
 | 14 | Partial advance for far districts (e.g. delivery fee by bKash first)? | none | ❓ |
 
 ## Exchange and returns
@@ -79,7 +79,7 @@ the policy pages, Track your order and the invoice / packing slip.
 | | What | Placeholder now | Status |
 |---|---|---|---|
 | 29 | Business name as on the trade licence (for Terms) | "Daam Koto" | ❓ |
-| 30 | Domain + hosting in **her** name (ExonHost Starter, `daamkotobd.com`) | LocalWP only | ❓ by Day 10 |
+| 30 | Domain + hosting in **her** name: ExonHost **Standard, 1 year** (or Starter), server BDIX / Singapore, `daamkotobd.com`. Buy now: test copy to show her + needed for bKash | LocalWP only (Live Link to show her) | ❓ asked 10 Dec |
 | 31 | Email address the shop's order emails come from | WordPress default | ❓ |
 | 32 | How fast she answers a privacy request (see / correct / delete details) | 48 hours (Privacy policy) | ❓ |
 

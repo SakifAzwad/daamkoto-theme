@@ -1,7 +1,7 @@
 # Backlog: what's left before handover, in order
 
 One list, so nothing gets lost. Each Day does one thing and gets a `docs/day-NN.md`. Updated as Days are
-delivered (last: Day 13, 10 Dec 2026).
+delivered (last: Day 13, 10 Dec 2026; open items 15 Dec in `docs/handoff.md` → Open).
 
 ## Settled
 
@@ -15,7 +15,8 @@ delivered (last: Day 13, 10 Dec 2026).
 
 Moved to **`docs/client-info.md`** (8 Dec 2026): one list of every question for the client and every placeholder
 on the site, with where it's used. Ask now for the slow ones: **bKash PGW credentials** and the **domain +
-hosting in her name**.
+hosting in her name**. Recommended 10 Dec: buy the hosting **now** (a fast test copy to show her instead of the slow
+Live Link, and the website her bKash application asks for).
 
 ## Days
 
@@ -38,11 +39,11 @@ comes first.
 | 11 ✅ | **Wishlist + live search:** hearts on cards, home and product page (no login needed; joins the account on log in), `/wishlist/`, header heart + count; search panel with results as you type (`/wp-json/dk/v1/search`) | — |
 | 12 ✅ | **Her admin + stock per size:** Shop manager login with a 4-item menu, Dashboard (sales, waiting orders with one-tap Sent/Delivered, running low, best sellers), Add/Edit a product on one page (photos, options with prices, stock per body/pant size, size guide), My products (`inc/shop-admin.php`, `inc/stock.php`) | — |
 | 13 ✅ | **Her orders and shop:** ✅ her own Orders (tabs New / On the way / Delivered / Cancelled / All, search, WhatsApp / Call, bulk, order page, invoice + packing slip; `docs/day-13.md`) · ✅ Customers (one person per phone, CSV, sizes she orders) · ✅ Promo codes (incl. free delivery codes) · ✅ Shop settings (closed for orders, announcement bar, contact, delivery charges + days, exchange, invoices and emails, running low) · ✅ Categories (add, rename, move, order, picture, delete that moves pieces) | — |
-| 14 | **bKash:** gateway plugin (classic checkout), sandbox flow, payment wording everywhere | PGW sandbox credentials |
+| 14 | **bKash:** our own small gateway for the classic checkout (suggested; bKash's WordPress plugin is closed since 2022) or SSLCOMMERZ (decide with her), sandbox flow (Create → pay → Execute, success only on statusCode 0000), refund from her order page, "Paid by bKash" in her Orders / thank-you / emails, policy wording. Keys in `wp-config.php` only | PGW sandbox credentials (she applies: bkash.com/en/business → Online Business → Sign Up) |
 | 15 | **Shop extras:** reviews from buyers (with photos), back-in-stock emails, Facebook Pixel + product catalog for FB/Instagram | — |
 | 16 | **Handover-proofing:** menus from Appearance → Menus (mobile + footer), editable homepage/contact text, WP Mail SMTP, 404, Sale page | — |
 | 17 | **Real content swap:** the rest of her products (she can add them herself in her Add a product screen), copy, contact details, reviews, packaging photo | Client content |
-| 18 | **Launch:** remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console, Woo app connected | Domain + hosting |
+| 18 | **Launch** (can start early as a password-protected test copy): ExonHost, Standard 1 yr recommended (Starter: 2 sites, 5 GB, 700 MB RAM; Standard: 5 sites, 10 GB, 1 GB RAM; Standard 12 months ≈ ৳5,249 + VAT with `ExonLove`, 25% off the first invoice only; prices 8 Dec 2026, recheck), server BDIX or Singapore (not Los Angeles), `daamkotobd.com` (≈ ৳1,000–1,800/yr); remove the demo products (`wp eval-file ../../scripts/remove-demo.php`), hosting, migration, SSL, LiteSpeed Cache, Wordfence, UpdraftPlus, Rank Math DB fix, Search Console, Woo app connected | Domain + hosting |
 | 19 | **Live test orders + delivery:** bKash live, COD, emails, mobile; handover pack (videos, guide, accounts in her name, maintenance terms, invoice) | bKash live credentials |
 
 Order agreed 8 Dec 2026 (Sakif wants every feature a modern shop has): accounts → wishlist + search → her

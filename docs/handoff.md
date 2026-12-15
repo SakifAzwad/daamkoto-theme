@@ -1,4 +1,4 @@
-# Handoff: starting a new chat (after Day 13, 10 Dec 2026)
+# Handoff: starting a new chat (after Day 13, updated 15 Dec 2026)
 
 Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-NN.md`. The Claude Project's
 `DAAM-KOTO-MASTER-DOC.md` holds the design system, brand motifs, past bugs and settled decisions.
@@ -9,7 +9,8 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
   WooCommerce, Astra parent + `astra-child`. Settled: the stack, black + amber `#D4891A`, Playfair + DM Sans
   (+ Tiro Bangla for Bengali), **no italics in headings**.
 - **Local only.** LocalWP on Windows, site `daamkoto`, `http://daamkoto.local`, Apache, PHP 8.2.29,
-  MySQL 8.0.35 on port **10004**, WordPress 7.1.5. No domain or hosting yet.
+  MySQL 8.0.35 on port **10004**, WordPress 7.1.5. No domain or hosting yet. Sakif shows the site through LocalWP's
+  **Live Link** (`*.localsite.io`, https): works, but slow (see "Open" below).
 - **Done:** Day 1 (move to the new PC, repo layout, audit), Day 2 (audit fixes, settings), Day 3 (homepage:
   hero "A" with the paper price tag, brand logo in header/footer/hero, business-card story band, stitched
   seam, customer-message bubbles, portrait category tiles, header with the bag in the logo row).
@@ -59,8 +60,33 @@ Read this first in a new chat, then `docs/backlog.md` and the latest `docs/day-N
 - **Day 13 part 5** (her Categories, v9): `admin.php?page=dk-cats` (`inc/shop-cats.php`): add, rename, move (main / inside
   a main one), ↑ ↓ order (home tiles, shop tabs, sub-category buttons), picture, a line about it, web address, delete that
   moves pieces, sub-categories and promo codes. `dk_cat_picture()` feeds the home tiles.
-- **Next:** show the client (her admin too); bKash on Day 14 when her
-  credentials arrive (plan: `docs/backlog.md`).
+- **Day 13 v10 + v10b** (password eye): WooCommerce's show/hide-password button is fully ours in `site.css` for every
+  password field. On the real site Astra/WooCommerce placed it with `top: 50%` + the newer **`translate`** property (not
+  `transform`), so the eye sat on the field's top border. All pushed (last commit `67401cc`, 10 Dec).
+
+## Open (start here)
+
+1. **Bug, not yet debugged: Dashboard "Best sellers" pictures don't load over the Live Link** (broken image boxes
+   showing the product names, so each product has a photo; seen 10 Dec on `many-scene.localsite.io`, her Shop manager
+   account, products Rust Cotton Co-ord / Hand Block Print Kurta / Teal Peplum Top). The code is
+   `$p->get_image(array(40, 52))` in `dk_admin_home()` (`inc/shop-admin.php`). Waiting for Sakif's answers:
+   (a) do they show on `http://daamkoto.local/wp-admin/admin.php?page=dk-home`? (b) the output of
+   `copy([...document.querySelectorAll('.dk-adm-mini img')].map(i=>(i.currentSrc||i.src)+'  '+i.naturalWidth).join('\n'))`
+   on the Live Link Dashboard; (c) do the same products show photos in the shop over the Live Link? Guess: the image
+   address still points at `daamkoto.local` or `http:`. Debug first, then fix.
+2. **Show the client** (her admin too). Live Link is slow. Options given 10 Dec: Cloudflare Quick Tunnel (free, no
+   account, `--allowed-mail` limits it to her email; needs a local-only mu-plugin that swaps `daamkoto.local` for the
+   tunnel address, not built) **or, recommended, buy the hosting now** and put a test copy there behind WooCommerce's
+   "Coming soon" (fast, always on, real LiteSpeed cache; the bKash application needs a website too).
+3. **Hosting + domain** (her decision and her money, in her name): ExonHost, **Standard for 1 year** recommended (Starter
+   is enough at first), server **BDIX (Dhaka) or Singapore, never the default Los Angeles**, domain `daamkotobd.com`.
+   Prices as of 8 Dec 2026 in `docs/backlog.md` (Day 18). Once bought: Claude writes the move-to-hosting steps.
+4. **bKash (Day 14):** she applies for bKash's online payment gateway (her ordinary merchant account isn't enough):
+   bkash.com/en/business → Online Business → Sign Up, then the Merchant Integration Portal
+   (`pgw-integration.bkash.com/sign-up`) for sandbox keys. Needs NID, trade licence, bank account, the website address.
+   Build choice still open: **our own small gateway** (suggested; bKash's own WordPress plugin is closed on wordpress.org
+   since 2022, third-party ones lag) **or SSLCOMMERZ** (bKash + Nagad + cards, money to the bank, but asks TIN / VAT /
+   DBID). Keys go only in `wp-config.php` (the repo is public). bKash live needs the real site, so after launch.
 
 ## Repo
 
@@ -73,7 +99,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 | File | What |
 |---|---|
 | `style.css` | The old stylesheet, cleaned 6 Dec: 5,900 lines, dead rules gone (`docs/css-cleanup.md`). Tokens in `:root` (`--dk-text-dim`, `--dk-text-soft`, `--dk-bn`). Avoid adding to it. |
-| `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer |
+| `assets/site.css` | Site-wide polish, every page: announcement bar, desktop header, logos, eyebrow size, footer, **the password eye** (Day 13 v10) |
 | `assets/cart.css` / `assets/checkout.css` | Cart (`.dk-ca-*`) / classic checkout and thank-you wrapper (`.dk-co`) |
 | `assets/thankyou.css` | Thank-you page (`.dk-ty-*`); markup from functions.php THANK-YOU PAGE |
 | `assets/product.css` | Single products only (`.dk-pp-*`); related cards use shop.css |
@@ -89,7 +115,7 @@ Never commit `wp-config.php`, uploads or a database dump.
 | `inc/shop-promos.php` | Her Promo codes (Day 13): list, new / edit, free-delivery rates, phone-only check |
 | `inc/shop-settings.php` | Her Shop settings (Day 13): `dk_shop()`, `dk_delivery()`, `dk_exchange()`, `dk_shop_open()`, the page |
 | `inc/shop-cats.php` | Her Categories (Day 13): list in order, panel, delete that moves things; `dk_cat_picture()` for the home tiles |
-| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM, 4 SHOP SETTINGS |
+| `assets/admin.css` / `assets/admin.js` | Her admin screens only (`.dk-adm-*`); admin.js has sections 1 PRODUCT FORM, 2 ORDERS + CUSTOMERS + PROMO LIST, 3 PROMO CODE FORM, 4 SHOP SETTINGS, 5 CATEGORIES. Categories classes are `.dk-cg-*` (`.dk-ct-*` is Contact's) |
 | `assets/print.css` | Invoice and packing slip (`.dk-pr-*`) |
 
 For a page's redesign: give it new class names and its own `assets/<page>.css`, loaded only on that page, so
@@ -130,6 +156,10 @@ the old rules in `style.css` can't interfere (the homepage pattern).
 - `wp product list` doesn't exist: `wp post list --post_type=product`.
 - `get_variation_attributes()` keys are `pa_size`, not `attribute_pa_size`.
 - WooCommerce stores term names HTML-encoded (`Fusion &amp; Tunics`): decode before `strtoupper()`.
+- Product categories sort by WooCommerce's `order` term meta (her ↑ ↓): never pass `orderby => name` to `get_terms()`
+  where categories are listed (Day 13 v9).
+- The test copy's Astra is a stub, so parent-theme CSS can differ on the real site: when something is placed wrong only
+  there, read `translate` as well as `transform` in the console (Day 13 v10b).
 
 ## Waiting on the client
 
