@@ -270,7 +270,7 @@ foreach ( $demo as $i => $d ) {
 	WP_CLI::log( "  + $name (#$pid)" );
 }
 
-Shop sorts newest first by default (the Sort menu offers Newest and the two price orders).
+// Shop sorts newest first by default (the Sort menu offers Newest and the two price orders).
 update_option( 'woocommerce_default_catalog_orderby', 'date' );
 
 wc_delete_product_transients();
