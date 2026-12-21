@@ -123,11 +123,11 @@ Database Tools, later).
 - **Leftovers:** "Sample Page" (2) published, "Hello world!" post and its comment, drafts 3 and 10, the Cart page
   (7) has no title, commented-out header/nav blocks at the top of `front-page.php`.
 
-<!-- ### Pending updates (not applied yet)
+### Pending updates (not applied yet)
 
 WooCommerce 11.1.2 → 11.3.1, LiteSpeed Cache → 7.9.4, Rank Math → 1.0.283, ShortPixel → 6.6.2, UpdraftPlus →
 1.26.16, Wordfence → 9.2.0, WPForms Lite → 2.0.5.2, Astra → 4.14.3. Applied together on Day 2, after a LocalWP
-backup, then the checkout is checked (block class names can change with WooCommerce). -->
+backup, then the checkout is checked (block class names can change with WooCommerce).
 
 ---
 
