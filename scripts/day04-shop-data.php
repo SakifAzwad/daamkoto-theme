@@ -271,7 +271,7 @@ foreach ( $demo as $i => $d ) {
 }
 
 // Shop sorts newest first by default (the Sort menu offers Newest and the two price orders).
-// update_option( 'woocommerce_default_catalog_orderby', 'date' );
+update_option( 'woocommerce_default_catalog_orderby', 'date' );
 
-// wc_delete_product_transients();
-// WP_CLI::success( 'Done. Check /shop/, then re-run the snapshot: wp eval-file ../../scripts/snapshot.php' );
+wc_delete_product_transients();
+WP_CLI::success( 'Done. Check /shop/, then re-run the snapshot: wp eval-file ../../scripts/snapshot.php' );
